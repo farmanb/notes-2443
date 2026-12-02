@@ -1,0 +1,15 @@
+<diagram dimensions="(300,300)" margins="5">
+  <coordinates bbox="[-0.4,-0.4,1.4,1.4]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <polygon points="[(0,0),(1,0),(0,1)]" fill="lightblue" stroke="blue" thickness="2"/>
+    <vector v="(0.3,0)" tail="(0.4,0)" stroke="red" thickness="2"/>
+    <vector v="(-0.2,0.2)" tail="(0.6,0.4)" stroke="red" thickness="2"/>
+    <vector v="(0,-0.3)" tail="(0,0.5)" stroke="red" thickness="2"/>
+    <point p="(1,0)"/>
+    <point p="(0,1)"/>
+    <label anchor="(0.3,0.3)" alignment="center"><m>D</m></label>
+    <label anchor="(1,0)" alignment="southeast"><m>(1,0)</m></label>
+    <label anchor="(0,1)" alignment="northeast"><m>(0,1)</m></label>
+    <label anchor="(0.6,0.6)" alignment="northeast"><m>x+y=1</m></label>
+  </coordinates>
+</diagram>

@@ -1,0 +1,13 @@
+<diagram dimensions="(300,300)" margins="5">
+  <coordinates bbox="[-2.6,-0.6,2.6,2.6]">
+    <polygon parameter="k=0..60" points="(2*cos(pi*k/60),2*sin(pi*k/60))" closed="yes" fill="palegreen" stroke="darkgreen" thickness="2"/>
+    <polygon parameter="k=0..60" points="(cos(pi*k/60),sin(pi*k/60))" closed="yes" fill="white" stroke="darkgreen" thickness="2"/>
+    <axes xlabel="x" ylabel="y" hticks="(-2,1,2)" vticks="(0,1,2)"/>
+    <vector v="(0.300,0.000)" tail="(1.350,0.000)" stroke="darkgreen" thickness="2.5"/>
+    <vector v="(0.300,0.000)" tail="(-1.650,0.000)" stroke="darkgreen" thickness="2.5"/>
+    <vector v="(-0.260,0.150)" tail="(1.130,1.657)" stroke="darkgreen" thickness="2.5"/>
+    <vector v="(0.217,0.125)" tail="(-0.608,0.804)" stroke="darkgreen" thickness="2.5"/>
+    <label anchor="(1.5,1.5)" alignment="northeast"><m>C</m></label>
+    <label anchor="(-1.45,0.45)" alignment="center"><m>D</m></label>
+  </coordinates>
+</diagram>

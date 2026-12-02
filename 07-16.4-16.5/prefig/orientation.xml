@@ -1,0 +1,12 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>r(t) = (2*cos(t)+0.3*cos(3*t), 1.5*sin(t)+0.2*sin(2*t))</definition>
+  <coordinates bbox="[-3,-2.5,3,2.5]">
+    <axes xlabel="x" ylabel="y"/>
+    <parametric-curve function="r" domain="(0,2*pi)" closed="yes" fill="palegreen" stroke="darkgreen" thickness="2" N="120"/>
+    <vector v="(-0.377,0.134)" tail="(0.972,1.377)" stroke="darkgreen" thickness="2.5"/>
+    <vector v="(-0.348,-0.198)" tail="(-1.524,0.695)" stroke="darkgreen" thickness="2.5"/>
+    <vector v="(0.399,0.027)" tail="(0.140,-1.561)" stroke="darkgreen" thickness="2.5"/>
+    <label anchor="(0,0)" alignment="center"><m>D</m></label>
+    <label anchor="(1.6,1.6)" alignment="northeast"><m>C</m></label>
+  </coordinates>
+</diagram>

@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="alt-harmonic-terms-figure" width="330" height="270" viewBox="0 0 330 270">
+  <defs>
+    <clipPath id="alt-harmonic-terms-__clipPath-0">
+      <rect x="5.0" y="5.0" width="320.0" height="260.0"/>
+    </clipPath>
+    <clipPath id="alt-harmonic-terms-__clipPath-1">
+      <rect x="5.0" y="5.0" width="320.0" height="260.0"/>
+    </clipPath>
+  </defs>
+  <g id="alt-harmonic-terms-grid-axes">
+    <g id="alt-harmonic-terms-grid" stroke="#ccc" stroke-width="1">
+      <line x1="27.1" y1="265.0" x2="27.1" y2="5.0"/>
+      <line x1="82.2" y1="265.0" x2="82.2" y2="5.0"/>
+      <line x1="137.4" y1="265.0" x2="137.4" y2="5.0"/>
+      <line x1="192.6" y1="265.0" x2="192.6" y2="5.0"/>
+      <line x1="247.8" y1="265.0" x2="247.8" y2="5.0"/>
+      <line x1="302.9" y1="265.0" x2="302.9" y2="5.0"/>
+      <line x1="5.0" y1="235.0" x2="325.0" y2="235.0"/>
+      <line x1="5.0" y1="185.0" x2="325.0" y2="185.0"/>
+      <line x1="5.0" y1="135.0" x2="325.0" y2="135.0"/>
+      <line x1="5.0" y1="85.0" x2="325.0" y2="85.0"/>
+      <line x1="5.0" y1="35.0" x2="325.0" y2="35.0"/>
+    </g>
+    <g id="alt-harmonic-terms-axes" stroke="black" stroke-width="2">
+      <line id="alt-harmonic-terms-__line-11" x1="5.0" y1="135.0" x2="325.0" y2="135.0" stroke="black" stroke-width="2"/>
+      <g>
+        <line id="alt-harmonic-terms-__line-12" x1="137.4" y1="138.0" x2="137.4" y2="132.0"/>
+        <line id="alt-harmonic-terms-__line-13" x1="247.8" y1="138.0" x2="247.8" y2="132.0"/>
+      </g>
+      <line id="alt-harmonic-terms-__line-14" x1="27.1" y1="265.0" x2="27.1" y2="5.0" stroke="black" stroke-width="2"/>
+      <g>
+        <line id="alt-harmonic-terms-__line-15" x1="24.1" y1="235.0" x2="30.1" y2="235.0"/>
+        <line id="alt-harmonic-terms-__line-16" x1="24.1" y1="35.0" x2="30.1" y2="35.0"/>
+      </g>
+    </g>
+    <g id="alt-harmonic-terms-__label-0" transform="translate(321.0,131.0) translate(-10.9,-8.2)">
+      <g id="alt-harmonic-terms-__g-0">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -0.200px" width="10.856px" height="8.200px" role="img" focusable="false" viewBox="0 -442 600 453" x="0.0" y="0.0">
+          <defs>
+            <path id="alt-harmonic-terms-MJX-1-NCM-I-1D45B" d="M537 137C514 58 481 18 440 18C427 18 420 28 420 47C420 61 426 84 438 115C478 224 498 296 498 333C498 403 451 442 381 442C322 442 271 416 230 363C222 407 187 442 136 442C80 442 58 390 44 345C34 313 29 294 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C151 413 160 399 160 371C160 358 155 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 111-11C130-11 144-1 151 19C153 24 159 49 170 92L191 181L221 295C232 318 249 341 270 365C299 397 335 413 378 413C411 413 427 391 427 348C427 310 406 234 363 120C356 102 353 87 353 74C353 25 390-11 438-11C482-11 517 14 542 64C561 104 571 131 571 144C571 153 566 158 555 158C552 158 537 149 537 137Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:n" data-semantic-speech="n">
+                <use data-c="1D45B" xlink:href="#alt-harmonic-terms-MJX-1-NCM-I-1D45B"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="alt-harmonic-terms-__label-1" transform="translate(31.1,9.0) translate(0.0,-0.0)">
+      <g id="alt-harmonic-terms-__g-1">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: 0.000px" width="0.288px" height="0.288px" role="img" focusable="false" viewBox="0 0 16 16" x="0.0" y="0.0">
+          <defs/>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math" data-semantic-type="empty" data-semantic-role="unknown" data-semantic-annotation="nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:" data-semantic-speech=""/>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="alt-harmonic-terms-__label-2" transform="translate(137.4,146.0) translate(-9.0,-0.0)">
+      <g id="alt-harmonic-terms-__g-2">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -0.400px" width="18.096px" height="12.456px" role="img" focusable="false" viewBox="0 -666 1000 688" x="0.0" y="0.0">
+          <defs>
+            <path id="alt-harmonic-terms-MJX-3-NCM-N-31" d="M269 666C228 624 168 603 89 603L89 564C141 564 184 572 217 588L217 82C217 64 213 52 204 47C195 42 170 39 130 39L95 39L95 0C120 2 174 3 257 3C340 3 394 2 419 0L419 39L384 39C343 39 318 42 310 47C302 52 297 64 297 82L297 636C297 660 295 666 269 666Z"/>
+            <path id="alt-harmonic-terms-MJX-3-NCM-N-30" d="M249-22C390-22 460 92 460 320C460 473 428 575 365 625C330 652 291 666 250 666C109 666 39 551 39 320C39 136 88-22 249-22M361 524C368 489 371 425 371 332C371 240 367 172 360 128C347 48 310 8 249 8C226 8 203 17 182 34C155 57 139 104 132 176C129 201 128 253 128 332C128 419 131 480 136 513C145 568 163 603 191 618C213 630 232 636 249 636C314 636 350 583 361 524Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mtext" data-semantic-type="text" data-semantic-role="unknown" data-semantic-font="normal" data-semantic-annotation="clearspeak:unit;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:\text{10}" data-semantic-speech="10">
+                <use data-c="31" xlink:href="#alt-harmonic-terms-MJX-3-NCM-N-31"/>
+                <use data-c="30" xlink:href="#alt-harmonic-terms-MJX-3-NCM-N-30" transform="translate(500,0)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="alt-harmonic-terms-__label-3" transform="translate(247.8,146.0) translate(-9.0,-0.0)">
+      <g id="alt-harmonic-terms-__g-3">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -0.400px" width="18.096px" height="12.456px" role="img" focusable="false" viewBox="0 -666 1000 688" x="0.0" y="0.0">
+          <defs>
+            <path id="alt-harmonic-terms-MJX-4-NCM-N-32" d="M237 666C186 666 143 648 106 612C69 576 50 534 50 483C50 449 75 424 106 424C136 424 161 450 161 480C161 513 137 536 105 536C102 536 100 536 98 535C117 584 161 627 224 627C306 627 352 556 352 470C352 403 318 331 250 255L62 43C49 28 50 29 50 0L421 0L450 180L417 180C409 129 402 100 396 91C391 86 361 84 306 84L139 84L236 179C304 243 390 312 419 365C439 400 449 435 449 470C449 588 357 666 237 666Z"/>
+            <path id="alt-harmonic-terms-MJX-4-NCM-N-30" d="M249-22C390-22 460 92 460 320C460 473 428 575 365 625C330 652 291 666 250 666C109 666 39 551 39 320C39 136 88-22 249-22M361 524C368 489 371 425 371 332C371 240 367 172 360 128C347 48 310 8 249 8C226 8 203 17 182 34C155 57 139 104 132 176C129 201 128 253 128 332C128 419 131 480 136 513C145 568 163 603 191 618C213 630 232 636 249 636C314 636 350 583 361 524Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mtext" data-semantic-type="text" data-semantic-role="unknown" data-semantic-font="normal" data-semantic-annotation="clearspeak:unit;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:\text{20}" data-semantic-speech="20">
+                <use data-c="32" xlink:href="#alt-harmonic-terms-MJX-4-NCM-N-32"/>
+                <use data-c="30" xlink:href="#alt-harmonic-terms-MJX-4-NCM-N-30" transform="translate(500,0)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="alt-harmonic-terms-__label-4" transform="translate(16.1,235.0) translate(-15.1,-6.0)">
+      <g id="alt-harmonic-terms-__g-4">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: 0.000px" width="15.080px" height="12.056px" role="img" focusable="false" viewBox="0 -666 833 666" x="0.0" y="0.0">
+          <defs>
+            <path id="alt-harmonic-terms-MJX-5-NCM-N-2D" d="M11 187L276 187L276 245L11 245Z"/>
+            <path id="alt-harmonic-terms-MJX-5-NCM-N-31" d="M269 666C228 624 168 603 89 603L89 564C141 564 184 572 217 588L217 82C217 64 213 52 204 47C195 42 170 39 130 39L95 39L95 0C120 2 174 3 257 3C340 3 394 2 419 0L419 39L384 39C343 39 318 42 310 47C302 52 297 64 297 82L297 636C297 660 295 666 269 666Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mtext" data-semantic-type="text" data-semantic-role="unknown" data-semantic-font="normal" data-semantic-annotation="clearspeak:unit;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:\text{-1}" data-semantic-speech="minus 1">
+                <use data-c="2D" xlink:href="#alt-harmonic-terms-MJX-5-NCM-N-2D"/>
+                <use data-c="31" xlink:href="#alt-harmonic-terms-MJX-5-NCM-N-31" transform="translate(333,0)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="alt-harmonic-terms-__label-5" transform="translate(16.1,35.0) translate(-9.0,-6.0)">
+      <g id="alt-harmonic-terms-__g-5">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: 0.000px" width="9.048px" height="12.056px" role="img" focusable="false" viewBox="0 -666 500 666" x="0.0" y="0.0">
+          <defs>
+            <path id="alt-harmonic-terms-MJX-6-NCM-N-31" d="M269 666C228 624 168 603 89 603L89 564C141 564 184 572 217 588L217 82C217 64 213 52 204 47C195 42 170 39 130 39L95 39L95 0C120 2 174 3 257 3C340 3 394 2 419 0L419 39L384 39C343 39 318 42 310 47C302 52 297 64 297 82L297 636C297 660 295 666 269 666Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mtext" data-semantic-type="number" data-semantic-role="integer" data-semantic-font="normal" data-semantic-annotation="general:text;clearspeak:simple;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:\text{1}" data-semantic-speech="1">
+                <use data-c="31" xlink:href="#alt-harmonic-terms-MJX-6-NCM-N-31"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+  </g>
+  <line id="alt-harmonic-terms-__line-17" x1="27.1" y1="65.7" x2="258.8" y2="65.7" stroke="#777" stroke-width="2" stroke-dasharray="4 3" fill="none"/>
+  <g id="alt-harmonic-terms-__label-6" transform="translate(266.1,65.7) translate(0.0,-6.3)">
+    <g id="alt-harmonic-terms-__g-6">
+      <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: 0.000px" width="27.160px" height="12.560px" role="img" focusable="false" viewBox="0 -694 1500.7 694" x="0.0" y="0.0">
+        <defs>
+          <path id="alt-harmonic-terms-MJX-7-NCM-N-6C" d="M144 3L255 0L255 39C219 39 197 40 190 44C183 48 180 60 180 79L180 694L33 683L33 645C68 645 90 642 97 636C104 630 108 616 108 593L108 79C108 60 105 48 98 44C91 40 69 39 33 39L33 0Z"/>
+          <path id="alt-harmonic-terms-MJX-7-NCM-N-6E" d="M314 413C359 413 382 378 382 307L382 79C382 60 379 48 372 44C365 40 343 38 306 38L306 0L421 3L535 0L535 38C503 38 482 39 472 42C462 45 458 52 458 64L458 251C458 298 457 331 454 350C444 411 399 442 320 442C257 442 210 412 179 352L179 442L32 431L32 393C68 393 90 390 98 384C106 378 109 365 109 342L109 79C109 60 105 48 98 44C91 40 69 38 32 38L32 0L147 3L261 0L261 38C224 38 203 40 196 44C189 48 185 60 185 79L185 259C185 340 236 413 314 413Z"/>
+          <path id="alt-harmonic-terms-MJX-7-NCM-N-2061" d=""/>
+          <path id="alt-harmonic-terms-MJX-7-NCM-N-32" d="M237 666C186 666 143 648 106 612C69 576 50 534 50 483C50 449 75 424 106 424C136 424 161 450 161 480C161 513 137 536 105 536C102 536 100 536 98 535C117 584 161 627 224 627C306 627 352 556 352 470C352 403 318 331 250 255L62 43C49 28 50 29 50 0L421 0L450 180L417 180C409 129 402 100 396 91C391 86 361 84 306 84L139 84L236 179C304 243 390 312 419 365C439 400 449 435 449 470C449 588 357 666 237 666Z"/>
+        </defs>
+        <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+          <g data-mml-node="math" data-semantic-type="appl" data-semantic-role="prefix function" data-semantic-annotation="clearspeak:simple;depth:1" data-semantic-id="4" data-semantic-children="0,2" data-semantic-content="3,0" data-semantic-attributes="latex:\ln 2" data-semantic-speech="ln 2">
+            <g data-mml-node="mi" data-semantic-type="function" data-semantic-role="prefix function" data-semantic-font="normal" data-semantic-annotation="nemeth:number;depth:2" data-semantic-id="0" data-semantic-parent="4" data-semantic-attributes="latex:\ln" data-semantic-operator="appl" data-semantic-speech="ln">
+              <use data-c="6C" xlink:href="#alt-harmonic-terms-MJX-7-NCM-N-6C"/>
+              <use data-c="6E" xlink:href="#alt-harmonic-terms-MJX-7-NCM-N-6E" transform="translate(278,0)"/>
+            </g>
+            <g data-mml-node="mo" data-mjx-texclass="NONE" data-semantic-type="punctuation" data-semantic-role="application" data-semantic-annotation="nemeth:number;depth:2" data-semantic-id="3" data-semantic-parent="4" data-semantic-attributes="texclass:NONE" data-semantic-operator="appl" data-semantic-speech="of" transform="translate(834,0)">
+              <use data-c="2061" xlink:href="#alt-harmonic-terms-MJX-7-NCM-N-2061"/>
+            </g>
+            <g data-mml-node="mn" data-semantic-type="number" data-semantic-role="integer" data-semantic-font="normal" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:2" data-semantic-id="2" data-semantic-parent="4" data-semantic-attributes="latex:2" data-semantic-speech="2" transform="translate(1000.7,0)">
+              <use data-c="32" xlink:href="#alt-harmonic-terms-MJX-7-NCM-N-32"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </g>
+  </g>
+  <circle id="alt-harmonic-terms-__circle-0" cx="38.1" cy="35.0" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-1" cx="49.1" cy="85.0" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-2" cx="60.2" cy="51.7" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-3" cx="71.2" cy="76.7" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-4" cx="82.2" cy="56.7" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-5" cx="93.3" cy="73.3" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-6" cx="104.3" cy="59.1" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-7" cx="115.3" cy="71.6" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-8" cx="126.4" cy="60.4" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-9" cx="137.4" cy="70.4" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-10" cx="148.4" cy="61.3" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-11" cx="159.5" cy="69.7" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-12" cx="170.5" cy="62.0" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-13" cx="181.6" cy="69.1" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-14" cx="192.6" cy="62.5" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-15" cx="203.6" cy="68.7" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-16" cx="214.7" cy="62.8" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-17" cx="225.7" cy="68.4" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-18" cx="236.7" cy="63.1" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-19" cx="247.8" cy="68.1" r="3" stroke="red" stroke-width="2" fill="red"/>
+  <circle id="alt-harmonic-terms-__circle-20" cx="38.1" cy="35.0" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-21" cx="49.1" cy="185.0" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-22" cx="60.2" cy="101.7" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-23" cx="71.2" cy="160.0" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-24" cx="82.2" cy="115.0" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-25" cx="93.3" cy="151.7" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-26" cx="104.3" cy="120.7" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-27" cx="115.3" cy="147.5" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-28" cx="126.4" cy="123.9" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-29" cx="137.4" cy="145.0" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-30" cx="148.4" cy="125.9" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-31" cx="159.5" cy="143.3" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-32" cx="170.5" cy="127.3" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-33" cx="181.6" cy="142.1" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-34" cx="192.6" cy="128.3" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-35" cx="203.6" cy="141.2" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-36" cx="214.7" cy="129.1" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-37" cx="225.7" cy="140.6" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-38" cx="236.7" cy="129.7" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <circle id="alt-harmonic-terms-__circle-39" cx="247.8" cy="140.0" r="3" stroke="blue" stroke-width="2" fill="blue"/>
+  <g id="alt-harmonic-terms-__label-7" transform="translate(97.3,31.0) translate(0.0,-10.9)">
+    <g id="alt-harmonic-terms-__g-7">
+      <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -2.856px" width="17.672px" height="10.856px" role="img" focusable="false" viewBox="0 -442 976.3 599.8" x="0.0" y="0.0">
+        <defs>
+          <path id="alt-harmonic-terms-MJX-8-NCM-I-1D460" d="M420 354C420 411 362 442 300 442C237 442 192 423 165 385C142 352 130 322 130 295C130 242 165 208 234 193C263 188 285 181 302 173C323 164 333 147 333 123C333 105 325 85 308 62C287 33 250 18 197 18C143 18 108 33 92 62C124 61 151 87 151 119C151 144 138 157 111 157C75 157 52 124 52 88C52 22 124-11 196-11C271-11 325 11 357 56C384 93 397 126 397 156C397 199 376 231 335 252C304 263 280 270 265 273C230 282 194 285 194 328C194 381 244 413 300 413C342 413 369 400 382 375C360 371 337 352 337 327C337 306 348 295 371 295C402 295 420 323 420 354Z"/>
+          <path id="alt-harmonic-terms-MJX-8-NCM-I-1D45B" d="M537 137C514 58 481 18 440 18C427 18 420 28 420 47C420 61 426 84 438 115C478 224 498 296 498 333C498 403 451 442 381 442C322 442 271 416 230 363C222 407 187 442 136 442C80 442 58 390 44 345C34 313 29 294 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C151 413 160 399 160 371C160 358 155 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 111-11C130-11 144-1 151 19C153 24 159 49 170 92L191 181L221 295C232 318 249 341 270 365C299 397 335 413 378 413C411 413 427 391 427 348C427 310 406 234 363 120C356 102 353 87 353 74C353 25 390-11 438-11C482-11 517 14 542 64C561 104 571 131 571 144C571 153 566 158 555 158C552 158 537 149 537 137Z"/>
+        </defs>
+        <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+          <g data-mml-node="math">
+            <g data-mml-node="msub" data-semantic-type="subscript" data-semantic-role="latinletter" data-semantic-annotation="depth:1" data-semantic-id="2" data-semantic-children="0,1" data-semantic-attributes="latex:s_n" data-semantic-speech="s Subscript n">
+              <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:2" data-semantic-id="0" data-semantic-parent="2" data-semantic-attributes="latex:s" data-semantic-speech="s" data-semantic-prefix="Base">
+                <use data-c="1D460" xlink:href="#alt-harmonic-terms-MJX-8-NCM-I-1D460"/>
+              </g>
+              <g data-mml-node="mi" transform="translate(502,-150) scale(0.707)" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;depth:2" data-semantic-id="1" data-semantic-parent="2" data-semantic-attributes="latex:n" data-semantic-speech="n" data-semantic-prefix="Subscript">
+                <use data-c="1D45B" xlink:href="#alt-harmonic-terms-MJX-8-NCM-I-1D45B"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </g>
+  </g>
+  <g id="alt-harmonic-terms-__label-8" transform="translate(86.2,184.0) translate(0.0,-0.0)">
+    <g id="alt-harmonic-terms-__g-8">
+      <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -2.856px" width="18.752px" height="10.856px" role="img" focusable="false" viewBox="0 -442 1036.3 599.8" x="0.0" y="0.0">
+        <defs>
+          <path id="alt-harmonic-terms-MJX-9-NCM-I-1D44E" d="M498 144C498 153 493 158 482 158C474 158 468 151 465 137C445 58 421 18 394 18C377 18 368 32 368 60C368 73 372 97 381 132L438 357C443 376 445 387 445 392C445 412 434 422 412 422C391 422 377 410 370 387C349 424 319 442 281 442C216 442 159 409 109 343C63 281 40 217 40 150C40 63 91-11 175-11C218-11 260 12 300 58C311 20 345-11 392-11C461-11 482 70 498 144M341 374C350 353 355 339 355 330C355 326 354 321 353 314L304 122C301 111 294 99 285 87C248 41 212 18 177 18C138 18 118 48 118 107C118 131 124 167 136 215C157 300 187 357 224 388C244 405 263 413 282 413C309 413 329 400 341 374Z"/>
+          <path id="alt-harmonic-terms-MJX-9-NCM-I-1D45B" d="M537 137C514 58 481 18 440 18C427 18 420 28 420 47C420 61 426 84 438 115C478 224 498 296 498 333C498 403 451 442 381 442C322 442 271 416 230 363C222 407 187 442 136 442C80 442 58 390 44 345C34 313 29 294 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C151 413 160 399 160 371C160 358 155 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 111-11C130-11 144-1 151 19C153 24 159 49 170 92L191 181L221 295C232 318 249 341 270 365C299 397 335 413 378 413C411 413 427 391 427 348C427 310 406 234 363 120C356 102 353 87 353 74C353 25 390-11 438-11C482-11 517 14 542 64C561 104 571 131 571 144C571 153 566 158 555 158C552 158 537 149 537 137Z"/>
+        </defs>
+        <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+          <g data-mml-node="math">
+            <g data-mml-node="msub" data-semantic-type="subscript" data-semantic-role="latinletter" data-semantic-annotation="depth:1" data-semantic-id="2" data-semantic-children="0,1" data-semantic-attributes="latex:a_n" data-semantic-speech="a Subscript n">
+              <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:2" data-semantic-id="0" data-semantic-parent="2" data-semantic-attributes="latex:a" data-semantic-speech="a" data-semantic-prefix="Base">
+                <use data-c="1D44E" xlink:href="#alt-harmonic-terms-MJX-9-NCM-I-1D44E"/>
+              </g>
+              <g data-mml-node="mi" transform="translate(562,-150) scale(0.707)" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;depth:2" data-semantic-id="1" data-semantic-parent="2" data-semantic-attributes="latex:n" data-semantic-speech="n" data-semantic-prefix="Subscript">
+                <use data-c="1D45B" xlink:href="#alt-harmonic-terms-MJX-9-NCM-I-1D45B"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </g>
+  </g>
+</svg>

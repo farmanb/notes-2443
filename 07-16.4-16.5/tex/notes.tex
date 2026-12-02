@@ -1,0 +1,398 @@
+\documentclass[12pt]{amsart}
+\usepackage{../../../style}
+\title[Math 2443 -- Day 07]{Math 2443 Notes\\Day 07}
+\date{January 12, 2027}
+\author{Blake Farman}
+\address{Louisiana Tech University}
+
+\numberwithin{thm}{subsection}
+
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bk}{\mathbf{k}}
+
+\begin{document}
+\maketitle
+\setcounter{section}{15}
+\section{Vector Calculus}
+\setcounter{subsection}{3}
+\subsection{Green's Theorem}
+
+\begin{defn}[Positive orientation]
+  A simple closed curve \(C\) in the plane is \textit{positively oriented} if it is traversed
+  counterclockwise, that is, if the region \(D\) it encloses is always on the \emph{left} as
+  we move along \(C\). The opposite direction is the \textit{negative orientation}.
+  Here \(D\) consists of the points inside \(C\) together with the points of \(C\).
+\end{defn}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.4\textwidth]{orientation}
+  \caption{A positively oriented simple closed curve \(C\) bounding \(D\): the region lies to the left of the direction of travel.}
+\end{figure}
+
+\begin{thm}[Green's Theorem]
+  Let \(C\) be a positively oriented, piecewise-smooth, simple closed curve in the plane and let \(D\) be the region bounded by \(C\).
+  If \(P\) and \(Q\) have continuous partial derivatives on an open region containing \(D\), then
+  \[
+    \oint_C P\dif x + Q\dif y = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\dif A.
+  \]
+\end{thm}
+
+\begin{rmk}
+  The circle on the integral sign (\(\oint_C\)) signals that \(C\) is closed and positively oriented; the boundary curve of \(D\) is also written \(\partial D\), so the theorem reads
+  \(\int_{\partial D} P\dif x+Q\dif y = \iint_D (Q_x-P_y)\dif A\).
+  In terms of \(\bF = P\bi + Q\bj\) the left side is \(\oint_C \bF\cdot\dif\mathbf{r}\).
+  Green's Theorem is the Fundamental Theorem of Calculus one dimension up: an integral of a derivative over a region equals an integral of the original function over its boundary.
+  It is proved by writing \(D\) as a type~I and a type~II region and treating \(\oint P\dif x\) and \(\oint Q\dif y\) separately.
+\end{rmk}
+
+\begin{example}
+  Evaluate \(\oint_C x^4\dif x + xy\dif y\), where \(C\) is the triangle with vertices \((0,0)\), \((1,0)\), \((0,1)\), traversed in that order.
+\end{example}
+
+\begin{proof}[Solution]
+  The path goes \((0,0)\to(1,0)\to(0,1)\to(0,0)\), which is counterclockwise (Figure~\ref{fig:triangle}), so \(C\) is positively oriented.
+  Here \(P=x^4\), \(Q=xy\), so \(Q_x-P_y = y-0 = y\). The region is \(D=\{0\le x\le 1,\ 0\le y\le 1-x\}\), hence
+  \begin{align*}
+    \oint_C x^4\dif x+xy\dif y &= \int_0^1\!\!\int_0^{1-x} y\dif y\dif x
+    = \int_0^1 \tfrac12(1-x)^2\dif x\\
+    &= \left[-\tfrac16(1-x)^3\right]_0^1 = \tfrac16.
+  \end{align*}
+  (Computing the line integral directly would require three separate parametrizations.)
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.4\textwidth]{triangle}
+  \caption{The triangle of the first example, positively oriented: along \(y=0\), then along \(y=1-x\), then down the \(y\)-axis.}\label{fig:triangle}
+\end{figure}
+
+\begin{example}
+  Evaluate \(\oint_C (3y-e^{\sin x})\dif x + \bigl(7x+\sqrt{y^4+1}\bigr)\dif y\), where \(C\) is the circle \(x^2+y^2=9\), positively oriented.
+\end{example}
+
+\begin{proof}[Solution]
+  Let \(P = 3y - e^{\sin x}\) and \(Q = 7x+\sqrt{y^4+1}\). The antiderivatives in \(x\) and \(y\) are unpleasant, but the partials needed are easy:
+  \(Q_x = 7\) and \(P_y = 3\). Since \(D\) is the disk of radius \(3\),
+  \[
+    \oint_C P\dif x+Q\dif y = \iint_D (7-3)\dif A = 4\cdot \operatorname{area}(D) = 4\cdot 9\pi = 36\pi.
+  \]
+  (Equivalently, \(4\int_0^{2\pi}\!\int_0^3 r\dif r\dif\theta = 36\pi\).)
+\end{proof}
+
+\begin{example}
+  A particle moves in the force field \(\bF(x,y) = \langle x(x+y),\ xy^2\rangle\) from the origin to \((1,0)\) along the \(x\)-axis, then along the line segment to \((0,1)\), then back to the origin along the \(y\)-axis. Find the work done.
+\end{example}
+
+\begin{proof}[Solution]
+  This is the triangle of the first example, positively oriented, and the work is \(\oint_C \bF\cdot\dif\mathbf{r}\) with \(P = x^2+xy\), \(Q = xy^2\).
+  Then \(Q_x - P_y = y^2 - x\), so
+  \begin{align*}
+    W &= \int_0^1\!\!\int_0^{1-x}(y^2-x)\dif y\dif x
+      = \int_0^1\left[\tfrac13 y^3 - xy\right]_{y=0}^{y=1-x}\dif x
+      = \int_0^1\left[\tfrac13(1-x)^3 - x(1-x)\right]\dif x\\
+    &= \tfrac1{12} - \tfrac16 = -\tfrac1{12}.
+  \end{align*}
+\end{proof}
+
+\begin{rmk}[Using Green's Theorem backwards]
+  If \(P=Q=0\) on \(C\), the line integral is \(0\), so \(\iint_D (Q_x-P_y)\dif A=0\).
+  More usefully, a hard double integral can sometimes be traded for an easy line integral, as in the area formulas below.
+\end{rmk}
+
+\begin{thm}[Area by a line integral]
+  Let \(C\) be a positively oriented, piecewise-smooth, simple closed curve bounding a region \(D\) of area \(A\). Then
+  \[
+    A = \oint_C x\dif y = -\oint_C y\dif x = \frac12\oint_C x\dif y - y\dif x.
+  \]
+\end{thm}
+
+\begin{rmk}
+  Each formula is Green's Theorem with \(Q_x-P_y=1\): take \((P,Q) = (0,x)\), \((-y,0)\), or \((-\tfrac12y,\tfrac12x)\). This is how a planimeter works.
+\end{rmk}
+
+\begin{example}
+  Find the area enclosed by the ellipse \(x^2/a^2+y^2/b^2=1\).
+\end{example}
+
+\begin{proof}[Solution]
+  Parametrize counterclockwise by \(x=a\cos t\), \(y=b\sin t\), \(0\le t\le 2\pi\), so \(\dif x = -a\sin t\dif t\) and \(\dif y = b\cos t\dif t\). Then
+  \begin{align*}
+    A &= \tfrac12\oint_C x\dif y - y\dif x
+    = \tfrac12\int_0^{2\pi}\bigl[(a\cos t)(b\cos t) - (b\sin t)(-a\sin t)\bigr]\dif t\\
+    &= \tfrac{ab}{2}\int_0^{2\pi}(\cos^2t+\sin^2t)\dif t = \pi ab.
+  \end{align*}
+\end{proof}
+
+\begin{thm}[Green's Theorem for more general regions]
+  The conclusion of Green's Theorem remains valid if \(D\) is a finite union of nonoverlapping simple regions, and also if \(D\) has finitely many holes, provided the boundary \(C=\partial D\) is oriented so that \(D\) is always on the left: counterclockwise on the outer boundary and clockwise on each inner boundary.
+\end{thm}
+
+\begin{rmk}
+  One cuts \(D\) into simple pieces; the line integrals along the cuts occur twice with opposite directions and cancel.
+\end{rmk}
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}{0.45\textwidth}\centering
+    \includegraphics[width=\textwidth]{semiannulus}
+  \end{minipage}\hfill
+  \begin{minipage}{0.45\textwidth}\centering
+    \includegraphics[width=\textwidth]{hole}
+  \end{minipage}
+  \caption{Left: the semiannulus \(1\le x^2+y^2\le 4\), \(y\ge0\), with its boundary orientation. Right: a region with a hole; the outer curve \(C_1\) is counterclockwise and the inner curve \(C_2\) is clockwise, so \(D\) is on the left of both.}\label{fig:regions}
+\end{figure}
+
+\begin{example}
+  Evaluate \(\oint_C y^2\dif x + 3xy\dif y\), where \(C\) is the positively oriented boundary of the region \(D\) in the upper half-plane between the circles \(x^2+y^2=1\) and \(x^2+y^2=4\) (Figure~\ref{fig:regions}, left).
+\end{example}
+
+\begin{proof}[Solution]
+  \(D\) is not simple, but Green's Theorem applies to it. We have \(Q_x - P_y = 3y - 2y = y\). In polar coordinates \(D=\{1\le r\le 2,\ 0\le\theta\le\pi\}\), so
+  \[
+    \iint_D y\dif A = \int_0^\pi\!\!\int_1^2 (r\sin\theta)\,r\dif r\dif\theta
+    = \int_0^\pi\sin\theta\dif\theta\int_1^2 r^2\dif r = 2\cdot\frac{7}{3} = \frac{14}{3}.
+  \]
+\end{proof}
+
+\begin{example}
+  Let \(\bF(x,y) = \dfrac{-y\,\bi + x\,\bj}{x^2+y^2}\). Show that \(\oint_C \bF\cdot\dif\mathbf{r} = 2\pi\) for every positively oriented simple closed curve \(C\) that encloses the origin.
+\end{example}
+
+\begin{proof}[Solution]
+  \(\bF\) is undefined at the origin, so Green's Theorem cannot be applied directly on the region inside \(C\).
+  Here \(P=-y/(x^2+y^2)\) and \(Q=x/(x^2+y^2)\), and
+  \[
+    Q_x = \frac{y^2-x^2}{(x^2+y^2)^2} = P_y,
+  \]
+  so \(Q_x-P_y=0\) away from the origin.
+  Choose \(a>0\) so small that the counterclockwise circle \(C'\) of radius \(a\) about the origin lies inside \(C\), and let \(D\) be the region between \(C'\) and \(C\). Its positively oriented boundary is \(C\) together with \(-C'\) (that is, \(C'\) clockwise), so
+  \[
+    \oint_C\bF\cdot\dif\mathbf{r} - \oint_{C'}\bF\cdot\dif\mathbf{r} = \iint_D 0\dif A = 0.
+  \]
+  Hence \(\oint_C\bF\cdot\dif\mathbf{r} = \oint_{C'}\bF\cdot\dif\mathbf{r}\). Now parametrize \(C'\) by \(\mathbf{r}(t) = \langle a\cos t, a\sin t\rangle\), \(0\le t\le2\pi\):
+  \[
+    \oint_{C'}\bF\cdot\dif\mathbf{r}=\int_0^{2\pi}\frac{(-a\sin t)(-a\sin t)+(a\cos t)(a\cos t)}{a^2\cos^2t+a^2\sin^2t}\dif t = \int_0^{2\pi}\dif t = 2\pi.
+  \]
+\end{proof}
+
+\begin{rmk}[Conservative fields, revisited]
+  Suppose \(\bF=P\bi+Q\bj\) is defined on an open simply-connected region, \(P\) and \(Q\) have continuous first-order partial derivatives, and \(P_y=Q_x\) throughout the region. Green's Theorem gives \(\oint_C\bF\cdot\dif\mathbf{r}=0\) for every simple closed curve \(C\) in the region, hence for every closed curve, so \(\bF\) is conservative. The previous example shows the hypothesis ``simply-connected'' cannot be dropped: that field satisfies \(P_y=Q_x\) but has circulation \(2\pi\) about the hole at the origin.
+\end{rmk}
+
+\subsection{Curl and Divergence}
+
+\begin{defn}[Curl]
+  Let \(\bF = P\bi+Q\bj+R\bk\) be a vector field on \(\R^3\) whose partial derivatives \(P_y, P_z, Q_x, Q_z, R_x, R_y\) exist. The \textit{curl} of \(\bF\) is the vector field
+  \[
+    \curl\bF = \left(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z}\right)\bi + \left(\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x}\right)\bj + \left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\bk.
+  \]
+\end{defn}
+
+\begin{defn}[The operator \(\nabla\)]
+  The vector differential operator ``del'' is \(\nabla = \bi\,\dfrac{\partial}{\partial x}+\bj\,\dfrac{\partial}{\partial y}+\bk\,\dfrac{\partial}{\partial z}\). Applied to a scalar function \(f\) it gives the gradient \(\nabla f\). Treating \(\nabla\) as a vector and taking the formal cross product with \(\bF\) gives the memory aid
+  \[
+    \curl\bF=\nabla\times\bF=
+    \begin{vmatrix}\bi&\bj&\bk\\ \partial/\partial x&\partial/\partial y&\partial/\partial z\\ P&Q&R\end{vmatrix}.
+  \]
+\end{defn}
+
+\begin{example}
+  Find \(\curl\bF\) for \(\bF(x,y,z) = xz\,\bi + xyz\,\bj - y^2\,\bk\).
+\end{example}
+
+\begin{proof}[Solution]
+  With \(P=xz\), \(Q=xyz\), \(R=-y^2\):
+  \begin{align*}
+    \curl\bF &= \bigl[\partial_y(-y^2) - \partial_z(xyz)\bigr]\bi - \bigl[\partial_x(-y^2)-\partial_z(xz)\bigr]\bj + \bigl[\partial_x(xyz)-\partial_y(xz)\bigr]\bk\\
+    &= (-2y - xy)\bi - (0 - x)\bj + (yz-0)\bk\\
+    &= -y(2+x)\,\bi + x\,\bj + yz\,\bk.
+  \end{align*}
+\end{proof}
+
+\begin{thm}[Curl of a gradient]
+  If \(f\) is a function of three variables with continuous second-order partial derivatives, then \(\curl(\nabla f)=\zero\).
+\end{thm}
+
+\begin{rmk}
+  The components of \(\curl\nabla f\) are differences of mixed partials, which cancel by Clairaut's Theorem. Equivalently: \emph{if \(\bF\) is conservative, then \(\curl\bF=\zero\)}. So a nonzero curl proves a field is \emph{not} conservative.
+\end{rmk}
+
+\begin{example}
+  Show that \(\bF(x,y,z)=xz\,\bi+xyz\,\bj-y^2\,\bk\) is not conservative.
+\end{example}
+
+\begin{proof}[Solution]
+  By the previous example, \(\curl\bF = -y(2+x)\bi + x\bj + yz\bk\neq\zero\) (for instance at \((1,1,1)\) it equals \(\langle -3,1,1\rangle\)). Therefore \(\bF\) is not conservative.
+\end{proof}
+
+\begin{thm}[Converse]
+  If \(\bF\) is a vector field defined on \emph{all} of \(\R^3\) whose component functions have continuous partial derivatives, and \(\curl\bF=\zero\), then \(\bF\) is conservative.
+\end{thm}
+
+\begin{rmk}
+  More generally the conclusion holds when the domain of \(\bF\) is simply connected (no holes). It is the three-dimensional version of the test \(P_y=Q_x\) from Section 16.3.
+\end{rmk}
+
+\begin{example}
+  Let \(\bF(x,y,z) = y^2z^3\,\bi + 2xyz^3\,\bj + 3xy^2z^2\,\bk\). (a) Show that \(\bF\) is conservative. (b) Find \(f\) with \(\bF=\nabla f\).
+\end{example}
+
+\begin{proof}[Solution]
+  (a) With \(P=y^2z^3\), \(Q=2xyz^3\), \(R=3xy^2z^2\):
+  \[
+    \curl\bF = (6xyz^2-6xyz^2)\bi - (3y^2z^2-3y^2z^2)\bj + (2yz^3-2yz^3)\bk=\zero.
+  \]
+  Since \(\bF\) is defined on all of \(\R^3\) and has continuous partials, it is conservative.
+
+  (b) We need \(f_x=y^2z^3\), \(f_y=2xyz^3\), \(f_z=3xy^2z^2\). Integrating the first in \(x\): \(f=xy^2z^3+g(y,z)\).
+  Then \(f_y = 2xyz^3+g_y\); comparing with \(f_y=2xyz^3\) gives \(g_y=0\), so \(g=h(z)\).
+  Then \(f_z=3xy^2z^2+h'(z)\); comparing with \(f_z=3xy^2z^2\) gives \(h'(z)=0\), so \(h\) is constant. Thus
+  \[
+    f(x,y,z)=xy^2z^3+K.
+  \]
+\end{proof}
+
+\begin{example}
+  Decide whether \(\bF(x,y,z) = \langle yz,\ xz+y,\ xy-x\rangle\) is conservative.
+\end{example}
+
+\begin{proof}[Solution]
+  With \(P=yz\), \(Q=xz+y\), \(R=xy-x\):
+  \[
+    \curl\bF = (x - x)\bi + (y - (y-1))\bj + (z-z)\bk = \mathbf{j}\ne\zero.
+  \]
+  The \(\bj\)-component is \(P_z-R_x = y-(y-1)=1\). So \(\bF\) is not conservative.
+\end{proof}
+
+\begin{rmk}[Meaning of curl]
+  If \(\bF\) is the velocity field of a fluid, then \(\curl\bF(x,y,z)\) points along the axis about which a tiny paddle wheel at \((x,y,z)\) spins fastest (right-hand rule), and \(\abs{\curl\bF}\) measures how fast.
+  If \(\curl\bF=\zero\) at a point, \(\bF\) is called \textit{irrotational} there: the paddle wheel does not turn.
+  For the planar field \(\bF=\langle -y, x\rangle\) one gets \(\curl\bF=2\bk\) (counterclockwise rotation); for \(\bF=\langle x,y\rangle\) one gets \(\curl\bF=\zero\) (Figure~\ref{fig:fields}).
+\end{rmk}
+
+\begin{defn}[Divergence]
+  Let \(\bF=P\bi+Q\bj+R\bk\) be a vector field on \(\R^3\) such that \(P_x\), \(Q_y\), \(R_z\) exist. The \textit{divergence} of \(\bF\) is the scalar function
+  \[
+    \divg\bF=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}=\nabla\cdot\bF.
+  \]
+  For a field \(\bF=P\bi+Q\bj\) on \(\R^2\), \(\divg\bF=P_x+Q_y\).
+\end{defn}
+
+\begin{example}
+  Find \(\divg\bF\) for \(\bF(x,y,z) = xz\,\bi + xyz\,\bj - y^2\,\bk\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(\divg\bF=\partial_x(xz)+\partial_y(xyz)+\partial_z(-y^2) = z + xz + 0 = z+xz.\)
+\end{proof}
+
+\begin{thm}[Divergence of a curl]
+  If \(\bF=P\bi+Q\bj+R\bk\) is a vector field on \(\R^3\) and \(P,Q,R\) have continuous second-order partial derivatives, then \(\divg(\curl\bF)=0\).
+\end{thm}
+
+\begin{rmk}
+  Again the six mixed partials cancel in pairs by Clairaut. Hence if \(\divg\bF\ne0\), then \(\bF\) is \emph{not} the curl of any vector field.
+\end{rmk}
+
+\begin{example}
+  Show that \(\bF(x,y,z)=xz\,\bi+xyz\,\bj-y^2\,\bk\) cannot be written as \(\curl\mathbf{G}\) for any vector field \(\mathbf{G}\).
+\end{example}
+
+\begin{proof}[Solution]
+  We found \(\divg\bF = z+xz\ne0\). If \(\bF=\curl\mathbf{G}\), the theorem would give \(\divg\bF=\divg\curl\mathbf{G}=0\), a contradiction.
+\end{proof}
+
+\begin{rmk}[Meaning of divergence]
+  If \(\bF\) is the velocity field of a fluid, \(\divg\bF(x,y,z)\) is the net rate of flow outward from the point per unit volume. If \(\divg\bF=0\) everywhere, \(\bF\) is called \textit{incompressible}. In Figure~\ref{fig:fields}, \(\bF=\langle x,y\rangle\) has \(\divg\bF=2>0\): fluid streams away from every point.
+\end{rmk}
+
+\begin{figure}[h]
+  \centering
+  \begin{minipage}{0.45\textwidth}\centering
+    \includegraphics[width=\textwidth]{rotation}\\
+    \(\bF=\langle -y,x\rangle\): \(\curl\bF=2\bk\), \(\divg\bF=0\)
+  \end{minipage}\hfill
+  \begin{minipage}{0.45\textwidth}\centering
+    \includegraphics[width=\textwidth]{divergence}\\
+    \(\bF=\langle x,y\rangle\): \(\curl\bF=\zero\), \(\divg\bF=2\)
+  \end{minipage}
+  \caption{A rotational field (left) and an expanding field (right), drawn in the \(xy\)-plane.}\label{fig:fields}
+\end{figure}
+
+\begin{example}
+  Find the curl and divergence of \(\bF(x,y,z)=\langle e^x\sin y,\ e^y\sin z,\ e^z\sin x\rangle\).
+\end{example}
+
+\begin{proof}[Solution]
+  With \(P=e^x\sin y\), \(Q=e^y\sin z\), \(R=e^z\sin x\):
+  \begin{align*}
+    \curl\bF &= (R_y-Q_z)\bi+(P_z-R_x)\bj+(Q_x-P_y)\bk\\
+    &= (0 - e^y\cos z)\bi + (0 - e^z\cos x)\bj + (0 - e^x\cos y)\bk\\
+    &= -e^y\cos z\,\bi - e^z\cos x\,\bj - e^x\cos y\,\bk,\\
+    \divg\bF &= e^x\sin y + e^y\sin z + e^z\sin x.
+  \end{align*}
+\end{proof}
+
+\begin{example}
+  For \(\bF(x,y)=\langle\sin y,\ \cos x\rangle\) regarded as a field in \(\R^3\) with third component \(0\), find \(\curl\bF\) and \(\divg\bF\).
+\end{example}
+
+\begin{proof}[Solution]
+  Here \(P=\sin y\), \(Q=\cos x\), \(R=0\), and nothing depends on \(z\), so \(\curl\bF = (Q_x-P_y)\bk = (-\sin x-\cos y)\bk\) and \(\divg\bF = 0+0 = 0\).
+\end{proof}
+
+\begin{defn}[Laplace operator]
+  The \textit{Laplace operator} is \(\nabla^2=\nabla\cdot\nabla\). On a scalar function,
+  \[
+    \nabla^2 f=\divg(\nabla f)=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}+\frac{\partial^2f}{\partial z^2},
+  \]
+  and \textit{Laplace's equation} is \(\nabla^2f=0\). On a vector field it acts componentwise: \(\nabla^2\bF=\nabla^2P\,\bi+\nabla^2Q\,\bj+\nabla^2R\,\bk\).
+\end{defn}
+
+\begin{example}
+  Compute \(\nabla^2 f\) for \(f(x,y,z)=e^x\cos y+z^2\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f_{xx}=e^x\cos y\), \(f_{yy}=-e^x\cos y\), \(f_{zz}=2\). So \(\nabla^2f = 2\).
+\end{proof}
+
+\begin{thm}[Vector forms of Green's Theorem]
+  Let \(C\), \(D\), \(P\), \(Q\) satisfy the hypotheses of Green's Theorem, and let \(\bF = P\bi+Q\bj\). Let \(\mathbf{T}\) be the unit tangent vector to \(C\) (in the direction of orientation) and \(\mathbf{n}\) the outward unit normal. Then
+  \begin{align*}
+    \oint_C\bF\cdot\dif\mathbf{r} &= \oint_C\bF\cdot\mathbf{T}\dif s = \iint_D(\curl\bF)\cdot\bk\dif A,\\
+    \oint_C\bF\cdot\mathbf{n}\dif s &= \iint_D\divg\bF(x,y)\dif A.
+  \end{align*}
+  If \(C\) is given by \(\mathbf{r}(t)=x(t)\bi+y(t)\bj\), \(a\le t\le b\), then \(\mathbf{T}=\dfrac{x'(t)\bi+y'(t)\bj}{\abs{\mathbf{r}'(t)}}\) and \(\mathbf{n}=\dfrac{y'(t)\bi-x'(t)\bj}{\abs{\mathbf{r}'(t)}}\).
+\end{thm}
+
+\begin{rmk}
+  The first form says that the circulation of \(\bF\) (the line integral of its tangential component) equals the double integral of the vertical component of the curl; it is the original statement because \((\curl\bF)\cdot\bk=Q_x-P_y\). The second says that the \emph{flux} of \(\bF\) out through \(C\) equals the total divergence inside; it follows from the original statement applied to the field \(-Q\bi+P\bj\). Both are the planar versions of Stokes' Theorem and the Divergence Theorem.
+\end{rmk}
+
+\begin{example}
+  Let \(C\) be the positively oriented circle \(x^2+y^2=1\) and \(\bF(x,y)=\langle x^3,\ y^3\rangle\). Find the outward flux \(\oint_C\bF\cdot\mathbf{n}\dif s\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(\divg\bF = 3x^2+3y^2 = 3r^2\). By the divergence form of Green's Theorem,
+  \[
+    \oint_C\bF\cdot\mathbf{n}\dif s=\iint_D 3(x^2+y^2)\dif A=\int_0^{2\pi}\!\!\int_0^1 3r^2\cdot r\dif r\dif\theta = 2\pi\cdot\frac34=\frac{3\pi}{2}.
+  \]
+\end{proof}
+
+\begin{example}
+  Let \(C\) be the positively oriented boundary of the square \([0,2]\times[0,2]\) and \(\bF(x,y)=\langle -y,\ x\rangle\). Find both the circulation \(\oint_C\bF\cdot\dif\mathbf{r}\) and the outward flux \(\oint_C\bF\cdot\mathbf{n}\dif s\).
+\end{example}
+
+\begin{proof}[Solution]
+  We have \(\curl\bF=2\bk\), so \((\curl\bF)\cdot\bk=2\) and the circulation is \(\iint_D 2\dif A = 2\cdot4=8\). Also \(\divg\bF=\partial_x(-y)+\partial_y(x)=0\), so the flux is \(\iint_D 0\dif A=0\).
+  The values make sense: the field rotates about the origin, so it circulates along the boundary but, being tangent to circles about the origin, pushes no net fluid across the square's boundary.
+\end{proof}
+
+\end{document}

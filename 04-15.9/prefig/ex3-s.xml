@@ -1,0 +1,13 @@
+<diagram dimensions="(300,300)" margins="5">
+  <coordinates bbox="[-3,-0.5,3,3]">
+    <grid-axes xlabel="u" ylabel="v"/>
+    <polygon points="[(1.0000,1.0000),(2.0000,2.0000),(-2.0000,2.0000),(-1.0000,1.0000)]" fill="lightgreen" stroke="darkgreen" thickness="2"/>
+    <label anchor="(0,1.5)" alignment="center"><m>S</m></label>
+    <label anchor="(2.1,2.25)" alignment="center"><m>(2,2)</m></label>
+    <label anchor="(-2.1,2.25)" alignment="center"><m>(-2,2)</m></label>
+    <label anchor="(1.1,0.75)" alignment="center"><m>(1,1)</m></label>
+    <label anchor="(-1.1,0.75)" alignment="center"><m>(-1,1)</m></label>
+    <label anchor="(-2.2,1.5)" alignment="center"><m>u=-v</m></label>
+    <label anchor="(2.2,1.5)" alignment="center"><m>u=v</m></label>
+  </coordinates>
+</diagram>

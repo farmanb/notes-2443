@@ -1,0 +1,14 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>f(t) = (4-t**2, t)</definition>
+  <coordinates bbox="[-6,-4,5,3]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <line p1="(-5,-3)" p2="(0,2)" stroke="red" thickness="2" arrows="1"/>
+    <parametric-curve function="f" domain="(-3,2)" stroke="blue" thickness="2" arrows="1" arrow-location="-0.5"/>
+    <point p="(-5,-3)" fill="black" size="4"/>
+    <point p="(0,2)" fill="black" size="4"/>
+    <label anchor="(-5,-3)" alignment="southeast"><m>(-5,-3)</m></label>
+    <label anchor="(0,2)" alignment="northeast"><m>(0,2)</m></label>
+    <label anchor="(-3.2,1.0)" alignment="east"><m>C_1</m></label>
+    <label anchor="(3,-1.8)" alignment="southeast"><m>C_2</m></label>
+  </coordinates>
+</diagram>

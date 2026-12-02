@@ -1,0 +1,14 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>f(x) = 1/(1-x)</definition>
+  <definition>s2(x) = 1+x+x**2</definition>
+  <definition>s4(x) = 1+x+x**2+x**3+x**4</definition>
+  <coordinates bbox="[-1.5,-1,1.5,5]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <graph function="f" domain="(-1.5,0.8)" stroke="black" thickness="2"/>
+    <graph function="s2" domain="(-1.5,1.5)" stroke="blue" cliptobbox="yes"/>
+    <graph function="s4" domain="(-1.5,1.5)" stroke="red" cliptobbox="yes"/>
+    <label anchor="(0.75,4.3)" alignment="west"><m>f</m></label>
+    <label anchor="(1.2,3.6)" alignment="west"><m>s_2</m></label>
+    <label anchor="(-1.3,3.2)" alignment="west"><m>s_4</m></label>
+  </coordinates>
+</diagram>

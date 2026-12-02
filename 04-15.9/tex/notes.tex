@@ -1,0 +1,307 @@
+\documentclass[12pt]{amsart}
+\usepackage{../../../style}
+\title[Math 2443 -- Day 04]{Math 2443 Notes\\Day 04}
+\date{December 15, 2026}
+\author{Blake Farman}
+\address{Louisiana Tech University}
+
+\numberwithin{thm}{subsection}
+\newcommand{\jac}[4]{\frac{\partial(#1,#2)}{\partial(#3,#4)}}
+
+\begin{document}
+\maketitle
+\setcounter{section}{14}
+\section{Multiple Integrals}
+\setcounter{subsection}{8}
+\subsection{Change of Variables in Multiple Integrals}
+
+\subsubsection*{Recap: the substitutions we already know}
+
+Each of the coordinate systems we have used so far is a change of variables, and each came with an extra factor in the integrand.  That factor is a Jacobian, which we define below.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{lll}
+  \textbf{System} & \textbf{Substitution} & \textbf{Extra factor}\\ \hline
+  Polar & \(x = r\cos\theta,\ y = r\sin\theta\) & \(\dif A = r\dif r\dif\theta\)\\
+  Cylindrical & \(x = r\cos\theta,\ y = r\sin\theta,\ z = z\) & \(\dif V = r\dif z\dif r\dif\theta\)\\
+  Spherical & \(x = \rho\sin\phi\cos\theta,\ y = \rho\sin\phi\sin\theta,\ z = \rho\cos\phi\) & \(\dif V = \rho^2\sin\phi\dif\rho\dif\theta\dif\phi\)
+\end{tabular}
+\end{center}
+The goal today is to explain where these factors come from and to treat arbitrary substitutions, chosen to simplify either the integrand or the region.
+
+\subsubsection*{One variable}
+
+The Substitution Rule says that if \(x = g(u)\), \(a = g(c)\), \(b = g(d)\), then
+\[
+  \int_a^b f(x)\dif x = \int_c^d f(g(u))\,g'(u)\dif u = \int_c^d f(x(u))\frac{\dif x}{\dif u}\dif u.
+\]
+The factor \(\dif x/\dif u\) records how much the substitution stretches lengths.  In the plane, the analogous factor measures how much a substitution stretches \emph{area}.
+
+\subsubsection*{Transformations of the plane}
+
+\begin{defn}[Transformation]
+  A \textit{transformation} \(T\) from the \(uv\)-plane to the \(xy\)-plane is a function
+  \[T(u,v) = (x,y), \qquad x = g(u,v),\quad y = h(u,v).\]
+  We also write \(x = x(u,v)\), \(y = y(u,v)\).  We say \(T\) is a \textit{\(C^1\) transformation} if \(g\) and \(h\) have continuous first-order partial derivatives.  If \(T(u_1,v_1) = (x_1,y_1)\), the point \((x_1,y_1)\) is the \textit{image} of \((u_1,v_1)\).  The \textit{image of a region \(S\)} is the set \(R = T(S)\) of images of all points of \(S\).  The transformation \(T\) is \textit{one-to-one} if no two points have the same image; in that case it has an \textit{inverse transformation} \(T^{-1}\) from the \(xy\)-plane to the \(uv\)-plane, given by
+  \[u = G(x,y),\qquad v = H(x,y),\]
+  when we can solve for \(u\) and \(v\).
+\end{defn}
+
+To find the image of a region, first find the image of its boundary: a transformation sends the boundary of \(S\) to the boundary of \(R\).
+
+\begin{example}\label{ex:image}
+  The transformation \(T\) is given by \(x = u^2 - v^2\), \(y = 2uv\).  Find the image of the square \(S = \{(u,v) : 0\le u\le 1,\ 0\le v\le 1\}\).
+\end{example}
+\begin{proof}[Solution]
+  Label the sides of the square: \(S_1\) is \(v = 0\), \(S_2\) is \(u = 1\), \(S_3\) is \(v = 1\), \(S_4\) is \(u = 0\), each with parameter ranging over \([0,1]\).
+  \begin{itemize}
+    \item \(S_1\) (\(v=0\), \(0\le u\le 1\)): \(x = u^2\), \(y = 0\).  So \(S_1\) maps onto the segment \(0\le x\le 1\) on the \(x\)-axis.
+    \item \(S_2\) (\(u=1\), \(0\le v\le 1\)): \(x = 1 - v^2\), \(y = 2v\).  Since \(v = y/2\), we get \(x = 1 - \tfrac{y^2}{4}\), \(0\le y\le 2\): an arc of a parabola from \((1,0)\) to \((0,2)\).
+    \item \(S_3\) (\(v=1\), \(0\le u\le 1\)): \(x = u^2 - 1\), \(y = 2u\), so \(x = \tfrac{y^2}{4} - 1\), \(0\le y\le 2\): an arc of a parabola from \((-1,0)\) to \((0,2)\).
+    \item \(S_4\) (\(u=0\), \(0\le v\le 1\)): \(x = -v^2\), \(y = 0\).  This is the segment \(-1\le x\le 0\) on the \(x\)-axis.
+  \end{itemize}
+  Going counterclockwise around \(S\) (\(S_1, S_2, S_3, S_4\)) we travel counterclockwise around the image.  The image \(R\) is the region bounded by the \(x\)-axis and the two parabolas \(x = 1 - y^2/4\) and \(x = y^2/4 - 1\); see Figure~\ref{fig:ex1}.
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.42\textwidth]{ex1-s}\hfill
+  \includegraphics[width=0.42\textwidth]{ex1-r}
+  \caption{Example~\ref{ex:image}: the square \(S\) in the \(uv\)-plane (left) and its image \(R\) under \(x = u^2 - v^2\), \(y = 2uv\) (right).  The sides \(S_1,\dots,S_4\) are matched.}\label{fig:ex1}
+\end{figure}
+
+\subsubsection*{The Jacobian}
+
+\begin{defn}[Jacobian of a planar transformation]
+  The \textit{Jacobian} of the transformation \(T\) given by \(x = g(u,v)\), \(y = h(u,v)\) is
+  \[
+    \jac{x}{y}{u}{v} = \begin{vmatrix} \dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v}\\[2ex] \dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v}\end{vmatrix}
+    = \frac{\partial x}{\partial u}\frac{\partial y}{\partial v} - \frac{\partial x}{\partial v}\frac{\partial y}{\partial u}.
+  \]
+\end{defn}
+
+\begin{rmk}[Why the Jacobian is the area factor]
+  A small rectangle in the \(uv\)-plane with sides \(\Delta u\), \(\Delta v\) is sent by \(T\) to a region that is approximately the parallelogram spanned by \(\Delta u\,\mathbf{r}_u\) and \(\Delta v\,\mathbf{r}_v\), where \(\mathbf{r}(u,v) = \langle x(u,v), y(u,v)\rangle\).  Its area is \(\abs{\mathbf{r}_u\times\mathbf{r}_v}\Delta u\Delta v\), and \(\mathbf{r}_u\times\mathbf{r}_v\) has \(\mathbf{k}\)-component equal to the Jacobian.  So
+  \[\Delta A \approx \abs{\jac{x}{y}{u}{v}}\Delta u\,\Delta v.\]
+  Summing over all small rectangles gives a Riemann sum for the integral in the next theorem.
+\end{rmk}
+
+\begin{rmk}[Inverse transformations]
+  If \(T\) is one-to-one with inverse \(u = G(x,y)\), \(v = H(x,y)\), then
+  \[\jac{x}{y}{u}{v}\cdot\jac{u}{v}{x}{y} = 1.\]
+  So the Jacobian we need can be computed from whichever of \(T\), \(T^{-1}\) is easier to differentiate.
+\end{rmk}
+
+\begin{example}\label{ex:jac}
+  Find the Jacobian of \(x = u^2 + uv\), \(y = uv^2\).
+\end{example}
+\begin{proof}[Solution]
+  We have \(x_u = 2u + v\), \(x_v = u\), \(y_u = v^2\), \(y_v = 2uv\).  Thus
+  \[
+    \jac{x}{y}{u}{v} = \begin{vmatrix} 2u+v & u\\ v^2 & 2uv\end{vmatrix} = (2u+v)(2uv) - u v^2 = 4u^2v + uv^2.
+  \]
+\end{proof}
+
+\begin{thm}[Change of Variables in a Double Integral]\label{thm:cov2}
+  Let \(T\) be a \(C^1\) transformation whose Jacobian is nonzero and which maps a region \(S\) in the \(uv\)-plane onto a region \(R\) in the \(xy\)-plane.  Suppose \(f\) is continuous on \(R\), that \(R\) and \(S\) are type~I or type~II plane regions, and that \(T\) is one-to-one except possibly on the boundary of \(S\).  Then
+  \[
+    \iint_R f(x,y)\dif A = \iint_S f\bigl(x(u,v),y(u,v)\bigr)\,\abs{\jac{x}{y}{u}{v}}\dif u\dif v.
+  \]
+\end{thm}
+
+In short: express \(x\) and \(y\) in terms of \(u\) and \(v\), and replace
+\[\dif A = \abs{\jac{x}{y}{u}{v}}\dif u\dif v.\]
+Compare with \(\dif x = \frac{\dif x}{\dif u}\dif u\) in one variable; the absolute value of the Jacobian plays the role of the derivative.
+
+\begin{example}[Polar coordinates as a special case]\label{ex:polar}
+  Show that Theorem~\ref{thm:cov2} gives the familiar formula for polar coordinates.
+\end{example}
+\begin{proof}[Solution]
+  Here \(T(r,\theta) = (r\cos\theta, r\sin\theta)\), and
+  \[
+    \jac{x}{y}{r}{\theta} = \begin{vmatrix}\cos\theta & -r\sin\theta\\ \sin\theta & r\cos\theta\end{vmatrix} = r\cos^2\theta + r\sin^2\theta = r > 0.
+  \]
+  The transformation maps the rectangle \(S = [a,b]\times[\alpha,\beta]\) in the \(r\theta\)-plane onto a polar rectangle \(R\) (the Jacobian vanishes only at \(r=0\), which can lie only on the boundary of \(S\)), and
+  \[\iint_R f(x,y)\dif A = \int_\alpha^\beta\!\!\int_a^b f(r\cos\theta,r\sin\theta)\,r\dif r\dif\theta.\]
+\end{proof}
+
+\begin{example}\label{ex:ydA}
+  Use the change of variables \(x = u^2 - v^2\), \(y = 2uv\) to evaluate \(\iint_R y\dif A\), where \(R\) is the region bounded by the \(x\)-axis and the parabolas \(y^2 = 4 - 4x\) and \(y^2 = 4 + 4x\), \(y\ge 0\).
+\end{example}
+\begin{proof}[Solution]
+  This is the region \(R\) of Example~\ref{ex:image}: the parabolas are \(x = 1 - y^2/4\) and \(x = y^2/4 - 1\).  So \(R = T(S)\) with \(S = [0,1]\times[0,1]\), a far simpler region.  The Jacobian is
+  \[
+    \jac{x}{y}{u}{v} = \begin{vmatrix} 2u & -2v\\ 2v & 2u\end{vmatrix} = 4u^2 + 4v^2 > 0.
+  \]
+  By Theorem~\ref{thm:cov2},
+  \begin{align*}
+    \iint_R y\dif A &= \int_0^1\!\!\int_0^1 (2uv)\,4(u^2+v^2)\dif u\dif v = 8\int_0^1\!\!\int_0^1 (u^3v + uv^3)\dif u\dif v\\
+    &= 8\int_0^1\Bigl[\tfrac14u^4v + \tfrac12u^2v^3\Bigr]_{u=0}^{u=1}\dif v = 8\int_0^1\Bigl(\tfrac14v + \tfrac12v^3\Bigr)\dif v\\
+    &= 8\Bigl[\tfrac18v^2 + \tfrac18v^4\Bigr]_0^1 = 8\cdot\tfrac14 = 2.
+  \end{align*}
+\end{proof}
+
+\begin{rmk}[Choosing a transformation]
+  If the integrand \(f(x,y)\) is hard to integrate, let its form suggest the new variables (a troublesome combination such as \(\frac{x+y}{x-y}\) becomes a variable).  If the region is awkward, choose \(u,v\) so that the boundary curves become \(u=\)~const or \(v=\)~const.  Often it is easier to write \(u = G(x,y)\), \(v = H(x,y)\) first, then solve for \(x\), \(y\), or to compute \(\jac{x}{y}{u}{v}\) as the reciprocal of \(\jac{u}{v}{x}{y}\).
+\end{rmk}
+
+\begin{example}\label{ex:trap}
+  Evaluate \(\iint_R e^{(x+y)/(x-y)}\dif A\), where \(R\) is the trapezoidal region with vertices \((1,0)\), \((2,0)\), \((0,-2)\), and \((0,-1)\).
+\end{example}
+\begin{proof}[Solution]
+  The integrand suggests
+  \[u = x + y,\qquad v = x - y.\]
+  Solving, \(x = \tfrac12(u+v)\), \(y = \tfrac12(u-v)\), and
+  \[
+    \jac{x}{y}{u}{v} = \begin{vmatrix}\tfrac12 & \tfrac12\\ \tfrac12 & -\tfrac12\end{vmatrix} = -\tfrac14 - \tfrac14 = -\tfrac12.
+  \]
+  (Check: \(\jac{u}{v}{x}{y} = \begin{vmatrix}1&1\\1&-1\end{vmatrix} = -2\).)  The sides of \(R\) lie on the lines \(y = 0\), \(x - y = 2\), \(x = 0\), \(x - y = 1\).  In the \(uv\)-plane these become \(u = v\), \(v = 2\), \(u = -v\), \(v = 1\).  Hence \(S\) is the trapezoid with vertices \((1,1)\), \((2,2)\), \((-2,2)\), \((-1,1)\) (Figure~\ref{fig:ex3}):
+  \[S = \{(u,v) : 1\le v\le 2,\ -v\le u\le v\}.\]
+  Then, using \(\abs{-\tfrac12} = \tfrac12\),
+  \begin{align*}
+    \iint_R e^{(x+y)/(x-y)}\dif A &= \iint_S e^{u/v}\cdot\tfrac12\dif u\dif v = \tfrac12\int_1^2\!\!\int_{-v}^{v} e^{u/v}\dif u\dif v\\
+    &= \tfrac12\int_1^2\Bigl[v\,e^{u/v}\Bigr]_{u=-v}^{u=v}\dif v = \tfrac12\int_1^2 v\,(e - e^{-1})\dif v\\
+    &= \tfrac12(e-e^{-1})\cdot\tfrac32 = \tfrac34\,(e - e^{-1}).
+  \end{align*}
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.42\textwidth]{ex3-s}\hfill
+  \includegraphics[width=0.42\textwidth]{ex3-r}
+  \caption{Example~\ref{ex:trap}: the trapezoid \(S\) in the \(uv\)-plane (left) and the trapezoid \(R\) in the \(xy\)-plane (right), related by \(u = x+y\), \(v = x-y\).}\label{fig:ex3}
+\end{figure}
+
+\begin{example}\label{ex:ellipse}
+  Evaluate \(\iint_R x^2\dif A\), where \(R\) is the region bounded by the ellipse \(9x^2 + 4y^2 = 36\), using \(x = 2u\), \(y = 3v\).
+\end{example}
+\begin{proof}[Solution]
+  Substituting, \(9x^2 + 4y^2 = 36u^2 + 36v^2\), so the ellipse is the unit circle \(u^2 + v^2 = 1\) and \(S\) is the unit disk.  The Jacobian is
+  \[\jac{x}{y}{u}{v} = \begin{vmatrix} 2 & 0\\ 0 & 3\end{vmatrix} = 6.\]
+  Hence
+  \[\iint_R x^2\dif A = \iint_S (2u)^2\cdot 6\dif u\dif v = 24\iint_S u^2\dif u\dif v.\]
+  Now use polar coordinates in the \(uv\)-plane: \(\iint_S u^2\dif A = \int_0^{2\pi}\!\!\int_0^1 r^2\cos^2\theta\, r\dif r\dif\theta = \tfrac14\cdot\pi = \tfrac\pi4\).  Therefore \(\iint_R x^2\dif A = 24\cdot\frac\pi4 = 6\pi\).  (With \(f=1\) the same substitution gives \(\operatorname{Area}(R) = 6\cdot\pi = 6\pi\); in general an ellipse with semi-axes \(a,b\) has area \(\pi ab\).)
+\end{proof}
+
+\begin{example}\label{ex:linear}
+  Evaluate \(\iint_R (x - 3y)\dif A\), where \(R\) is the triangle with vertices \((0,0)\), \((2,1)\), \((1,2)\), using \(x = 2u + v\), \(y = u + 2v\).
+\end{example}
+\begin{proof}[Solution]
+  The Jacobian is \(\begin{vmatrix}2&1\\1&2\end{vmatrix} = 3\).  Linear maps send line segments to line segments, so \(S\) is the triangle whose vertices map to those of \(R\): \(T(0,0) = (0,0)\), \(T(1,0) = (2,1)\), \(T(0,1) = (1,2)\).  So \(S\) has vertices \((0,0)\), \((1,0)\), \((0,1)\), i.e.\ \(0\le u\le 1\), \(0\le v\le 1-u\).  Also \(x - 3y = 2u + v - 3u - 6v = -u - 5v\).  Then
+  \begin{align*}
+    \iint_R (x-3y)\dif A &= 3\int_0^1\!\!\int_0^{1-u}(-u - 5v)\dif v\dif u = 3\int_0^1\Bigl[-uv - \tfrac52v^2\Bigr]_{v=0}^{v=1-u}\dif u\\
+    &= 3\int_0^1\Bigl(-u(1-u) - \tfrac52(1-u)^2\Bigr)\dif u = 3\Bigl(-\tfrac16 - \tfrac56\Bigr) = -3.
+  \end{align*}
+\end{proof}
+
+\begin{example}\label{ex:findT}
+  Let \(R\) be the parallelogram bounded by the lines \(y = 2x - 1\), \(y = 2x + 1\), \(y = 1 - x\), \(y = 3 - x\).  Find a transformation that maps a rectangle with sides parallel to the axes onto \(R\), and use it to compute \(\iint_R (y - 2x)^2\dif A\).
+\end{example}
+\begin{proof}[Solution]
+  Put \(u = y - 2x\) and \(v = x + y\).  The sides of \(R\) are \(u = -1\), \(u = 1\), \(v = 1\), \(v = 3\), so \(S = [-1,1]\times[1,3]\) is a rectangle.  Solve: subtracting, \(v - u = 3x\), so
+  \[x = \tfrac13(v - u),\qquad y = v - x = \tfrac13(2v + u).\]
+  The Jacobian is
+  \[\jac{x}{y}{u}{v} = \begin{vmatrix}-\tfrac13 & \tfrac13\\ \tfrac13 & \tfrac23\end{vmatrix} = -\tfrac29 - \tfrac19 = -\tfrac13,\]
+  so \(\abs{\jac{x}{y}{u}{v}} = \tfrac13\).  Then
+  \[\iint_R (y-2x)^2\dif A = \int_1^3\!\!\int_{-1}^{1}u^2\cdot\tfrac13\dif u\dif v = \tfrac13\cdot\tfrac23\cdot 2 = \tfrac49.\]
+  (With integrand \(1\), the area of \(R\) is \(2\cdot 2\cdot\frac13 = \frac43\).)
+\end{proof}
+
+\begin{example}\label{ex:hyp}
+  Let \(R\) be the region in the first quadrant bounded by the lines \(y = x\), \(y = 3x\) and the hyperbolas \(xy = 1\), \(xy = 3\) (Figure~\ref{fig:hyp}).  Evaluate \(\iint_R xy\dif A\).
+\end{example}
+\begin{proof}[Solution]
+  The boundary curves are level sets of \(xy\) and of \(y/x\), so take
+  \[u = xy,\qquad v = \frac yx.\]
+  Then \(S = [1,3]\times[1,3]\).  In the first quadrant, \(uv = y^2\) and \(u/v = x^2\), so
+  \[x = \sqrt{u/v} = u^{1/2}v^{-1/2},\qquad y = \sqrt{uv} = u^{1/2}v^{1/2}.\]
+  The Jacobian is
+  \[
+    \jac{x}{y}{u}{v} = \begin{vmatrix}\tfrac12u^{-1/2}v^{-1/2} & -\tfrac12u^{1/2}v^{-3/2}\\[1ex] \tfrac12u^{-1/2}v^{1/2} & \tfrac12u^{1/2}v^{-1/2}\end{vmatrix}
+    = \tfrac14v^{-1} + \tfrac14v^{-1} = \frac{1}{2v}.
+  \]
+  (Check: \(\jac{u}{v}{x}{y} = \begin{vmatrix}y & x\\ -y/x^2 & 1/x\end{vmatrix} = \frac yx + \frac yx = 2v\).)  Therefore
+  \[
+    \iint_R xy\dif A = \int_1^3\!\!\int_1^3 u\cdot\frac1{2v}\dif u\dif v = \tfrac12\Bigl(\int_1^3u\dif u\Bigr)\Bigl(\int_1^3\frac{\dif v}{v}\Bigr) = \tfrac12\cdot4\cdot\ln 3 = 2\ln 3.
+  \]
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.42\textwidth]{hyp-r}
+  \caption{Example~\ref{ex:hyp}: the region \(R\) bounded by \(y=x\), \(y=3x\), \(xy=1\), \(xy=3\).  Under \(u = xy\), \(v = y/x\) it corresponds to the square \(1\le u\le 3\), \(1\le v\le 3\).}\label{fig:hyp}
+\end{figure}
+
+\subsubsection*{Triple integrals}
+
+Let \(T\) be a transformation from \(uvw\)-space to \(xyz\)-space,
+\[x = g(u,v,w),\qquad y = h(u,v,w),\qquad z = k(u,v,w).\]
+
+\begin{defn}[Jacobian of a spatial transformation]
+  The \textit{Jacobian} of \(T\) is the \(3\times3\) determinant
+  \[
+    \frac{\partial(x,y,z)}{\partial(u,v,w)} = \begin{vmatrix}
+      \dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v} & \dfrac{\partial x}{\partial w}\\[2ex]
+      \dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v} & \dfrac{\partial y}{\partial w}\\[2ex]
+      \dfrac{\partial z}{\partial u} & \dfrac{\partial z}{\partial v} & \dfrac{\partial z}{\partial w}
+    \end{vmatrix}.
+  \]
+\end{defn}
+
+\begin{thm}[Change of Variables in a Triple Integral]\label{thm:cov3}
+  Under hypotheses analogous to those of Theorem~\ref{thm:cov2} (\(T\) is \(C^1\), one-to-one except possibly on the boundary, with nonzero Jacobian, mapping a solid region \(S\) onto \(R\); \(f\) continuous on \(R\)),
+  \[
+    \iiint_R f(x,y,z)\dif V = \iiint_S f\bigl(x(u,v,w),y(u,v,w),z(u,v,w)\bigr)\,\abs{\frac{\partial(x,y,z)}{\partial(u,v,w)}}\dif u\dif v\dif w.
+  \]
+\end{thm}
+
+\begin{example}[Spherical coordinates]\label{ex:sph}
+  Derive the volume element for spherical coordinates from Theorem~\ref{thm:cov3}.
+\end{example}
+\begin{proof}[Solution]
+  Take \(x = \rho\sin\phi\cos\theta\), \(y = \rho\sin\phi\sin\theta\), \(z = \rho\cos\phi\), with variables ordered \((\rho,\theta,\phi)\).  Then
+  \[
+    \frac{\partial(x,y,z)}{\partial(\rho,\theta,\phi)} = \begin{vmatrix}
+      \sin\phi\cos\theta & -\rho\sin\phi\sin\theta & \rho\cos\phi\cos\theta\\
+      \sin\phi\sin\theta & \rho\sin\phi\cos\theta & \rho\cos\phi\sin\theta\\
+      \cos\phi & 0 & -\rho\sin\phi
+    \end{vmatrix}.
+  \]
+  Expanding along the third row,
+  \begin{align*}
+    &= \cos\phi\begin{vmatrix}-\rho\sin\phi\sin\theta & \rho\cos\phi\cos\theta\\ \rho\sin\phi\cos\theta & \rho\cos\phi\sin\theta\end{vmatrix}
+    - \rho\sin\phi\begin{vmatrix}\sin\phi\cos\theta & -\rho\sin\phi\sin\theta\\ \sin\phi\sin\theta & \rho\sin\phi\cos\theta\end{vmatrix}\\
+    &= \cos\phi\bigl(-\rho^2\sin\phi\cos\phi\sin^2\theta - \rho^2\sin\phi\cos\phi\cos^2\theta\bigr) - \rho\sin\phi\bigl(\rho\sin^2\phi\cos^2\theta + \rho\sin^2\phi\sin^2\theta\bigr)\\
+    &= -\rho^2\sin\phi\cos^2\phi - \rho^2\sin^3\phi = -\rho^2\sin\phi.
+  \end{align*}
+  Since \(0\le\phi\le\pi\), \(\sin\phi\ge0\), so the absolute value is \(\rho^2\sin\phi\), and
+  \[\iiint_R f\dif V = \iiint_S f(\rho\sin\phi\cos\theta,\rho\sin\phi\sin\theta,\rho\cos\phi)\,\rho^2\sin\phi\dif\rho\dif\theta\dif\phi.\]
+  The same method with \(x = r\cos\theta\), \(y = r\sin\theta\), \(z = z\) gives the cylindrical factor \(r\).
+\end{proof}
+
+\begin{example}\label{ex:ellipsoid}
+  Let \(E\) be the solid ellipsoid \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2}\le 1\).  Use \(x = au\), \(y = bv\), \(z = cw\) to compute (a) the volume of \(E\) and (b) \(\iiint_E z^2\dif V\).
+\end{example}
+\begin{proof}[Solution]
+  The solid \(E\) is the image of the unit ball \(B: u^2+v^2+w^2\le 1\).  The Jacobian is
+  \[\frac{\partial(x,y,z)}{\partial(u,v,w)} = \begin{vmatrix}a&0&0\\0&b&0\\0&0&c\end{vmatrix} = abc.\]
+  (a) \(\operatorname{Vol}(E) = \iiint_B abc\dif V = abc\cdot\operatorname{Vol}(B) = \tfrac43\pi abc\).
+
+  (b) \(\iiint_E z^2\dif V = \iiint_B c^2w^2\cdot abc\dif V = abc^3\iiint_B w^2\dif V\).  Use spherical coordinates for the ball, with \(w = \rho\cos\phi\):
+  \[\iiint_B w^2\dif V = \int_0^{2\pi}\!\!\int_0^\pi\!\!\int_0^1\rho^2\cos^2\phi\,\rho^2\sin\phi\dif\rho\dif\phi\dif\theta = 2\pi\cdot\tfrac23\cdot\tfrac15 = \tfrac{4\pi}{15}.\]
+  Hence \(\iiint_E z^2\dif V = \tfrac{4\pi}{15}abc^3\).
+\end{proof}
+
+\begin{example}\label{ex:uvw}
+  Let \(T\) be given by \(x = uv\), \(y = vw\), \(z = wu\), and let \(R\) be the image of the cube \(S = [0,1]^3\).  Find the Jacobian of \(T\) and the volume of \(R\).
+\end{example}
+\begin{proof}[Solution]
+  \[
+    \frac{\partial(x,y,z)}{\partial(u,v,w)} = \begin{vmatrix} v & u & 0\\ 0 & w & v\\ w & 0 & u\end{vmatrix}
+    = v(wu - 0) - u(0 - vw) + 0 = 2uvw.
+  \]
+  On the cube \(u,v,w\ge0\), and \(T\) is one-to-one on the interior (from \(x,y,z>0\) we recover \(u = \sqrt{xyz}/y\), \(v = \sqrt{xyz}/z\), \(w = \sqrt{xyz}/x\)), with the Jacobian vanishing only on the boundary faces.  Therefore
+  \[\operatorname{Vol}(R) = \iiint_S 2uvw\dif V = 2\Bigl(\int_0^1u\dif u\Bigr)^3 = 2\cdot\tfrac18 = \tfrac14.\]
+\end{proof}
+
+\end{document}

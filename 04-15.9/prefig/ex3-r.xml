@@ -1,0 +1,9 @@
+<diagram dimensions="(300,300)" margins="5">
+  <coordinates bbox="[-1,-2.5,3,1]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <polygon points="[(1.0000,0.0000),(2.0000,0.0000),(0.0000,-2.0000),(0.0000,-1.0000)]" fill="lightblue" stroke="blue" thickness="2"/>
+    <label anchor="(0.4,-1.2)" alignment="center"><m>R</m></label>
+    <label anchor="(1.9,-1.1)" alignment="center"><m>x-y=2</m></label>
+    <label anchor="(1.05,-0.3)" alignment="center"><m>x-y=1</m></label>
+  </coordinates>
+</diagram>

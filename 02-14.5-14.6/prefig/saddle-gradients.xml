@@ -1,0 +1,24 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>f(x,y) = x**2 - y**2</definition>
+  <coordinates bbox="[-3,-3,3,3]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <implicit-curve function="f" k="1" stroke="blue" thickness="2"/>
+    <implicit-curve function="f" k="-1" stroke="blue" thickness="2"/>
+    <implicit-curve function="f" k="4" stroke="blue" thickness="2"/>
+    <implicit-curve function="f" k="-4" stroke="blue" thickness="2"/>
+    <line p1="(-3,-3)" p2="(3,3)" stroke="blue" thickness="2"/>
+    <line p1="(-3,3)" p2="(3,-3)" stroke="blue" thickness="2"/>
+    <vector v="(0.5,-0.25)" tail="(1,0.5)" stroke="red" thickness="2"/>
+    <vector v="(1,-0.5)" tail="(2,1)" stroke="red" thickness="2"/>
+    <vector v="(-0.5,-0.25)" tail="(-1,0.5)" stroke="red" thickness="2"/>
+    <vector v="(-1,-0.5)" tail="(-2,1)" stroke="red" thickness="2"/>
+    <vector v="(0.5,0.25)" tail="(1,-0.5)" stroke="red" thickness="2"/>
+    <vector v="(1,0.5)" tail="(2,-1)" stroke="red" thickness="2"/>
+    <vector v="(-0.5,0.25)" tail="(-1,-0.5)" stroke="red" thickness="2"/>
+    <vector v="(-1,0.5)" tail="(-2,-1)" stroke="red" thickness="2"/>
+    <vector v="(0.25,-0.5)" tail="(0.5,1)" stroke="red" thickness="2"/>
+    <vector v="(-0.25,-0.5)" tail="(-0.5,1)" stroke="red" thickness="2"/>
+    <vector v="(0.25,0.5)" tail="(0.5,-1)" stroke="red" thickness="2"/>
+    <vector v="(-0.25,0.5)" tail="(-0.5,-1)" stroke="red" thickness="2"/>
+  </coordinates>
+</diagram>

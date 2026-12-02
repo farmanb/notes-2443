@@ -1,0 +1,12 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>f(x,y) = x*y</definition>
+  <coordinates bbox="[-1,-1,7,7]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <implicit-curve function="f" k="6" stroke="blue" thickness="2"/>
+    <line p1="(-1,4.6667)" p2="(6,0)" stroke="darkgreen" thickness="2"/>
+    <point p="(3,2)" fill="black"/>
+    <vector v="(2,3)" tail="(3,2)" stroke="red" thickness="2"/>
+    <label anchor="(5,5)" alignment="east"><m>\nabla f(3,2)</m></label>
+    <label anchor="(1.2,5.2)" alignment="east"><m>xy=6</m></label>
+  </coordinates>
+</diagram>

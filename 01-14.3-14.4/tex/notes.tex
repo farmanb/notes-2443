@@ -1,0 +1,497 @@
+\documentclass[12pt]{amsart}
+\usepackage{../../../style}
+\title[Math 2443 -- Day 01]{Math 2443 Notes\\Day 01}
+\date{December 3, 2026}
+\author{Blake Farman}
+\address{Louisiana Tech University}
+
+\numberwithin{thm}{subsection}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\maketitle
+\setcounter{section}{13}
+\section{Partial Derivatives}
+\setcounter{subsection}{2}
+\subsection{Partial Derivatives}
+
+\subsubsection*{Partial derivatives of functions of two variables}
+
+\begin{defn}[Partial derivative at a point]
+  Let \(f\) be a function of two variables and let \((a,b)\) be a point in its domain (with the domain containing a disk around \((a,b)\)).
+  The \textit{partial derivative of \(f\) with respect to \(x\) at \((a,b)\)} is the ordinary derivative at \(a\) of the one-variable function \(g(x)=f(x,b)\):
+  \[f_x(a,b) = g'(a) = \lim_{h\to 0}\frac{f(a+h,b)-f(a,b)}{h}.\]
+  The \textit{partial derivative of \(f\) with respect to \(y\) at \((a,b)\)} is the derivative at \(b\) of \(G(y)=f(a,y)\):
+  \[f_y(a,b) = G'(b) = \lim_{h\to 0}\frac{f(a,b+h)-f(a,b)}{h}.\]
+\end{defn}
+
+\begin{defn}[Partial derivative functions]
+  If \(f\) is a function of two variables, its \textit{partial derivatives} are the functions
+  \[f_x(x,y)=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}{h},\qquad f_y(x,y)=\lim_{h\to 0}\frac{f(x,y+h)-f(x,y)}{h}\]
+  defined at every point where the limits exist.
+\end{defn}
+
+\begin{rmk}[Notation]
+  If \(z=f(x,y)\), the following all mean the same thing:
+  \[f_x(x,y)=f_x=\frac{\partial f}{\partial x}=\frac{\partial}{\partial x}f(x,y)=\frac{\partial z}{\partial x}=f_1=D_1f=D_xf,\]
+  \[f_y(x,y)=f_y=\frac{\partial f}{\partial y}=\frac{\partial}{\partial y}f(x,y)=\frac{\partial z}{\partial y}=f_2=D_2f=D_yf.\]
+  The symbol \(\partial f/\partial x\) is a single symbol; it is not a quotient of differentials.
+\end{rmk}
+
+\begin{prop}[Rule for computing partial derivatives of \(z=f(x,y)\)]
+  \begin{enumerate}[(1)]
+    \item To find \(f_x\), regard \(y\) as a constant and differentiate \(f(x,y)\) with respect to \(x\).
+    \item To find \(f_y\), regard \(x\) as a constant and differentiate \(f(x,y)\) with respect to \(y\).
+  \end{enumerate}
+  All the usual one-variable rules (sum, product, quotient, chain) apply with the frozen variable treated as a constant.
+\end{prop}
+
+\begin{example}
+  Use the limit definition to find \(f_x\) and \(f_y\) for \(f(x,y)=xy^2-x^3y\).
+\end{example}
+
+\begin{proof}[Solution]
+  For \(f_x\),
+  \begin{align*}
+    \frac{f(x+h,y)-f(x,y)}{h}
+    &=\frac{(x+h)y^2-(x+h)^3y-xy^2+x^3y}{h}\\
+    &=\frac{hy^2-y(3x^2h+3xh^2+h^3)}{h}\\
+    &= y^2-y(3x^2+3xh+h^2)\longrightarrow y^2-3x^2y.
+  \end{align*}
+  For \(f_y\),
+  \begin{align*}
+    \frac{f(x,y+h)-f(x,y)}{h}
+    &=\frac{x(y+h)^2-x^3(y+h)-xy^2+x^3y}{h}\\
+    &=\frac{x(2yh+h^2)-x^3h}{h}=2xy+xh-x^3\longrightarrow 2xy-x^3.
+  \end{align*}
+  So \(f_x=y^2-3x^2y\) and \(f_y=2xy-x^3\), exactly what the rule gives.
+\end{proof}
+
+\begin{example}
+  If \(f(x,y)=x^3+x^2y^3-2y^2\), find \(f_x(2,1)\) and \(f_y(2,1)\).
+\end{example}
+
+\begin{proof}[Solution]
+  Holding \(y\) constant, \(f_x(x,y)=3x^2+2xy^3\), so \(f_x(2,1)=3\cdot 4+2\cdot 2\cdot 1=16\).
+  Holding \(x\) constant, \(f_y(x,y)=3x^2y^2-4y\), so \(f_y(2,1)=3\cdot 4\cdot 1-4=8\).
+\end{proof}
+
+\begin{example}
+  If \(f(x,y)=\sin\!\left(\dfrac{x}{1+y}\right)\), find \(\dfrac{\partial f}{\partial x}\) and \(\dfrac{\partial f}{\partial y}\).
+\end{example}
+
+\begin{proof}[Solution]
+  Use the one-variable chain rule. Treating \(y\) as constant,
+  \[\frac{\partial f}{\partial x}=\cos\!\left(\frac{x}{1+y}\right)\cdot\frac{1}{1+y}.\]
+  Treating \(x\) as constant, \(\dfrac{\partial}{\partial y}\dfrac{x}{1+y}=-\dfrac{x}{(1+y)^2}\), so
+  \[\frac{\partial f}{\partial y}=-\cos\!\left(\frac{x}{1+y}\right)\cdot\frac{x}{(1+y)^2}.\]
+\end{proof}
+
+\subsubsection*{Interpretations of partial derivatives}
+
+\begin{prop}[Geometric meaning]
+  Let \(S\) be the graph \(z=f(x,y)\) and let \(P=(a,b,c)\) with \(c=f(a,b)\).
+  The plane \(y=b\) cuts \(S\) in a curve \(C_1\) (the graph of \(g(x)=f(x,b)\)), and the plane \(x=a\) cuts \(S\) in a curve \(C_2\) (the graph of \(G(y)=f(a,y)\)).
+  Then \(f_x(a,b)\) is the slope of the tangent line \(T_1\) to \(C_1\) at \(P\) (measured in the \(x\)-direction), and \(f_y(a,b)\) is the slope of the tangent line \(T_2\) to \(C_2\) at \(P\) (measured in the \(y\)-direction).
+\end{prop}
+
+\begin{prop}[Rates of change]
+  If \(z=f(x,y)\), then \(\partial z/\partial x\) is the rate of change of \(z\) with respect to \(x\) when \(y\) is held fixed, and \(\partial z/\partial y\) is the rate of change of \(z\) with respect to \(y\) when \(x\) is held fixed.
+\end{prop}
+
+\begin{example}
+  If \(f(x,y)=4-x^2-2y^2\), find \(f_x(1,1)\) and \(f_y(1,1)\) and interpret them as slopes.
+\end{example}
+
+\begin{proof}[Solution]
+  \(f_x=-2x\) and \(f_y=-4y\), so \(f_x(1,1)=-2\) and \(f_y(1,1)=-4\).
+  The plane \(y=1\) meets the paraboloid in the parabola \(z=2-x^2\), \(y=1\); its tangent line at \((1,1,1)\) has slope \(-2\) (it slopes downward in the positive \(x\)-direction).
+  The plane \(x=1\) meets it in the parabola \(z=3-2y^2\), \(x=1\), whose tangent line at \((1,1,1)\) has slope \(-4\).
+  See Figure~\ref{fig:traces}.
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[view={125}{25}, xlabel={$x$}, ylabel={$y$}, zlabel={$z$},
+        width=0.44\textwidth, zmin=-1, zmax=4.5, xmin=-1.5, xmax=2, ymin=-1.5, ymax=2,
+        ticks=none, title={$y=1$: curve $C_1$, tangent $T_1$}, title style={font=\small}]
+      \addplot3[surf, opacity=0.45, colormap={b}{color=(blue!10) color=(blue!40)}, shader=flat, draw=blue!40,
+        domain=-1.2:1.8, y domain=-1.2:1.5, samples=14, samples y=14]{4-x^2-2*y^2};
+      \addplot3[thick, blue, domain=-1.2:1.6, samples=15] ({x},{1},{2-x^2});
+      \addplot3[thick, red, domain=0:2] ({x},{1},{1-2*(x-1)});
+      \addplot3[only marks, mark=*, mark size=1.5pt] coordinates {(1,1,1)};
+    \end{axis}
+  \end{tikzpicture}
+  \begin{tikzpicture}
+    \begin{axis}[view={125}{25}, xlabel={$x$}, ylabel={$y$}, zlabel={$z$},
+        width=0.44\textwidth, zmin=-1, zmax=4.5, xmin=-1.5, xmax=2, ymin=-1.5, ymax=2,
+        ticks=none, title={$x=1$: curve $C_2$, tangent $T_2$}, title style={font=\small}]
+      \addplot3[surf, opacity=0.45, colormap={b}{color=(blue!10) color=(blue!40)}, shader=flat, draw=blue!40,
+        domain=-1.2:1.8, y domain=-1.2:1.5, samples=14, samples y=14]{4-x^2-2*y^2};
+      \addplot3[thick, blue, domain=-1.2:1.5, samples=15] ({1},{x},{3-2*x^2});
+      \addplot3[thick, red, domain=0.4:1.6] ({1},{x},{1-4*(x-1)});
+      \addplot3[only marks, mark=*, mark size=1.5pt] coordinates {(1,1,1)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The paraboloid \(z=4-x^2-2y^2\) with the traces \(C_1\) (plane \(y=1\)) and \(C_2\) (plane \(x=1\)) through \(P=(1,1,1)\), and their tangent lines of slopes \(f_x(1,1)=-2\) and \(f_y(1,1)=-4\).}
+  \label{fig:traces}
+\end{figure}
+
+\begin{example}
+  The body mass index of a person of mass \(m\) kg and height \(h\) m is \(B(m,h)=m/h^2\).
+  Find the partial derivatives of \(B\) at \(m=64\), \(h=1.68\) and interpret them.
+\end{example}
+
+\begin{proof}[Solution]
+  \(\dfrac{\partial B}{\partial m}=\dfrac1{h^2}\), so \(\dfrac{\partial B}{\partial m}(64,1.68)=\dfrac1{(1.68)^2}\approx 0.35\ (\mathrm{kg/m^2})/\mathrm{kg}\).
+  Holding height fixed, each extra kilogram raises the BMI by about \(0.35\).
+
+  \(\dfrac{\partial B}{\partial h}=-\dfrac{2m}{h^3}\), so \(\dfrac{\partial B}{\partial h}(64,1.68)=-\dfrac{128}{(1.68)^3}\approx -27\ (\mathrm{kg/m^2})/\mathrm{m}\).
+  Holding weight fixed, each extra centimeter of height lowers the BMI by about \(0.27\).
+\end{proof}
+
+\begin{example}[Estimating from a table]
+  Let \(I=f(T,H)\) be the heat index (perceived temperature, \({}^\circ\)F) at actual temperature \(T\) and relative humidity \(H\%\).
+  From the National Weather Service table: \(f(96,70)=125\), \(f(98,70)=133\), \(f(94,70)=118\), \(f(96,75)=130\), \(f(96,65)=121\).
+  Estimate \(f_T(96,70)\) and \(f_H(96,70)\).
+\end{example}
+
+\begin{proof}[Solution]
+  Use difference quotients (with \(h=\pm2\) for \(T\), \(h=\pm5\) for \(H\)) and average the two sides:
+  \[f_T(96,70)\approx\frac12\left(\frac{133-125}{2}+\frac{118-125}{-2}\right)=\frac12(4+3.5)=3.75,\]
+  \[f_H(96,70)\approx\frac12\left(\frac{130-125}{5}+\frac{121-125}{-5}\right)=\frac12(1+0.8)=0.9.\]
+  At \(96^\circ\)F and \(70\%\) humidity the heat index rises about \(3.75^\circ\)F per degree of actual temperature and about \(0.9^\circ\)F per percentage point of humidity.
+\end{proof}
+
+\subsubsection*{Implicit differentiation}
+
+\begin{prop}[Partial derivatives of an implicitly defined function]
+  If \(z\) is defined implicitly as a function of \(x\) and \(y\) by an equation \(F(x,y,z)=0\), find \(\partial z/\partial x\) by differentiating the equation with respect to \(x\), treating \(y\) as a constant and \(z\) as a function of \((x,y)\), and then solving for \(\partial z/\partial x\). Likewise for \(\partial z/\partial y\).
+\end{prop}
+
+\begin{example}
+  Find \(\partial z/\partial x\) and \(\partial z/\partial y\) if \(x^3+y^3+z^3+6xyz+4=0\), and evaluate them at \((-1,1,2)\).
+\end{example}
+
+\begin{proof}[Solution]
+  Differentiating with respect to \(x\):
+  \[3x^2+3z^2\frac{\partial z}{\partial x}+6yz+6xy\frac{\partial z}{\partial x}=0
+  \implies \frac{\partial z}{\partial x}=-\frac{x^2+2yz}{z^2+2xy}.\]
+  Differentiating with respect to \(y\):
+  \[3y^2+3z^2\frac{\partial z}{\partial y}+6xz+6xy\frac{\partial z}{\partial y}=0
+  \implies \frac{\partial z}{\partial y}=-\frac{y^2+2xz}{z^2+2xy}.\]
+  The point \((-1,1,2)\) satisfies the equation (\(-1+1+8-12+4=0\)). There
+  \[\frac{\partial z}{\partial x}=-\frac{1+4}{4-2}=-\frac52,\qquad \frac{\partial z}{\partial y}=-\frac{1-4}{4-2}=\frac32.\]
+\end{proof}
+
+\subsubsection*{Functions of three or more variables}
+
+\begin{defn}[Partial derivatives in \(n\) variables]
+  If \(u=f(x_1,\dots,x_n)\), the partial derivative with respect to the \(i\)th variable is
+  \begin{multline*}\frac{\partial u}{\partial x_i}=\lim_{h\to0}\frac{1}{h}\Bigl[f(x_1,\dots,x_{i-1},x_i+h,x_{i+1},\dots,x_n)\\
+-f(x_1,\dots,x_i,\dots,x_n)\Bigr],\end{multline*}
+  also written \(f_{x_i}=f_i=D_if\). For \(f(x,y,z)\) this gives, for instance,
+  \[f_x(x,y,z)=\lim_{h\to0}\frac{f(x+h,y,z)-f(x,y,z)}{h}.\]
+  To compute it, treat all variables except \(x_i\) as constants.
+  For \(w=f(x,y,z)\), \(f_x=\partial w/\partial x\) is the rate of change of \(w\) with respect to \(x\) when \(y\) and \(z\) are held fixed; there is no graph to picture, since it would lie in four-dimensional space.
+\end{defn}
+
+\begin{example}
+  Find \(f_x\), \(f_y\), \(f_z\) if \(f(x,y,z)=e^{xy}\ln z\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f_x=y\,e^{xy}\ln z\), \(f_y=x\,e^{xy}\ln z\), \(f_z=\dfrac{e^{xy}}{z}\).
+\end{proof}
+
+\subsubsection*{Higher derivatives}
+
+\begin{defn}[Second partial derivatives]
+  For \(z=f(x,y)\), the \textit{second partial derivatives} are
+  \begin{align*}
+    (f_x)_x&=f_{xx}=f_{11}=\frac{\partial^2f}{\partial x^2}, &
+    (f_x)_y&=f_{xy}=f_{12}=\frac{\partial^2f}{\partial y\,\partial x},\\
+    (f_y)_x&=f_{yx}=f_{21}=\frac{\partial^2f}{\partial x\,\partial y}, &
+    (f_y)_y&=f_{yy}=f_{22}=\frac{\partial^2f}{\partial y^2}.
+  \end{align*}
+  In \(f_{xy}\) one differentiates first with respect to \(x\), then \(y\); the Leibniz notation \(\partial^2 f/\partial y\,\partial x\) lists the variables in the opposite order. Third and higher order derivatives are defined the same way, e.g.\ \(f_{xyy}=(f_{xy})_y=\dfrac{\partial^3f}{\partial y^2\,\partial x}\).
+\end{defn}
+
+\begin{thm}[Clairaut's Theorem]
+  Suppose \(f\) is defined on a disk \(D\) containing the point \((a,b)\). If \(f_{xy}\) and \(f_{yx}\) are both continuous on \(D\), then \(f_{xy}(a,b)=f_{yx}(a,b)\).
+\end{thm}
+
+\begin{rmk}
+  Consequently, for continuous higher-order partial derivatives the order of differentiation does not matter; for example \(f_{xyy}=f_{yxy}=f_{yyx}\). This lets you choose the easiest order.
+\end{rmk}
+
+\begin{example}
+  Find all second partial derivatives of \(f(x,y)=x^3+x^2y^3-2y^2\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f_x=3x^2+2xy^3\) and \(f_y=3x^2y^2-4y\). Then
+  \begin{align*}
+    f_{xx}&=6x+2y^3, & f_{xy}&=6xy^2,\\
+    f_{yx}&=6xy^2, & f_{yy}&=6x^2y-4.
+  \end{align*}
+  Note \(f_{xy}=f_{yx}\), as Clairaut's Theorem predicts.
+\end{proof}
+
+\begin{example}
+  Calculate \(f_{xxyz}\) if \(f(x,y,z)=\sin(3x+yz)\).
+\end{example}
+
+\begin{proof}[Solution]
+  Differentiate in the order \(x,x,y,z\):
+  \begin{align*}
+    f_x&=3\cos(3x+yz),\\
+    f_{xx}&=-9\sin(3x+yz),\\
+    f_{xxy}&=-9z\cos(3x+yz),\\
+    f_{xxyz}&=-9\cos(3x+yz)+9yz\sin(3x+yz),
+  \end{align*}
+  where the last step uses the product rule in \(z\).
+\end{proof}
+
+\subsubsection*{Partial differential equations}
+
+\begin{defn}[Laplace's equation; harmonic functions]
+  The partial differential equation
+  \[\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0\]
+  is \textit{Laplace's equation}; its solutions are called \textit{harmonic functions}. In three variables the equation is
+  \[\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}=0.\]
+  It arises in heat conduction, fluid flow, and electric potential.
+\end{defn}
+
+\begin{defn}[Wave equation]
+  The \textit{wave equation} is
+  \[\frac{\partial^2u}{\partial t^2}=a^2\frac{\partial^2u}{\partial x^2},\]
+  where \(a\) is a constant; \(u(x,t)\) might be the displacement of a vibrating string at position \(x\) and time \(t\).
+\end{defn}
+
+\begin{example}
+  Show that \(u(x,y)=e^x\sin y\) solves Laplace's equation.
+\end{example}
+
+\begin{proof}[Solution]
+  \(u_x=e^x\sin y\), \(u_{xx}=e^x\sin y\), \(u_y=e^x\cos y\), \(u_{yy}=-e^x\sin y\). Hence \(u_{xx}+u_{yy}=0\).
+\end{proof}
+
+\begin{example}
+  Verify that \(u(x,t)=\sin(x-at)\) satisfies the wave equation.
+\end{example}
+
+\begin{proof}[Solution]
+  \(u_x=\cos(x-at)\), \(u_{xx}=-\sin(x-at)\); \(u_t=-a\cos(x-at)\), \(u_{tt}=-a^2\sin(x-at)=a^2u_{xx}\).
+\end{proof}
+
+\begin{example}
+  Show that \(u(x,y,z)=1/\sqrt{x^2+y^2+z^2}\) satisfies the three-dimensional Laplace equation on \(\R^3\setminus\{\zero\}\).
+\end{example}
+
+\begin{proof}[Solution]
+  Let \(\rho=x^2+y^2+z^2\), so \(u=\rho^{-1/2}\). Then \(u_x=-x\rho^{-3/2}\) and
+  \[u_{xx}=-\rho^{-3/2}+3x^2\rho^{-5/2}.\]
+  By symmetry \(u_{yy}=-\rho^{-3/2}+3y^2\rho^{-5/2}\) and \(u_{zz}=-\rho^{-3/2}+3z^2\rho^{-5/2}\). Adding,
+  \[u_{xx}+u_{yy}+u_{zz}=-3\rho^{-3/2}+3\rho\cdot\rho^{-5/2}=0.\]
+\end{proof}
+
+\setcounter{subsection}{3}
+\subsection{Tangent Planes and Linear Approximations}
+
+\subsubsection*{Tangent planes}
+
+\begin{defn}[Tangent plane]
+  Let \(S\) be the surface \(z=f(x,y)\), where \(f\) has continuous first partial derivatives, and let \(P(x_0,y_0,z_0)\) be on \(S\). Let \(T_1\) and \(T_2\) be the tangent lines at \(P\) to the traces of \(S\) in the planes \(y=y_0\) and \(x=x_0\). The \textit{tangent plane} to \(S\) at \(P\) is the plane containing \(T_1\) and \(T_2\). (In Section 14.6 one shows it also contains the tangent line at \(P\) to every curve on \(S\) through \(P\); it is the plane that best approximates \(S\) near \(P\).)
+\end{defn}
+
+\begin{thm}[Equation of the tangent plane]
+  If \(f\) has continuous partial derivatives, the tangent plane to \(z=f(x,y)\) at \(P(x_0,y_0,z_0)\) is
+  \[z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0).\]
+\end{thm}
+
+\begin{rmk}
+  Compare with the tangent line \(y-y_0=f'(x_0)(x-x_0)\). Setting \(y=y_0\) in the plane gives the line \(T_1\) of slope \(f_x\); setting \(x=x_0\) gives \(T_2\) of slope \(f_y\).
+\end{rmk}
+
+\begin{example}
+  Find the tangent plane to the elliptic paraboloid \(z=2x^2+y^2\) at \((1,1,3)\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f_x=4x\), \(f_y=2y\), so \(f_x(1,1)=4\), \(f_y(1,1)=2\). Then
+  \[z-3=4(x-1)+2(y-1),\qquad\text{i.e.}\qquad z=4x+2y-3.\]
+  See Figure~\ref{fig:tangent-plane}.
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, width=0.75\textwidth, height=0.55\textwidth, view={140}{18},
+        xmin=-0.5, xmax=2.5, ymin=-0.5, ymax=2.5, zmin=-3, zmax=12, ticks=none]
+      \addplot3[surf, opacity=0.5, colormap={b}{color=(blue!10) color=(blue!40)}, shader=flat, draw=blue!40,
+        domain=0:2, y domain=0:2, samples=12]{2*x^2+y^2};
+      \addplot3[surf, opacity=0.5, colormap={g}{color=(orange!15) color=(orange!40)}, shader=flat, draw=orange!60,
+        domain=0:2, y domain=0:2, samples=3]{4*x+2*y-3};
+      \addplot3[only marks, mark=*, mark size=1.8pt, red] coordinates {(1,1,3)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The paraboloid \(z=2x^2+y^2\) (blue) and its tangent plane \(z=4x+2y-3\) (orange) at the point \((1,1,3)\) (red). Near the point the surface hugs the plane.}
+  \label{fig:tangent-plane}
+\end{figure}
+
+\begin{example}
+  Find the tangent plane to \(z=x\sin(x+y)\) at \((-1,1,0)\).
+\end{example}
+
+\begin{proof}[Solution]
+  Check: \(z=-1\cdot\sin 0=0\). Next \(f_x=\sin(x+y)+x\cos(x+y)\) and \(f_y=x\cos(x+y)\), so \(f_x(-1,1)=0+(-1)(1)=-1\) and \(f_y(-1,1)=-1\). The plane is
+  \[z-0=-(x+1)-(y-1),\qquad\text{i.e.}\qquad z=-x-y.\]
+\end{proof}
+
+\subsubsection*{Linear approximations}
+
+\begin{defn}[Linearization]
+  The \textit{linearization} of \(f\) at \((a,b)\) is the linear function
+  \[L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b),\]
+  whose graph is the tangent plane at \((a,b,f(a,b))\). The approximation
+  \[f(x,y)\approx f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\]
+  is the \textit{linear approximation} (or \textit{tangent plane approximation}) of \(f\) at \((a,b)\); it is good for \((x,y)\) near \((a,b)\).
+\end{defn}
+
+\begin{example}
+  For \(f(x,y)=2x^2+y^2\) at \((1,1)\), the linearization is \(L(x,y)=4x+2y-3\). Compare \(L\) and \(f\) at \((1.1,0.95)\) and at \((2,3)\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(L(1.1,0.95)=4.4+1.9-3=3.3\), while \(f(1.1,0.95)=2(1.21)+0.9025=3.3225\): very close.
+  \(L(2,3)=8+6-3=11\), but \(f(2,3)=8+9=17\): a poor approximation, since \((2,3)\) is far from \((1,1)\).
+\end{proof}
+
+\begin{defn}[Increment]
+  For \(z=f(x,y)\), the \textit{increment} of \(z\) when \(x\) changes from \(a\) to \(a+\Delta x\) and \(y\) from \(b\) to \(b+\Delta y\) is
+  \[\Delta z=f(a+\Delta x,b+\Delta y)-f(a,b).\]
+\end{defn}
+
+\begin{rmk}
+  For \(y=f(x)\) differentiable at \(a\), the increment is \(\Delta y=f(a+\Delta x)-f(a)=f'(a)\Delta x+\varepsilon\Delta x\) with \(\varepsilon\to0\) as \(\Delta x\to0\); the next definition is the two-variable analogue.
+\end{rmk}
+
+\begin{defn}[Differentiable function]
+  A function \(z=f(x,y)\) is \textit{differentiable at \((a,b)\)} if
+  \[\Delta z=f_x(a,b)\,\Delta x+f_y(a,b)\,\Delta y+\varepsilon_1\Delta x+\varepsilon_2\Delta y,\]
+  where \(\varepsilon_1,\varepsilon_2\) are functions of \((\Delta x,\Delta y)\) with \(\varepsilon_1,\varepsilon_2\to0\) as \((\Delta x,\Delta y)\to(0,0)\).
+\end{defn}
+
+\begin{rmk}
+  Differentiability says exactly that the linear approximation is good near \((a,b)\).
+  Existence of \(f_x\) and \(f_y\) alone is not enough: for \(f(x,y)=\dfrac{xy}{x^2+y^2}\) with \(f(0,0)=0\), both \(f_x(0,0)\) and \(f_y(0,0)\) exist and equal \(0\), but \(f=\tfrac12\) along the line \(y=x\) (\(x\ne 0\)), so the approximation \(f\approx0\) fails near the origin. (Here \(f_x\) and \(f_y\) are not continuous at \((0,0)\), so the theorem below does not apply.)
+\end{rmk}
+
+\begin{thm}[Sufficient condition for differentiability]
+  If the partial derivatives \(f_x\) and \(f_y\) exist near \((a,b)\) and are continuous at \((a,b)\), then \(f\) is differentiable at \((a,b)\).
+\end{thm}
+
+\begin{example}
+  Show that \(f(x,y)=xe^{xy}\) is differentiable at \((1,0)\), find its linearization there, and use it to approximate \(f(1.1,-0.1)\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f_x=e^{xy}+xye^{xy}\) and \(f_y=x^2e^{xy}\); both are continuous everywhere, so \(f\) is differentiable at \((1,0)\) by the theorem. Here \(f(1,0)=1\), \(f_x(1,0)=1\), \(f_y(1,0)=1\), so
+  \[L(x,y)=1+1\cdot(x-1)+1\cdot(y-0)=x+y.\]
+  Then \(f(1.1,-0.1)\approx 1.1-0.1=1\). (The true value is \(1.1e^{-0.11}\approx0.98542\).)
+\end{proof}
+
+\begin{example}
+  Using the heat index table values \(f(96,70)=125\), \(f_T(96,70)\approx3.75\), \(f_H(96,70)\approx0.9\), estimate the heat index at \(T=97\), \(H=72\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f(T,H)\approx125+3.75(T-96)+0.9(H-70)\). So \(f(97,72)\approx125+3.75+1.8=130.55\), about \(131^\circ\)F.
+\end{proof}
+
+\subsubsection*{Differentials}
+
+\begin{defn}[Differential]
+  For a differentiable function of one variable, \(dx\) is an independent variable and \(\dif y=f'(x)\dif x\).
+  For a differentiable function \(z=f(x,y)\), the differentials \(\dif x\) and \(\dif y\) are independent variables (they may take any values), and the \textit{differential} (or \textit{total differential}) of \(z\) is
+  \[\dif z=f_x(x,y)\dif x+f_y(x,y)\dif y=\frac{\partial z}{\partial x}\dif x+\frac{\partial z}{\partial y}\dif y.\]
+  (Sometimes written \(\dif f\).) Taking \(\dif x=\Delta x=x-a\) and \(\dif y=\Delta y=y-b\) gives \(\dif z=f_x(a,b)(x-a)+f_y(a,b)(y-b)\), so the linear approximation reads \(f(x,y)\approx f(a,b)+\dif z\), i.e.\ \(\Delta z\approx\dif z\).
+\end{defn}
+
+\begin{rmk}
+  Geometrically, \(\dif z\) is the change in height of the tangent plane, while \(\Delta z\) is the change in height of the surface, when \((x,y)\) moves from \((a,b)\) to \((a+\Delta x,b+\Delta y)\). The one-variable picture is in Figure~\ref{fig:differential}: \(\Delta y=\dif y+(\Delta y-\dif y)\), where the second term is the error of the tangent line approximation.
+\end{rmk}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\textwidth]{differential-1d}
+  \caption{One variable: along the tangent line (red) at \(a\) the height changes by \(\dif y\); along the curve it changes by \(\Delta y\), which is \(\dif y\) plus the small gap \(\Delta y-\dif y\) (purple). For a function of two variables, \(\dif z\) and \(\Delta z\) play the same roles with the tangent plane in place of the tangent line.}
+  \label{fig:differential}
+\end{figure}
+
+\begin{example}
+  (a) Find the differential \(\dif z\) if \(z=f(x,y)=x^2+3xy-y^2\).
+  (b) If \(x\) changes from 2 to 2.05 and \(y\) from 3 to 2.96, compare \(\Delta z\) and \(\dif z\).
+\end{example}
+
+\begin{proof}[Solution]
+  (a) \(\dif z=(2x+3y)\dif x+(3x-2y)\dif y\).
+
+  (b) Take \(x=2\), \(\dif x=\Delta x=0.05\), \(y=3\), \(\dif y=\Delta y=-0.04\):
+  \[\dif z=(4+9)(0.05)+(6-6)(-0.04)=0.65.\]
+  The actual increment is
+  \[\Delta z=f(2.05,2.96)-f(2,3)=(4.2025+18.204-8.7616)-13=0.6449.\]
+  So \(\Delta z\approx\dif z\), and \(\dif z\) was much easier to compute.
+\end{proof}
+
+\begin{example}[Error estimation]
+  The radius and height of a right circular cone are measured as \(10\) cm and \(25\) cm, each with possible error at most \(\varepsilon\) cm.
+  (a) Use differentials to estimate the maximum error in the computed volume.
+  (b) Do this for \(\varepsilon=0.1\) cm.
+\end{example}
+
+\begin{proof}[Solution]
+  (a) \(V=\pi r^2h/3\), so
+  \[\dif V=\frac{2\pi rh}{3}\dif r+\frac{\pi r^2}{3}\dif h.\]
+  Since \(\abs{\Delta r},\abs{\Delta h}\le\varepsilon\), take the worst case \(\dif r=\dif h=\varepsilon\) at \(r=10\), \(h=25\):
+  \[\Delta V\approx\dif V=\frac{500\pi}{3}\varepsilon+\frac{100\pi}{3}\varepsilon=200\pi\varepsilon\ \mathrm{cm}^3.\]
+  (b) With \(\varepsilon=0.1\), \(\dif V=20\pi\approx63\ \mathrm{cm}^3\). Since \(V=\pi(100)(25)/3\approx2618\ \mathrm{cm}^3\), the relative error is about \(63/2618\approx2.4\%\).
+\end{proof}
+
+\subsubsection*{Functions of three or more variables}
+
+\begin{defn}[Linearization and differential in three variables]
+  A function \(w=f(x,y,z)\) is differentiable at \((a,b,c)\) if \(\Delta w\) can be written as \(f_x\Delta x+f_y\Delta y+f_z\Delta z+\varepsilon_1\Delta x+\varepsilon_2\Delta y+\varepsilon_3\Delta z\) with all \(\varepsilon_i\to0\) as \((\Delta x,\Delta y,\Delta z)\to\mathbf 0\). For such a function, the linearization at \((a,b,c)\) is
+  \[L(x,y,z)=f(a,b,c)+f_x(a,b,c)(x-a)+f_y(a,b,c)(y-b)+f_z(a,b,c)(z-c),\]
+  and \(f\approx L\) near \((a,b,c)\). The increment is
+  \(\Delta w=f(x+\Delta x,y+\Delta y,z+\Delta z)-f(x,y,z)\), and the differential is
+  \[\dif w=\frac{\partial w}{\partial x}\dif x+\frac{\partial w}{\partial y}\dif y+\frac{\partial w}{\partial z}\dif z.\]
+\end{defn}
+
+\begin{example}[Error estimation]
+  The dimensions of a box are measured as \(75\), \(60\), \(40\) cm, each correct to within \(\varepsilon\) cm.
+  (a) Estimate the largest possible error in the computed volume.
+  (b) Do this for \(\varepsilon=0.2\) cm.
+\end{example}
+
+\begin{proof}[Solution]
+  (a) \(V=xyz\), so \(\dif V=yz\dif x+xz\dif y+xy\dif z\). With \(\dif x=\dif y=\dif z=\varepsilon\):
+  \[\Delta V\approx\dif V=(60)(40)\varepsilon+(75)(40)\varepsilon+(75)(60)\varepsilon=(2400+3000+4500)\varepsilon=9900\varepsilon\ \mathrm{cm}^3.\]
+  (b) For \(\varepsilon=0.2\), \(\dif V=1980\ \mathrm{cm}^3\); this is only about \(1\%\) of \(V=180{,}000\ \mathrm{cm}^3\).
+\end{proof}
+
+\begin{example}
+  Find the linearization of \(f(x,y,z)=\sqrt{x^2+y^2+z^2}\) at \((3,2,6)\) and use it to approximate \(\sqrt{(3.02)^2+(1.97)^2+(5.99)^2}\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f(3,2,6)=\sqrt{9+4+36}=7\). The partials are \(f_x=x/f\), \(f_y=y/f\), \(f_z=z/f\), so \(f_x=3/7\), \(f_y=2/7\), \(f_z=6/7\) at the point. Hence
+  \[L(x,y,z)=7+\tfrac37(x-3)+\tfrac27(y-2)+\tfrac67(z-6).\]
+  With \((x,y,z)=(3.02,1.97,5.99)\):
+  \[L=7+\tfrac37(0.02)+\tfrac27(-0.03)+\tfrac67(-0.01)=7+\frac{0.06-0.06-0.06}{7}\approx6.9914.\]
+  (The true value is \(\approx6.9915\).)
+\end{proof}
+
+\end{document}

@@ -1,0 +1,10 @@
+<diagram dimensions="(300,300)" margins="5">
+  <coordinates bbox="[-1,-1,13,8]">
+    <grid-axes xlabel="n"/>
+    <line p1="(0,6)" p2="(13,6)" stroke="blue" thickness="2"/>
+    <repeat parameter="k=1..12">
+      <point p="(k,6-4*(1/2)**(k-1))" size="3" fill="red" stroke="red"/>
+    </repeat>
+    <label anchor="(12.8,6.2)" alignment="nw"><m>L=6</m></label>
+  </coordinates>
+</diagram>

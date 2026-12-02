@@ -1,0 +1,14 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>c1(t) = (-2+4*t, -1+2.5*t+1.5*sin(pi*t))</definition>
+  <definition>c2(t) = (-2+4*t, -1+2.5*t-1.2*sin(pi*t))</definition>
+  <coordinates bbox="[-3,-3,3,3]">
+    <parametric-curve function="c1" domain="(0,1)" stroke="blue" thickness="2" arrows="1" arrow-location="0.55"/>
+    <parametric-curve function="c2" domain="(0,1)" stroke="red" thickness="2" arrows="1" arrow-location="0.55"/>
+    <point p="(-2,-1)" fill="black" size="4"/>
+    <point p="(2,1.5)" fill="black" size="4"/>
+    <label anchor="(-2,-1)" alignment="southwest"><m>A</m></label>
+    <label anchor="(2,1.5)" alignment="northeast"><m>B</m></label>
+    <label anchor="(-0.4,1.3)" alignment="northwest"><m>C_1</m></label>
+    <label anchor="(0.6,-1.0)" alignment="southeast"><m>C_2</m></label>
+  </coordinates>
+</diagram>

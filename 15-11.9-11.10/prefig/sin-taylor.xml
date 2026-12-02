@@ -1,0 +1,17 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>f(x) = sin(x)</definition>
+  <definition>t1(x) = x</definition>
+  <definition>t3(x) = x-x**3/6</definition>
+  <definition>t5(x) = x-x**3/6+x**5/120</definition>
+  <coordinates bbox="[-5,-3,5,3]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <graph function="f" stroke="black" thickness="2" cliptobbox="yes"/>
+    <graph function="t1" stroke="blue" cliptobbox="yes"/>
+    <graph function="t3" stroke="green" cliptobbox="yes"/>
+    <graph function="t5" stroke="red" cliptobbox="yes"/>
+    <label anchor="(-3.9,1.2)" alignment="north"><m>\sin x</m></label>
+    <label anchor="(-1.5,-1.6)" alignment="east"><m>T_1</m></label>
+    <label anchor="(-1.8,-2.6)" alignment="east"><m>T_3</m></label>
+    <label anchor="(3.9,2.4)" alignment="west"><m>T_5</m></label>
+  </coordinates>
+</diagram>

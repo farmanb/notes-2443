@@ -1,0 +1,15 @@
+<diagram dimensions="(400,120)" margins="5">
+  <coordinates bbox="[-5,-2,5,2]" aspect-ratio="1">
+    <line p1="(-4.8,0)" p2="(4.8,0)" stroke="black" thickness="1"/>
+    <line p1="(-2.5,0)" p2="(2.5,0)" stroke="red" thickness="4"/>
+    <point p="(0,0)" fill="red" size="4"/>
+    <point p="(-2.5,0)" fill="white" size="4"/>
+    <point p="(2.5,0)" fill="white" size="4"/>
+    <label anchor="(0,-0.3)" alignment="south"><m>a</m></label>
+    <label anchor="(-2.5,-0.3)" alignment="south"><m>a-R</m></label>
+    <label anchor="(2.5,-0.3)" alignment="south"><m>a+R</m></label>
+    <label anchor="(0,0.5)" alignment="north"><m>|x-a|&lt;R</m></label>
+    <label anchor="(-3.8,0.3)" alignment="north"><m>|x-a|&gt;R</m></label>
+    <label anchor="(3.8,0.3)" alignment="north"><m>|x-a|&gt;R</m></label>
+  </coordinates>
+</diagram>

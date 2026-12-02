@@ -1,0 +1,376 @@
+\documentclass[12pt]{amsart}
+\usepackage{../../../style}
+\title[Math 2443 -- Day 08]{Math 2443 Notes\\Day 08}
+\date{January 14, 2027}
+\author{Blake Farman}
+\address{Louisiana Tech University}
+
+\numberwithin{thm}{subsection}
+\pgfplotsset{trig format plots=rad}
+\pgfplotsset{whitemesh/.style={surf, shader=flat, colormap={w}{color(0cm)=(white) color(1cm)=(white)}, draw=blue, line width=0.3pt}}
+\newcommand{\rr}{\mathbf{r}}
+\newcommand{\ii}{\mathbf{i}}
+\newcommand{\jj}{\mathbf{j}}
+\newcommand{\kk}{\mathbf{k}}
+
+\begin{document}
+\maketitle
+\setcounter{section}{15}
+\section{Vector Calculus}
+\setcounter{subsection}{5}
+\subsection{Parametric Surfaces and Their Areas (Part I: Surfaces and Tangent Planes)}
+
+\subsubsection*{Parametric surfaces and grid curves}
+
+A space curve is the image of a function of \emph{one} parameter. A surface is the image of a function of \emph{two} parameters.
+
+\begin{defn}[Parametric surface]
+  Let \(D\subseteq\R^2\) be a region in the \(uv\)-plane (the \emph{parameter domain}) and let
+  \[\rr(u,v)=x(u,v)\,\ii+y(u,v)\,\jj+z(u,v)\,\kk,\qquad (u,v)\in D,\]
+  be a vector function on \(D\). The set \(S\) of all points \((x,y,z)\) with
+  \[x=x(u,v),\qquad y=y(u,v),\qquad z=z(u,v),\qquad (u,v)\in D\]
+  is a \textit{parametric surface}; these three equations are its \textit{parametric equations}. The surface is traced out by the tip of the position vector \(\rr(u,v)\) as \((u,v)\) moves over \(D\).
+\end{defn}
+
+\begin{defn}[Grid curves]
+  Let \(S\) be the parametric surface \(\rr(u,v)\), \((u,v)\in D\), and let \((u_0,v_0)\in D\).
+  \begin{itemize}
+    \item Fixing \(u=u_0\) gives the curve \(C_1\colon v\mapsto \rr(u_0,v)\) on \(S\) (the image of a vertical line in \(D\)).
+    \item Fixing \(v=v_0\) gives the curve \(C_2\colon u\mapsto \rr(u,v_0)\) on \(S\) (the image of a horizontal line in \(D\)).
+  \end{itemize}
+  These two families of curves are the \textit{grid curves} of \(S\). They play the role of lines of latitude and longitude: giving \((u,v)\) locates a point on \(S\) the way latitude and longitude locate a point on the globe.
+\end{defn}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.42\textwidth]{domain-grid}
+  \caption{The parameter domain \(D\). The line \(u=u_0\) (red) maps to the grid curve \(C_1\), and the line \(v=v_0\) (blue) maps to the grid curve \(C_2\); both pass through the image of \((u_0,v_0)\).}
+  \label{fig:domain}
+\end{figure}
+
+\begin{example}\label{ex:cyl}
+  Identify and sketch the surface \(\rr(u,v)=2\cos u\,\ii+v\,\jj+2\sin u\,\kk\). Then describe the surface when \(0\le u\le \pi/2\), \(0\le v\le 3\).
+\end{example}
+
+\begin{proof}[Solution]
+  The parametric equations are \(x=2\cos u\), \(y=v\), \(z=2\sin u\). Then
+  \[x^2+z^2=4\cos^2u+4\sin^2u=4,\]
+  and \(y=v\) is unrestricted. So every cross-section \(y=\text{const}\) is a circle of radius \(2\) about the \(y\)-axis: the surface is the circular cylinder \(x^2+z^2=4\) with the \(y\)-axis as its axis. The grid curves \(u=u_0\) are lines parallel to the \(y\)-axis; the grid curves \(v=v_0\) are circles.
+
+  With \(0\le u\le\pi/2\) and \(0\le v\le 3\) we get \(x\ge0\), \(z\ge 0\), \(0\le y\le 3\): a quarter of the cylinder, of length \(3\) (Figure~\ref{fig:cyl}).
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[view={125}{25}, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, width=0.5\textwidth,
+      xmin=0,xmax=2.5,ymin=0,ymax=3.5,zmin=0,zmax=2.5, ticks=none]
+      \addplot3[mesh, color=blue, domain=0:pi/2, y domain=0:3, samples=10, samples y=7]
+        ({2*cos(x)}, {y}, {2*sin(x)});
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The quarter-cylinder of Example~\ref{ex:cyl}. The circular arcs are the grid curves \(v=\text{const}\); the straight lines parallel to the \(y\)-axis are the grid curves \(u=\text{const}\).}
+  \label{fig:cyl}
+\end{figure}
+
+\begin{example}\label{ex:tube}
+  The surface \(\rr(u,v)=\langle (2+\sin v)\cos u,\ (2+\sin v)\sin u,\ u+\cos v\rangle\), \(0\le u\le 4\pi\), \(0\le v\le 2\pi\), looks like a spiral tube. Which grid curves have \(u\) constant and which have \(v\) constant?
+\end{example}
+
+\begin{proof}[Solution]
+  Fix \(v=v_0\). Then \(a=2+\sin v_0\) and \(b=\cos v_0\) are constants and
+  \[x=a\cos u,\qquad y=a\sin u,\qquad z=u+b,\]
+  which is a circular helix of radius \(a\). So the grid curves with \(v\) constant are the spirals running along the tube.
+
+  Fix \(u=u_0\). Then \(z=u_0+\cos v\), so \(z\) varies between \(u_0-1\) and \(u_0+1\), and
+  \[x=\cos u_0\,(2+\sin v),\qquad y=\sin u_0\,(2+\sin v)\]
+  lie in the vertical plane through the \(z\)-axis at angle \(u_0\). In that plane the point \((2+\sin v,\ \cos v)\) (horizontal distance, height) traces a circle of radius \(1\) about \((2,0)\). So the grid curves with \(u\) constant are the circles around the tube (its cross-sections).
+\end{proof}
+
+\subsubsection*{Finding parametrizations}
+
+Going the other way, from a given surface to a vector function, is the skill we will need for the rest of the chapter. There is no single recipe, but a few standard cases cover most surfaces.
+
+\begin{prop}[Plane]
+  The plane through the point \(P_0\) with position vector \(\rr_0\) that contains the nonparallel vectors \(\mathbf a\) and \(\mathbf b\) is parametrized by
+  \[\rr(u,v)=\rr_0+u\,\mathbf a+v\,\mathbf b,\qquad u,v\in\R.\]
+  In coordinates, with \(\rr_0=\langle x_0,y_0,z_0\rangle\), \(\mathbf a=\langle a_1,a_2,a_3\rangle\), \(\mathbf b=\langle b_1,b_2,b_3\rangle\):
+  \[x=x_0+ua_1+vb_1,\quad y=y_0+ua_2+vb_2,\quad z=z_0+ua_3+vb_3.\]
+\end{prop}
+\begin{rmk}
+  Any point \(P\) of the plane is reached from \(P_0\) by moving some multiple of \(\mathbf a\) and then some multiple of \(\mathbf b\); that is exactly \(\overrightarrow{P_0P}=u\mathbf a+v\mathbf b\).
+\end{rmk}
+
+\begin{prop}[Graph]
+  The surface \(z=f(x,y)\), \((x,y)\in D\), is parametrized by taking \(x\) and \(y\) as the parameters:
+  \[\rr(x,y)=x\,\ii+y\,\jj+f(x,y)\,\kk,\qquad (x,y)\in D.\]
+  The same idea applies to \(y=g(x,z)\) and \(x=h(y,z)\).
+\end{prop}
+
+\begin{prop}[Sphere]
+  The sphere \(x^2+y^2+z^2=a^2\) is parametrized by spherical coordinates with \(\rho=a\):
+  \[\rr(\phi,\theta)=a\sin\phi\cos\theta\,\ii+a\sin\phi\sin\theta\,\jj+a\cos\phi\,\kk,\qquad 0\le\phi\le\pi,\ 0\le\theta\le 2\pi.\]
+  The parameter domain is the rectangle \(D=[0,\pi]\times[0,2\pi]\). The grid curves \(\phi=c\) are circles of latitude; the grid curves \(\theta=k\) are meridians (semicircles from pole to pole).
+\end{prop}
+
+\begin{prop}[Cylinder]
+  The cylinder \(x^2+y^2=a^2\), \(c\le z\le d\), is parametrized by cylindrical coordinates with \(r=a\):
+  \[\rr(\theta,z)=a\cos\theta\,\ii+a\sin\theta\,\jj+z\,\kk,\qquad 0\le\theta\le2\pi,\ c\le z\le d.\]
+  (For a cylinder around another axis, use the other two coordinates in the same pattern, as in Example~\ref{ex:cyl}.)
+\end{prop}
+
+\begin{rmk}
+  Parametrizations are \emph{not unique}. The domain \(D\) encodes which part of the surface we want; to restrict the surface, restrict the parameter domain.
+\end{rmk}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.3\textwidth]{sphere-domain}\hfill
+  \begin{tikzpicture}
+    \begin{axis}[view={125}{20}, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, width=0.6\textwidth,
+      ticks=none, hide axis, unit vector ratio*=1 1 1]
+      \addplot3[whitemesh, domain=0:pi, y domain=0:2*pi, samples=9, samples y=21]
+        ({sin(x)*cos(y)}, {sin(x)*sin(y)}, {cos(x)});
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Left: the parameter domain \([0,\pi]\times[0,2\pi]\) for the sphere. Right: the sphere \(\rho=1\); the horizontal circles are the grid curves \(\phi=c\) (latitude) and the semicircles from pole to pole are the grid curves \(\theta=k\) (longitude).}
+  \label{fig:sphere}
+\end{figure}
+
+\begin{example}\label{ex:sphere}
+  Find a parametric representation of the sphere \(x^2+y^2+z^2=a^2\), and describe the grid curves.
+\end{example}
+\begin{proof}[Solution]
+  In spherical coordinates the sphere is \(\rho=a\). Take \(\phi\) and \(\theta\) as parameters and use \(x=\rho\sin\phi\cos\theta\), \(y=\rho\sin\phi\sin\theta\), \(z=\rho\cos\phi\) with \(\rho=a\):
+  \[\rr(\phi,\theta)=a\sin\phi\cos\theta\,\ii+a\sin\phi\sin\theta\,\jj+a\cos\phi\,\kk,\qquad 0\le\phi\le\pi,\ 0\le\theta\le2\pi.\]
+  Check: \(x^2+y^2+z^2=a^2\sin^2\phi(\cos^2\theta+\sin^2\theta)+a^2\cos^2\phi=a^2\). For fixed \(\phi=c\), \(z=a\cos c\) is constant, so the grid curve is a circle of latitude; for fixed \(\theta=k\), we get a semicircle in a plane through the \(z\)-axis. See Figure~\ref{fig:sphere}.
+\end{proof}
+
+\begin{example}\label{ex:cyl2}
+  Find a parametric representation of the cylinder \(x^2+y^2=4\), \(0\le z\le 1\).
+\end{example}
+\begin{proof}[Solution]
+  Use cylindrical coordinates with \(r=2\) and take \(\theta,z\) as parameters:
+  \[x=2\cos\theta,\quad y=2\sin\theta,\quad z=z,\qquad \rr(\theta,z)=2\cos\theta\,\ii+2\sin\theta\,\jj+z\,\kk,\]
+  with \(D=\{(\theta,z)\mid 0\le\theta\le2\pi,\ 0\le z\le 1\}\), a rectangle. The grid curves \(z=k\) are horizontal circles; the grid curves \(\theta=c\) are vertical line segments.
+\end{proof}
+
+\begin{example}\label{ex:parab}
+  Find a vector function that represents the elliptic paraboloid \(z=x^2+2y^2\).
+\end{example}
+\begin{proof}[Solution]
+  This is a graph \(z=f(x,y)\) with \(f(x,y)=x^2+2y^2\). Take \(x\) and \(y\) as parameters:
+  \[\rr(x,y)=x\,\ii+y\,\jj+(x^2+2y^2)\,\kk,\qquad (x,y)\in\R^2.\]
+\end{proof}
+
+\begin{example}\label{ex:cone}
+  Find a parametric representation of the surface \(z=2\sqrt{x^2+y^2}\) (the top half of the cone \(z^2=4x^2+4y^2\)) in two ways. Then restrict to the part of the cone below the plane \(z=1\).
+\end{example}
+\begin{proof}[Solution]
+  \emph{Solution 1 (as a graph).} Take \(x,y\) as parameters:
+  \[\rr(x,y)=x\,\ii+y\,\jj+2\sqrt{x^2+y^2}\,\kk.\]
+  \emph{Solution 2 (polar coordinates).} Let \(x=r\cos\theta\), \(y=r\sin\theta\); then \(z=2\sqrt{x^2+y^2}=2r\) (as \(r\ge0\)):
+  \[\rr(r,\theta)=r\cos\theta\,\ii+r\sin\theta\,\jj+2r\,\kk,\qquad r\ge0,\ 0\le\theta\le2\pi.\]
+  The part below \(z=1\) satisfies \(2r\le 1\), so only the domain changes: \(D=\{(r,\theta)\mid 0\le r\le\tfrac12,\ 0\le\theta\le2\pi\}\), a rectangle in the \(r\theta\)-plane (Figure~\ref{fig:cone}). The grid curves \(r=k\) are horizontal circles and the grid curves \(\theta=c\) are straight lines on the cone through the vertex. Solution 2 is better here because the domain is a simple rectangle.
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.38\textwidth]{cone-domain}\hfill
+  \begin{tikzpicture}
+    \begin{axis}[view={125}{20}, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, width=0.45\textwidth,
+      ticks=none, zmin=0, zmax=1.2]
+      \addplot3[whitemesh, domain=0:0.5, y domain=0:2*pi, samples=4, samples y=17]
+        ({x*cos(y)}, {x*sin(y)}, {2*x});
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Left: the domain \(0\le r\le\frac12\), \(0\le\theta\le2\pi\). Right: the part of the cone \(z=2\sqrt{x^2+y^2}\) below \(z=1\) that it parametrizes.}
+  \label{fig:cone}
+\end{figure}
+
+\begin{example}\label{ex:hyper}
+  Find a parametric representation of the part of the hyperboloid \(4x^2-4y^2-z^2=4\) that lies in front of the \(yz\)-plane (that is, \(x>0\)).
+\end{example}
+\begin{proof}[Solution]
+  Solve for \(x\): \(4x^2=4+4y^2+z^2\), so \(x=\sqrt{1+y^2+\tfrac{z^2}{4}}\) (positive root since \(x>0\)). This is a graph over the \(yz\)-plane:
+  \[\rr(y,z)=\sqrt{1+y^2+\tfrac{z^2}{4}}\,\ii+y\,\jj+z\,\kk,\qquad (y,z)\in\R^2.\]
+\end{proof}
+
+\begin{example}\label{ex:cap}
+  Find a parametric representation of the part of the sphere \(x^2+y^2+z^2=4\) that lies above the cone \(z=\sqrt{x^2+y^2}\).
+\end{example}
+\begin{proof}[Solution]
+  Use the sphere parametrization with \(a=2\). On the cone \(z=\sqrt{x^2+y^2}\), the point makes angle \(\phi=\pi/4\) with the positive \(z\)-axis (\(\tan\phi=\sqrt{x^2+y^2}/z=1\)). Points of the sphere above the cone have smaller \(\phi\), so
+  \[\rr(\phi,\theta)=2\sin\phi\cos\theta\,\ii+2\sin\phi\sin\theta\,\jj+2\cos\phi\,\kk,\qquad 0\le\phi\le\tfrac{\pi}{4},\ 0\le\theta\le 2\pi.\]
+\end{proof}
+
+\begin{example}\label{ex:band}
+  Find a parametric representation of the part of the sphere \(x^2+y^2+z^2=36\) that lies between the planes \(z=0\) and \(z=3\sqrt3\).
+\end{example}
+\begin{proof}[Solution]
+  With \(a=6\), \(z=6\cos\phi\). The plane \(z=3\sqrt3\) gives \(\cos\phi=\sqrt3/2\), i.e.\ \(\phi=\pi/6\); the plane \(z=0\) gives \(\phi=\pi/2\). Hence
+  \[\rr(\phi,\theta)=6\sin\phi\cos\theta\,\ii+6\sin\phi\sin\theta\,\jj+6\cos\phi\,\kk,\qquad \tfrac\pi6\le\phi\le\tfrac\pi2,\ 0\le\theta\le2\pi.\]
+\end{proof}
+
+\begin{example}\label{ex:cylpart}
+  Find a parametric representation of the part of the cylinder \(x^2+z^2=9\) that lies above the \(xy\)-plane and between the planes \(y=-4\) and \(y=4\).
+\end{example}
+\begin{proof}[Solution]
+  The axis is the \(y\)-axis, so use polar coordinates in the \(xz\)-plane: \(x=3\cos\theta\), \(z=3\sin\theta\), \(y=y\). Above the \(xy\)-plane means \(z\ge0\), i.e.\ \(0\le\theta\le\pi\):
+  \[\rr(\theta,y)=3\cos\theta\,\ii+y\,\jj+3\sin\theta\,\kk,\qquad 0\le\theta\le\pi,\ -4\le y\le4.\]
+\end{proof}
+
+\begin{example}\label{ex:planepart}
+  (a) Find a parametrization of the plane through the origin that contains \(\ii-\jj\) and \(\jj-\kk\). (b) Find a parametrization of the part of the plane \(z=x+3\) that lies inside the cylinder \(x^2+y^2=1\).
+\end{example}
+\begin{proof}[Solution]
+  (a) The point is \(\rr_0=\mathbf 0\), \(\mathbf a=\langle1,-1,0\rangle\), \(\mathbf b=\langle0,1,-1\rangle\) (nonparallel). So
+  \[\rr(u,v)=u\langle1,-1,0\rangle+v\langle0,1,-1\rangle=\langle u,\ v-u,\ -v\rangle,\qquad u,v\in\R.\]
+  (Check: the sum of the coordinates is \(0\), and indeed \(\mathbf a\) and \(\mathbf b\) are perpendicular to \(\langle1,1,1\rangle\), so the plane is \(x+y+z=0\).)
+
+  (b) The plane is the graph of \(z=x+3\) over the disk \(x^2+y^2\le1\). Use polar coordinates for the disk:
+  \[\rr(r,\theta)=r\cos\theta\,\ii+r\sin\theta\,\jj+(r\cos\theta+3)\,\kk,\qquad 0\le r\le1,\ 0\le\theta\le2\pi.\]
+\end{proof}
+
+\begin{example}\label{ex:onsurf}
+  Determine whether the points \(P(4,-5,1)\) and \(Q(0,4,6)\) lie on the surface \(\rr(u,v)=\langle u+v,\ u-2v,\ 3+u-v\rangle\).
+\end{example}
+\begin{proof}[Solution]
+  A point lies on the surface when some \((u,v)\) gives it. For \(P\): \(u+v=4\) and \(u-2v=-5\). Subtracting, \(3v=9\), so \(v=3\), \(u=1\). Check the third coordinate: \(3+1-3=1\), which matches. So \(P\) is on the surface.
+
+  For \(Q\): \(u+v=0\) and \(u-2v=4\) give \(v=-\tfrac43\), \(u=\tfrac43\). Then \(3+u-v=3+\tfrac83=\tfrac{17}3\ne6\). So \(Q\) is not on the surface.
+\end{proof}
+
+\begin{example}\label{ex:identify}
+  Identify the surface (a) \(\rr(u,v)=\langle u^2,\ u\cos v,\ u\sin v\rangle\); (b) \(\rr(s,t)=\langle3\cos t,\ s,\ \sin t\rangle\), \(-1\le s\le1\).
+\end{example}
+\begin{proof}[Solution]
+  (a) Here \(y^2+z^2=u^2\cos^2v+u^2\sin^2v=u^2=x\). So the surface lies on the paraboloid \(x=y^2+z^2\), with axis the \(x\)-axis; since \(u\) can be any real number, \(y^2+z^2=u^2\) takes every value \(\ge0\), and all of the paraboloid is covered.
+
+  (b) \(\dfrac{x^2}{9}+z^2=\cos^2t+\sin^2t=1\) with \(y=s\) restricted to \([-1,1]\): a piece of an elliptic cylinder with axis the \(y\)-axis (semi-axes \(3\) in the \(x\)-direction and \(1\) in the \(z\)-direction), between the planes \(y=-1\) and \(y=1\).
+\end{proof}
+
+\subsubsection*{Surfaces of revolution}
+
+\begin{thm}[Surface of revolution]
+  Let \(f\) be continuous with \(f(x)\ge0\) on \([a,b]\). The surface obtained by rotating the curve \(y=f(x)\), \(a\le x\le b\), about the \(x\)-axis has parametric equations
+  \[x=x,\qquad y=f(x)\cos\theta,\qquad z=f(x)\sin\theta,\qquad a\le x\le b,\ 0\le\theta\le2\pi,\]
+  that is, \(\rr(x,\theta)=x\,\ii+f(x)\cos\theta\,\jj+f(x)\sin\theta\,\kk\), with parameters \(x\) and \(\theta\) (the angle of rotation).
+\end{thm}
+\begin{rmk}
+  A point of the curve at \(x\) is at distance \(f(x)\) from the axis; rotating it through angle \(\theta\) puts it at \((x,\,f(x)\cos\theta,\,f(x)\sin\theta)\). For rotation about the \(y\)-axis of a curve \(x=g(y)\ge0\), \(c\le y\le d\), the same reasoning gives \(\rr(y,\theta)=g(y)\cos\theta\,\ii+y\,\jj+g(y)\sin\theta\,\kk\); about the \(z\)-axis, put the roles of the axes accordingly.
+\end{rmk}
+
+\begin{example}\label{ex:rev1}
+  Find parametric equations for the surface generated by rotating \(y=\sin x\), \(0\le x\le2\pi\), about the \(x\)-axis.
+\end{example}
+\begin{proof}[Solution]
+  Here \(f(x)=\sin x\), so \(x=x\), \(y=\sin x\cos\theta\), \(z=\sin x\sin\theta\), \(0\le x\le2\pi\), \(0\le\theta\le2\pi\). (Note that \(f\) is negative on \((\pi,2\pi)\), where the formula still gives a circle of radius \(|f(x)|\) about the \(x\)-axis; the point at angle \(\theta\) is simply the point at angle \(\theta+\pi\) of the rotated curve \(y=|\sin x|\). The surface is two ``beads'' as in Figure~\ref{fig:rev}, each covered once.) The grid curves \(x=\text{const}\) are circles around the \(x\)-axis, and the curves \(\theta=\text{const}\) are copies of the sine curve in planes through the \(x\)-axis.
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[view={-25}{12}, width=0.9\textwidth,
+      ticks=none, hide axis, unit vector ratio*=1 1 1]
+      \addplot3[whitemesh, domain=0:2*pi, y domain=0:2*pi, samples=25, samples y=13]
+        ({x}, {sin(x)*cos(y)}, {sin(x)*sin(y)});
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The surface of revolution of Example~\ref{ex:rev1}: \(y=\sin x\), \(0\le x\le 2\pi\), rotated about the \(x\)-axis (the \(x\)-axis runs left to right).}
+  \label{fig:rev}
+\end{figure}
+
+\begin{example}\label{ex:rev2}
+  Find parametric equations for the surface obtained by rotating (a) the parabola \(y=x^2\), \(0\le x\le1\), about the \(x\)-axis; (b) the curve \(x=1/y\), \(y\ge1\), about the \(y\)-axis.
+\end{example}
+\begin{proof}[Solution]
+  (a) \(f(x)=x^2\): \(\rr(x,\theta)=\langle x,\ x^2\cos\theta,\ x^2\sin\theta\rangle\), \(0\le x\le1\), \(0\le\theta\le2\pi\). Check: \(y^2+z^2=x^4\).
+
+  (b) The distance from the \(y\)-axis is \(g(y)=1/y\), so
+  \(\rr(y,\theta)=\langle \tfrac{\cos\theta}{y},\ y,\ \tfrac{\sin\theta}{y}\rangle\), \(y\ge1\), \(0\le\theta\le2\pi\). Check: \(x^2+z^2=1/y^2\).
+\end{proof}
+
+\subsubsection*{Tangent planes}
+
+Let \(S\) be the surface \(\rr(u,v)=x(u,v)\ii+y(u,v)\jj+z(u,v)\kk\) and let \(P_0=\rr(u_0,v_0)\). The grid curve \(u=u_0\) has tangent vector at \(P_0\)
+\[\rr_v=\frac{\partial x}{\partial v}(u_0,v_0)\,\ii+\frac{\partial y}{\partial v}(u_0,v_0)\,\jj+\frac{\partial z}{\partial v}(u_0,v_0)\,\kk,\]
+and the grid curve \(v=v_0\) has tangent vector
+\[\rr_u=\frac{\partial x}{\partial u}(u_0,v_0)\,\ii+\frac{\partial y}{\partial u}(u_0,v_0)\,\jj+\frac{\partial z}{\partial u}(u_0,v_0)\,\kk.\]
+
+\begin{defn}[Smooth surface and tangent plane]
+  The parametric surface \(S\) is \textit{smooth} if \(\rr_u\) and \(\rr_v\) are continuous and \(\rr_u\times\rr_v\ne\mathbf 0\) at every point of \(D\) (the surface has no ``corners'').
+  At a point \(P_0=\rr(u_0,v_0)\) of a smooth surface, the \textit{tangent plane} is the plane through \(P_0\) containing \(\rr_u\) and \(\rr_v\). The vector \(\rr_u\times\rr_v\), evaluated at \((u_0,v_0)\), is normal to it, so the tangent plane is
+  \[\mathbf n\cdot\langle x-x_0,\ y-y_0,\ z-z_0\rangle=0,\qquad \mathbf n=\rr_u(u_0,v_0)\times\rr_v(u_0,v_0).\]
+\end{defn}
+
+\begin{rmk}
+  \textbf{Procedure.} (1) Find \((u_0,v_0)\) giving the point. (2) Compute \(\rr_u\) and \(\rr_v\). (3) Compute \(\mathbf n=\rr_u\times\rr_v\) at \((u_0,v_0)\) using the determinant \(\begin{vmatrix}\ii&\jj&\kk\\ x_u&y_u&z_u\\ x_v&y_v&z_v\end{vmatrix}\). (4) Write \(\mathbf n\cdot(\mathbf x-\mathbf x_0)=0\). Note that the sign of \(\mathbf n\) depends on the order of the parameters.
+\end{rmk}
+
+\begin{example}\label{ex:tp1}
+  Find the tangent plane to the surface \(x=u^2\), \(y=v^2\), \(z=u+2v\) at the point \((1,1,3)\).
+\end{example}
+\begin{proof}[Solution]
+  \(\rr(u,v)=\langle u^2,v^2,u+2v\rangle\). The point \((1,1,3)\) corresponds to \(u=1\), \(v=1\) (\(u^2=1\) and \(v^2=1\) force \(u,v=\pm1\), and \(u+2v=3\) holds only for \(u=v=1\)). Then
+  \[\rr_u=\langle2u,0,1\rangle,\qquad\rr_v=\langle0,2v,2\rangle,\]
+  \[\rr_u\times\rr_v=\begin{vmatrix}\ii&\jj&\kk\\2u&0&1\\0&2v&2\end{vmatrix}=\langle -2v,\ -4u,\ 4uv\rangle.\]
+  At \((1,1)\): \(\mathbf n=\langle-2,-4,4\rangle\). The tangent plane is
+  \[-2(x-1)-4(y-1)+4(z-3)=0\quad\text{i.e.}\quad x+2y-2z+3=0.\]
+  (Check: \((1,1,3)\) gives \(1+2-6+3=0\).)
+\end{proof}
+
+\begin{example}\label{ex:tp2}
+  Find the tangent plane to \(\rr(u,v)=u\cos v\,\ii+u\sin v\,\jj+v\,\kk\) (a helicoid) at \(u=1\), \(v=\pi/3\).
+\end{example}
+\begin{proof}[Solution]
+  The point is \(\rr(1,\pi/3)=\langle\tfrac12,\tfrac{\sqrt3}2,\tfrac\pi3\rangle\). The tangent vectors are
+  \[\rr_u=\langle\cos v,\sin v,0\rangle,\qquad \rr_v=\langle-u\sin v,\ u\cos v,\ 1\rangle,\]
+  \[\rr_u\times\rr_v=\begin{vmatrix}\ii&\jj&\kk\\\cos v&\sin v&0\\-u\sin v&u\cos v&1\end{vmatrix}=\langle\sin v,\ -\cos v,\ u\cos^2v+u\sin^2v\rangle=\langle\sin v,-\cos v,u\rangle.\]
+  At \((1,\pi/3)\): \(\mathbf n=\langle\tfrac{\sqrt3}2,-\tfrac12,1\rangle\). So
+  \[\tfrac{\sqrt3}2\bigl(x-\tfrac12\bigr)-\tfrac12\bigl(y-\tfrac{\sqrt3}2\bigr)+\bigl(z-\tfrac\pi3\bigr)=0.\]
+  The constants \(-\tfrac{\sqrt3}4\) and \(+\tfrac{\sqrt3}4\) cancel, leaving \(\tfrac{\sqrt3}2x-\tfrac12y+z=\tfrac\pi3\), or \(\sqrt3\,x-y+2z=\tfrac{2\pi}3\).
+\end{proof}
+
+\begin{example}\label{ex:tp3}
+  Find the tangent plane to the sphere \(x^2+y^2+z^2=4\) at \((1,1,\sqrt2)\) using the spherical parametrization.
+\end{example}
+\begin{proof}[Solution]
+  Use \(\rr(\phi,\theta)=\langle2\sin\phi\cos\theta,\ 2\sin\phi\sin\theta,\ 2\cos\phi\rangle\). From \(2\cos\phi=\sqrt2\), \(\phi=\pi/4\); then \(2\sin\phi=\sqrt2\) and \(\sqrt2\cos\theta=\sqrt2\sin\theta=1\) gives \(\theta=\pi/4\). The tangent vectors are
+  \[\rr_\phi=\langle2\cos\phi\cos\theta,\ 2\cos\phi\sin\theta,\ -2\sin\phi\rangle,\qquad \rr_\theta=\langle-2\sin\phi\sin\theta,\ 2\sin\phi\cos\theta,\ 0\rangle,\]
+  and the cross product works out to
+  \[\rr_\phi\times\rr_\theta=\langle4\sin^2\phi\cos\theta,\ 4\sin^2\phi\sin\theta,\ 4\sin\phi\cos\phi\rangle=2\sin\phi\,\rr(\phi,\theta).\]
+  So it is a positive multiple of the position vector: the normal to a sphere points along the radius. At \((\pi/4,\pi/4)\): \(\mathbf n=\sqrt2\,\langle1,1,\sqrt2\rangle\). The plane is
+  \[(x-1)+(y-1)+\sqrt2\,(z-\sqrt2)=0\quad\text{i.e.}\quad x+y+\sqrt2\,z=4.\]
+\end{proof}
+
+\begin{example}\label{ex:tp4}
+  Find the tangent plane to the paraboloid \(z=x^2+y^2\) at \((1,2,5)\), and show that the cone \(\rr(r,\theta)=\langle r\cos\theta,r\sin\theta,2r\rangle\) is not smooth at its vertex.
+\end{example}
+\begin{proof}[Solution]
+  For the graph use \(\rr(x,y)=\langle x,y,x^2+y^2\rangle\). Then \(\rr_x=\langle1,0,2x\rangle\), \(\rr_y=\langle0,1,2y\rangle\), and
+  \[\rr_x\times\rr_y=\begin{vmatrix}\ii&\jj&\kk\\1&0&2x\\0&1&2y\end{vmatrix}=\langle-2x,\ -2y,\ 1\rangle.\]
+  (In general, for \(z=f(x,y)\): \(\rr_x\times\rr_y=\langle-f_x,-f_y,1\rangle\).) At \((1,2)\): \(\mathbf n=\langle-2,-4,1\rangle\), so \(-2(x-1)-4(y-2)+(z-5)=0\), i.e.\ \(z=2x+4y-5\). This is the same plane as the one from the linear approximation in Chapter 14 (see Figure~\ref{fig:tp}).
+
+  For the cone: \(\rr_r=\langle\cos\theta,\sin\theta,2\rangle\), \(\rr_\theta=\langle-r\sin\theta,\ r\cos\theta,\ 0\rangle\), and
+  \[\rr_r\times\rr_\theta=\langle-2r\cos\theta,\ -2r\sin\theta,\ r\rangle.\]
+  At \(r=0\) (the vertex) this is \(\mathbf 0\), so the parametrization is not smooth there, and no tangent plane exists at the vertex; indeed the cone has a corner. Everywhere else (\(r>0\)) it is nonzero.
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[view={125}{25}, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, width=0.6\textwidth,
+      xmin=-2.2,xmax=2.2,ymin=-1,ymax=3.5,zmin=-4,zmax=12, ticks=none]
+      \addplot3[mesh, color=blue, domain=-2:2, y domain=-1:3, samples=13, samples y=13, line width=0.3pt]
+        {x^2+y^2};
+      \addplot3[surf, color=red, opacity=0.5, domain=0:2, y domain=1:3, samples=2, samples y=2]
+        {2*x+4*y-5};
+      \addplot3[only marks, mark=*, color=black, mark size=1.5pt] coordinates {(1,2,5)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The paraboloid \(z=x^2+y^2\) and its tangent plane \(z=2x+4y-5\) (red) at the point \((1,2,5)\) from Example~\ref{ex:tp4}.}
+  \label{fig:tp}
+\end{figure}
+
+\end{document}

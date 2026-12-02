@@ -1,0 +1,17 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>f(x) = exp(x)</definition>
+  <definition>t1(x) = 1+x</definition>
+  <definition>t2(x) = 1+x+x**2/2</definition>
+  <definition>t3(x) = 1+x+x**2/2+x**3/6</definition>
+  <coordinates bbox="[-3,-3,3,6]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <graph function="f" stroke="black" thickness="2" cliptobbox="yes"/>
+    <graph function="t1" stroke="blue" cliptobbox="yes"/>
+    <graph function="t2" stroke="green" cliptobbox="yes"/>
+    <graph function="t3" stroke="red" cliptobbox="yes"/>
+    <label anchor="(1.7,5.5)" alignment="west"><m>e^x</m></label>
+    <label anchor="(-2.6,-1.6)" alignment="east"><m>T_1</m></label>
+    <label anchor="(-2.6,2.5)" alignment="east"><m>T_2</m></label>
+    <label anchor="(-2.75,-2.6)" alignment="east"><m>T_3</m></label>
+  </coordinates>
+</diagram>

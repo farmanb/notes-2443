@@ -1,0 +1,360 @@
+\documentclass[12pt]{amsart}
+\usepackage{../../../style}
+\title[Math 2443 -- Day 03]{Math 2443 Notes\\Day 03}
+\date{December 10, 2026}
+\author{Blake Farman}
+\address{Louisiana Tech University}
+
+\numberwithin{thm}{subsection}
+
+\begin{document}
+\maketitle
+\setcounter{section}{13}
+\section{Partial Derivatives}
+\setcounter{subsection}{6}
+\subsection{Maximum and Minimum Values}
+
+\begin{defn}[Local extrema]
+  Let \(f\) be a function of two variables.
+  \begin{itemize}
+  \item \(f\) has a \textit{local maximum} at \((a,b)\) if \(f(x,y)\le f(a,b)\) for all \((x,y)\) in some disk centered at \((a,b)\); the number \(f(a,b)\) is a \textit{local maximum value}.
+  \item \(f\) has a \textit{local minimum} at \((a,b)\) if \(f(x,y)\ge f(a,b)\) for all \((x,y)\) in some disk centered at \((a,b)\); the number \(f(a,b)\) is a \textit{local minimum value}.
+  \end{itemize}
+\end{defn}
+
+\begin{thm}[Fermat's Theorem, two variables]
+  If \(f\) has a local maximum or local minimum at \((a,b)\), and the first-order partial derivatives of \(f\) exist at \((a,b)\), then
+  \[f_x(a,b)=0 \quad\text{and}\quad f_y(a,b)=0,\]
+  that is, \(\nabla f(a,b)=\zero\).
+\end{thm}
+
+\begin{rmk}
+  Geometrically: at a local extremum the tangent plane, if it exists, is horizontal. The theorem is the reason we look for extrema only at critical points.
+\end{rmk}
+
+\begin{defn}[Critical point]
+  A point \((a,b)\) in the domain of \(f\) is a \textit{critical point} (or \textit{stationary point}) of \(f\) if either \(f_x(a,b)=0\) and \(f_y(a,b)=0\), or at least one of these partial derivatives does not exist at \((a,b)\).
+\end{defn}
+
+Thus every local extremum occurs at a critical point, but not every critical point is an extremum. A critical point that is neither a local maximum nor a local minimum is a \textit{saddle point}: near it, \(f\) takes values both larger and smaller than \(f(a,b)\).
+
+\begin{example}
+  Find the extreme values of \(f(x,y)=x^2+y^2-2x-6y+14\).
+\end{example}
+
+\begin{proof}[Solution]
+  We have \(f_x=2x-2\) and \(f_y=2y-6\), which vanish only at \((1,3)\), the only critical point. Completing the square,
+  \[f(x,y)=4+(x-1)^2+(y-3)^2\ge 4,\]
+  with equality only at \((1,3)\). So \(f(1,3)=4\) is a local minimum value, and in fact the absolute minimum. There is no maximum. (The graph is a paraboloid with vertex \((1,3,4)\).)
+\end{proof}
+
+\begin{example}
+  Find the extreme values of \(f(x,y)=y^2-x^2\).
+\end{example}
+
+\begin{proof}[Solution]
+  Here \(f_x=-2x\) and \(f_y=2y\), so the only critical point is \((0,0)\), where \(f=0\). On the \(x\)-axis (\(y=0\), \(x\neq0\)) we have \(f=-x^2<0\), while on the \(y\)-axis (\(x=0\), \(y\ne0\)) we have \(f=y^2>0\). Every disk about the origin contains points where \(f\) is positive and points where it is negative, so \(f(0,0)=0\) is not an extreme value. The origin is a saddle point and \(f\) has no extreme values.
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[view={50}{25}, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, width=0.46\textwidth, ticks=none, title={$z=x^2+y^2-2x-6y+14$}, title style={font=\scriptsize}]
+      \addplot3[mesh, domain=-1:3, y domain=1:5, samples=15, samples y=15]{x^2+y^2-2*x-6*y+14};
+    \end{axis}
+  \end{tikzpicture}
+  \hfill
+  \begin{tikzpicture}
+    \begin{axis}[view={50}{25}, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, width=0.46\textwidth, ticks=none, title={$z=y^2-x^2$}, title style={font=\scriptsize}]
+      \addplot3[mesh, domain=-2:2, y domain=-2:2, samples=15, samples y=15]{y^2-x^2};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Left: a local (and absolute) minimum at \((1,3,4)\). Right: the saddle point of \(z=y^2-x^2\) at the origin.}
+\end{figure}
+
+\begin{thm}[Second Derivatives Test]
+  Suppose the second-order partial derivatives of \(f\) are continuous on a disk centered at \((a,b)\), and \(f_x(a,b)=f_y(a,b)=0\). Put
+  \[D=D(a,b)=f_{xx}(a,b)\,f_{yy}(a,b)-\bigl[f_{xy}(a,b)\bigr]^2=\begin{vmatrix} f_{xx}&f_{xy}\\ f_{yx}&f_{yy}\end{vmatrix}.\]
+  \begin{enumerate}[(a)]
+  \item If \(D>0\) and \(f_{xx}(a,b)>0\), then \(f(a,b)\) is a local minimum.
+  \item If \(D>0\) and \(f_{xx}(a,b)<0\), then \(f(a,b)\) is a local maximum.
+  \item If \(D<0\), then \((a,b)\) is a saddle point.
+  \end{enumerate}
+\end{thm}
+
+\begin{rmk}
+  If \(D=0\) the test gives no information. For instance \(x^4+y^4\), \(-x^4-y^4\) and \(x^4-y^4\) all have \(D(0,0)=0\), and the origin is a minimum, a maximum and a saddle point respectively. When \(D>0\), \(f_{xx}\) and \(f_{yy}\) have the same sign, so either may be used in (a) and (b).
+\end{rmk}
+
+\textbf{Procedure.} (1) Compute \(f_x,f_y\) and solve \(f_x=f_y=0\) (also note points where a derivative fails to exist). (2) Compute \(f_{xx},f_{xy},f_{yy}\) and \(D\). (3) Evaluate \(D\) and \(f_{xx}\) at each critical point and apply the test.
+
+\begin{example}
+  Find the local maximum and minimum values and saddle points of \(f(x,y)=x^4+y^4-4xy+1\).
+\end{example}
+
+\begin{proof}[Solution]
+  First derivatives: \(f_x=4x^3-4y\), \(f_y=4y^3-4x\). Setting both to zero gives \(y=x^3\) and \(x=y^3\). Substituting \(y=x^3\) into the second,
+  \[x=x^9\ \Longrightarrow\ x(x^8-1)=0\ \Longrightarrow\ x(x^4+1)(x^2-1)=0\ \Longrightarrow\ x=0,\,1,\,-1.\]
+  The critical points are \((0,0)\), \((1,1)\), \((-1,-1)\).
+
+  Second derivatives: \(f_{xx}=12x^2\), \(f_{xy}=-4\), \(f_{yy}=12y^2\), so
+  \[D(x,y)=144x^2y^2-16.\]
+  \begin{itemize}
+  \item At \((0,0)\): \(D=-16<0\), a saddle point (and \(f(0,0)=1\)).
+  \item At \((1,1)\): \(D=128>0\) and \(f_{xx}=12>0\): local minimum, \(f(1,1)=-1\).
+  \item At \((-1,-1)\): \(D=128>0\) and \(f_{xx}=12>0\): local minimum, \(f(-1,-1)=-1\).
+  \end{itemize}
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\textwidth]{saddle-levels}
+  \caption{Level curves \(f=-0.5,\,0.5\) (ovals), \(f=1\) (red, through the origin) and \(f=1.5,\,3,\,6\) for \(f=x^4+y^4-4xy+1\). Oval curves surround the minima \((1,1)\) and \((-1,-1)\); near the origin the level curves look like hyperbolas, the signature of a saddle point.}
+\end{figure}
+
+\begin{example}
+  Find and classify the critical points of \(f(x,y)=10x^2y-5x^2-4y^2-x^4-2y^4\). Also find the highest point on the graph.
+\end{example}
+
+\begin{proof}[Solution]
+  \(f_x=20xy-10x-4x^3=2x(10y-5-2x^2)\) and \(f_y=10x^2-8y-8y^3\). Setting \(f_x=0\) gives \(x=0\) or \(x^2=5y-2.5\).
+
+  \emph{Case \(x=0\).} Then \(f_y=-8y(1+y^2)=0\) gives \(y=0\): the point \((0,0)\).
+
+  \emph{Case \(x^2=5y-\tfrac52\).} Substituting in \(f_y=0\) gives \(50y-25-8y-8y^3=0\), i.e.
+  \[4y^3-21y+12.5=0.\]
+  This cubic has no nice roots; numerically \(y\approx-2.5452,\ 0.6468,\ 1.8984\). The first gives \(x^2<0\), so it is rejected. The other two give \(x=\pm0.8567\) and \(x=\pm2.6442\).
+
+  So there are five critical points. With \(f_{xx}=20y-10-12x^2\), \(f_{yy}=-8-24y^2\), \(f_{xy}=20x\):
+  \begin{center}
+  \begin{tabular}{c|c|c|c|l}
+    point & \(f\) & \(f_{xx}\) & \(D\) & conclusion\\\hline
+    \((0,0)\) & \(0\) & \(-10\) & \(80\) & local maximum\\
+    \((\pm2.64,\,1.90)\) & \(8.50\) & \(-55.94\) & \(2488.7\) & local maximum\\
+    \((\pm0.86,\,0.65)\) & \(-1.48\) & \(-5.87\) & \(-187.6\) & saddle point
+  \end{tabular}
+  \end{center}
+  Since \(f\to-\infty\) as \(\abs{x}\) or \(\abs{y}\) grows (the dominant terms are \(-x^4-2y^4\)), the absolute maximum is the larger local maximum value: the highest points are \((\pm2.64,\,1.90,\,8.50)\).
+\end{proof}
+
+\begin{example}
+  Find the shortest distance from the point \((1,0,-2)\) to the plane \(x+2y+z=4\).
+\end{example}
+
+\begin{proof}[Solution]
+  On the plane, \(z=4-x-2y\), so the squared distance is a function of two variables:
+  \[d^2=f(x,y)=(x-1)^2+y^2+(6-x-2y)^2.\]
+  Then \(f_x=4x+4y-14\) and \(f_y=4x+10y-24\). Setting both to \(0\) and subtracting gives \(6y=10\), so \(y=\tfrac53\) and \(x=\tfrac{11}{6}\). Also \(f_{xx}=4\), \(f_{xy}=4\), \(f_{yy}=10\), so \(D=24>0\) and \(f_{xx}>0\): a local minimum. It is the absolute minimum, since a closest point on the plane exists. There
+  \[d^2=\left(\tfrac56\right)^2+\left(\tfrac53\right)^2+\left(\tfrac56\right)^2=\tfrac{25+100+25}{36}=\tfrac{150}{36},\]
+  so the shortest distance is \(\tfrac{5}{6}\sqrt6\).
+\end{proof}
+
+\begin{example}
+  A rectangular box without a lid is made from \(12\ \mathrm{m}^2\) of cardboard. Find its maximum volume.
+\end{example}
+
+\begin{proof}[Solution]
+  Let the base be \(x\) by \(y\) and the height \(z\) (meters, all positive). Then \(V=xyz\) with \(2xz+2yz+xy=12\), so \(z=\dfrac{12-xy}{2(x+y)}\) and
+  \[V=\frac{12xy-x^2y^2}{2(x+y)}.\]
+  Differentiating,
+  \[V_x=\frac{y^2(12-2xy-x^2)}{2(x+y)^2},\qquad V_y=\frac{x^2(12-2xy-y^2)}{2(x+y)^2}.\]
+  Since \(x,y>0\), \(V_x=V_y=0\) requires \(12-2xy-x^2=0=12-2xy-y^2\). Subtracting, \(x^2=y^2\), so \(x=y\) (both positive). Then \(12-3x^2=0\) gives \(x=y=2\), and \(z=\tfrac{12-4}{8}=1\). Physically a maximum must exist and occur at a critical point, so the maximum volume is \(V=2\cdot2\cdot1=4\ \mathrm{m}^3\).
+\end{proof}
+
+\subsubsection*{Absolute maximum and minimum values}
+
+\begin{defn}[Absolute extrema]
+  Let \(f\) be defined on a set \(D\subseteq\R^2\) and let \((a,b)\in D\). Then \(f(a,b)\) is the \textit{absolute maximum value} of \(f\) on \(D\) if \(f(a,b)\ge f(x,y)\) for all \((x,y)\) in \(D\), and the \textit{absolute minimum value} if \(f(a,b)\le f(x,y)\) for all \((x,y)\) in \(D\).
+\end{defn}
+
+\begin{defn}[Closed and bounded sets]
+  A \textit{boundary point} of \(D\subseteq\R^2\) is a point \((a,b)\) such that every disk centered at \((a,b)\) contains both points of \(D\) and points not in \(D\). The set \(D\) is \textit{closed} if it contains all of its boundary points, and \textit{bounded} if it is contained in some disk. For example, \(\{x^2+y^2\le1\}\) is closed and bounded, while \(\{x^2+y^2<1\}\) is bounded but not closed.
+\end{defn}
+
+\begin{thm}[Extreme Value Theorem]
+  If \(f\) is continuous on a closed, bounded set \(D\subseteq\R^2\), then \(f\) attains an absolute maximum value \(f(x_1,y_1)\) and an absolute minimum value \(f(x_2,y_2)\) at some points \((x_1,y_1)\) and \((x_2,y_2)\) in \(D\).
+\end{thm}
+
+\begin{prop}[Procedure for absolute extrema on a closed, bounded set]
+  Let \(f\) be continuous on a closed, bounded set \(D\).
+  \begin{enumerate}
+  \item Find the values of \(f\) at the critical points of \(f\) in \(D\).
+  \item Find the extreme values of \(f\) on the boundary of \(D\).
+  \item The largest value from steps 1 and 2 is the absolute maximum; the smallest is the absolute minimum.
+  \end{enumerate}
+\end{prop}
+
+\begin{example}
+  Find the absolute extrema of \(f(x,y)=x^2-2xy+2y\) on the rectangle \(D=\{(x,y)\mid 0\le x\le3,\ 0\le y\le2\}\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f\) is a polynomial and \(D\) is closed and bounded, so both extrema exist.
+
+  \emph{Critical points.} \(f_x=2x-2y=0\) and \(f_y=-2x+2=0\) give \((1,1)\), which is in \(D\); \(f(1,1)=1\).
+
+  \emph{Boundary.} Use the four sides in Figure~\ref{fig:rect}.
+  \begin{itemize}
+  \item \(L_1\) (\(y=0\)): \(f=x^2\), \(0\le x\le3\); ranges from \(0\) at \((0,0)\) to \(9\) at \((3,0)\).
+  \item \(L_2\) (\(x=3\)): \(f=9-4y\), \(0\le y\le2\); decreases from \(9\) at \((3,0)\) to \(1\) at \((3,2)\).
+  \item \(L_3\) (\(y=2\)): \(f=x^2-4x+4=(x-2)^2\), \(0\le x\le3\); minimum \(0\) at \((2,2)\), maximum \(4\) at \((0,2)\).
+  \item \(L_4\) (\(x=0\)): \(f=2y\), \(0\le y\le2\); ranges from \(0\) to \(4\).
+  \end{itemize}
+  \emph{Compare.} The values found are \(1,0,9,1,0,4\). The absolute maximum is \(f(3,0)=9\); the absolute minimum is \(f(0,0)=f(2,2)=0\).
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.4\textwidth]{rectangle}
+  \caption{The rectangle \(D\) with sides \(L_1,\dots,L_4\) and the critical point \((1,1)\).}
+  \label{fig:rect}
+\end{figure}
+
+\begin{example}
+  Find the absolute extrema of \(f(x,y)=x^2+y^2-2x\) on the closed triangular region with vertices \((2,0)\), \((0,2)\), \((0,-2)\).
+\end{example}
+
+\begin{proof}[Solution]
+  \emph{Critical points.} \(f_x=2x-2\), \(f_y=2y\) give \((1,0)\), which lies in the triangle (it is described by \(x\ge0,\ x+\abs{y}\le2\)). \(f(1,0)=-1\).
+
+  \emph{Boundary.} Three sides (Figure~\ref{fig:tri}).
+  \begin{itemize}
+  \item Left side \(x=0\), \(-2\le y\le2\): \(f=y^2\), ranging from \(0\) (at \((0,0)\)) to \(4\) (at \((0,\pm2)\)).
+  \item Upper side \(y=2-x\), \(0\le x\le2\): \(f=x^2+(2-x)^2-2x=2x^2-6x+4\). Its vertex is at \(x=\tfrac32\) with value \(2\cdot\tfrac94-9+4=-\tfrac12\); the endpoint values are \(f(0,2)=4\) and \(f(2,0)=0\).
+  \item Lower side \(y=x-2\): by the symmetry \(y\mapsto-y\) the values are the same: minimum \(-\tfrac12\) at \((\tfrac32,-\tfrac12)\), endpoint values \(4\) and \(0\).
+  \end{itemize}
+  \emph{Compare.} Candidates: \(-1,\ 0,\ 4,\ -\tfrac12,\ 0\). The absolute maximum is \(4\), attained at \((0,\pm2)\); the absolute minimum is \(-1\), attained at \((1,0)\).
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.4\textwidth]{triangle}
+  \caption{The triangular region; the interior critical point is red, the two maxima blue.}
+  \label{fig:tri}
+\end{figure}
+
+\subsection{Lagrange Multipliers}
+
+We now maximize or minimize a function \(f\) subject to a \textit{constraint} (side condition) \(g=k\).
+
+\begin{thm}[Lagrange's condition, one constraint]
+  Let \(f\) and \(g\) be differentiable, and suppose \(f\) restricted to the level curve (or surface) \(g=k\) has an extreme value at a point \(P\), where \(\nabla g(P)\neq\zero\). Then there is a number \(\lambda\), the \textit{Lagrange multiplier}, with
+  \[\nabla f(P)=\lambda\,\nabla g(P).\]
+\end{thm}
+
+\begin{rmk}
+  Why: along any curve in \(g=k\) through \(P\), \(f\) has an extremum at \(P\), so \(\nabla f(P)\) is perpendicular to every tangent vector of the constraint; but \(\nabla g(P)\) is also perpendicular to them, hence the two gradients are parallel. Picture: the level curve of \(f\) with the extreme value just touches the constraint curve.
+\end{rmk}
+
+\begin{prop}[Method of Lagrange multipliers]
+  To find the maximum and minimum values of \(f(x,y,z)\) subject to \(g(x,y,z)=k\) (assuming these exist and \(\nabla g\ne\zero\) on the constraint):
+  \begin{enumerate}
+  \item Find all \(x,y,z,\lambda\) such that \(\nabla f(x,y,z)=\lambda\nabla g(x,y,z)\) and \(g(x,y,z)=k\). In components,
+    \[f_x=\lambda g_x,\quad f_y=\lambda g_y,\quad f_z=\lambda g_z,\quad g(x,y,z)=k.\]
+  \item Evaluate \(f\) at every point \((x,y,z)\) found in step 1. The largest value is the maximum and the smallest is the minimum.
+  \end{enumerate}
+  For two variables the system is \(f_x=\lambda g_x\), \(f_y=\lambda g_y\), \(g(x,y)=k\): three equations in \(x,y,\lambda\).
+\end{prop}
+
+\begin{rmk}
+  We must find \emph{all} solutions, including those with \(\lambda=0\) (these are critical points of \(f\) lying on the constraint). The value of \(\lambda\) itself is not needed. There is no universal recipe for solving the system; useful tricks are to solve each equation for \(\lambda\) (or for a variable in terms of \(\lambda\)) and equate, or to multiply equations by \(x,y,z\) to make left-hand sides match. Always check cases where a factor could be zero.
+\end{rmk}
+
+\begin{example}
+  Find the extreme values of \(f(x,y)=x^2+2y^2\) on the circle \(x^2+y^2=1\).
+\end{example}
+
+\begin{proof}[Solution]
+  With \(g=x^2+y^2\), \(\nabla f=\lambda\nabla g\) reads
+  \[2x=2x\lambda,\qquad 4y=2y\lambda,\qquad x^2+y^2=1.\]
+  The first gives \(2x(1-\lambda)=0\): either \(x=0\) or \(\lambda=1\). If \(x=0\), the constraint gives \(y=\pm1\). If \(\lambda=1\), the second equation gives \(4y=2y\), so \(y=0\) and then \(x=\pm1\). Candidates: \((0,\pm1)\), \((\pm1,0)\). Then
+  \[f(0,\pm1)=2,\qquad f(\pm1,0)=1.\]
+  The maximum is \(2\) at \((0,\pm1)\) and the minimum is \(1\) at \((\pm1,0)\). In Figure~\ref{fig:lag} these are the points where the level curves of \(f\) are tangent to the circle, and \(\nabla f\) is parallel to \(\nabla g\).
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\textwidth]{lagrange-circle}
+  \caption{Level curves \(f=0.5,\,1,\,1.5,\,2\) of \(f=x^2+2y^2\) (blue) and the circle \(x^2+y^2=1\) (red). The arrows show the direction of \(\nabla f\) at the four candidate points (drawn with equal length, not to scale); each is normal to the circle there.}
+  \label{fig:lag}
+\end{figure}
+
+\begin{example}
+  Find the extreme values of \(f(x,y)=xy\) on the ellipse \(4x^2+y^2=8\).
+\end{example}
+
+\begin{proof}[Solution]
+  With \(g=4x^2+y^2\): \(y=8x\lambda\), \(x=2y\lambda\), \(4x^2+y^2=8\). Substituting the second into the first, \(y=16\lambda^2y\). If \(y=0\), then \(x=0\) from the second equation, which violates the constraint. So \(y\ne0\) and \(\lambda^2=\tfrac1{16}\).
+  \begin{itemize}
+  \item \(\lambda=\tfrac14\): \(y=2x\), so \(8x^2=8\), \(x=\pm1\): points \((1,2),(-1,-2)\), where \(f=2\).
+  \item \(\lambda=-\tfrac14\): \(y=-2x\), again \(x=\pm1\): points \((1,-2),(-1,2)\), where \(f=-2\).
+  \end{itemize}
+  The maximum is \(2\) and the minimum is \(-2\).
+\end{proof}
+
+\begin{example}
+  A rectangular box without a lid is to be made from \(12\ \mathrm{m}^2\) of cardboard. Find the maximum volume.
+\end{example}
+
+\begin{proof}[Solution]
+  Maximize \(V=xyz\) subject to \(g=2xz+2yz+xy=12\). The equations \(\nabla V=\lambda\nabla g\) are
+  \[yz=\lambda(2z+y),\quad xz=\lambda(2z+x),\quad xy=\lambda(2x+2y),\quad 2xz+2yz+xy=12.\]
+  Multiply the first by \(x\), the second by \(y\), the third by \(z\):
+  \[xyz=\lambda(2xz+xy)=\lambda(2yz+xy)=\lambda(2xz+2yz).\]
+  Here \(\lambda\ne0\), for otherwise \(yz=xz=xy=0\), contradicting the constraint. Equating the first two, \(2xz=2yz\); as \(z\ne0\), \(x=y\). Equating the second and third, \(xy=2xz\); as \(x\ne0\), \(y=2z\). So \(x=y=2z\), and the constraint gives \(12z^2=12\), \(z=1\), \(x=y=2\). The only candidate is \((2,2,1)\); since a maximum exists, \(V_{\max}=4\ \mathrm{m}^3\), agreeing with the earlier solution.
+\end{proof}
+
+\begin{example}
+  Find the points on the sphere \(x^2+y^2+z^2=4\) closest to and farthest from \((3,1,-1)\).
+\end{example}
+
+\begin{proof}[Solution]
+  Extremize the squared distance \(f=(x-3)^2+(y-1)^2+(z+1)^2\) subject to \(g=x^2+y^2+z^2=4\):
+  \[2(x-3)=2x\lambda,\quad 2(y-1)=2y\lambda,\quad 2(z+1)=2z\lambda,\quad x^2+y^2+z^2=4.\]
+  These say \(x(1-\lambda)=3\), \(y(1-\lambda)=1\), \(z(1-\lambda)=-1\); here \(\lambda\neq1\), so
+  \[x=\frac{3}{1-\lambda},\quad y=\frac1{1-\lambda},\quad z=-\frac1{1-\lambda}.\]
+  The constraint becomes \(\dfrac{9+1+1}{(1-\lambda)^2}=4\), so \((1-\lambda)^2=\tfrac{11}4\) and \(1-\lambda=\pm\tfrac{\sqrt{11}}2\). The two points are
+  \[P_\pm=\pm\left(\frac6{\sqrt{11}},\ \frac2{\sqrt{11}},\ -\frac2{\sqrt{11}}\right).\]
+  Since \(f(P_+)=(\sqrt{11}-2)^2=15-4\sqrt{11}\) and \(f(P_-)=(\sqrt{11}+2)^2=15+4\sqrt{11}\), the closest point is \(P_+=\bigl(\tfrac6{\sqrt{11}},\tfrac2{\sqrt{11}},-\tfrac2{\sqrt{11}}\bigr)\) and the farthest is \(P_-=-P_+\).
+\end{proof}
+
+\begin{example}
+  Find the extreme values of \(f(x,y)=x^2+2y^2\) on the disk \(x^2+y^2\le1\).
+\end{example}
+
+\begin{proof}[Solution]
+  Use the procedure for absolute extrema. Interior critical points: \(f_x=2x=0\), \(f_y=4y=0\) gives \((0,0)\), with \(f=0\). On the boundary circle the values were found above by Lagrange multipliers: \(f(0,\pm1)=2\) and \(f(\pm1,0)=1\). Comparing, the maximum is \(2\) at \((0,\pm1)\) and the minimum is \(0\) at \((0,0)\).
+\end{proof}
+
+\subsubsection*{Two constraints}
+
+\begin{thm}[Lagrange's condition, two constraints]
+  Suppose \(f(x,y,z)\) restricted to the curve of intersection of the surfaces \(g(x,y,z)=k\) and \(h(x,y,z)=c\) has an extreme value at \(P\), where \(\nabla g(P)\) and \(\nabla h(P)\) are nonzero and not parallel. Then there are numbers \(\lambda,\mu\) (Lagrange multipliers) with
+  \[\nabla f(P)=\lambda\nabla g(P)+\mu\nabla h(P).\]
+\end{thm}
+
+\begin{rmk}
+  Why: \(\nabla f\) is perpendicular to the curve of intersection, as are \(\nabla g\) and \(\nabla h\); the vectors perpendicular to a curve in space form a plane spanned by \(\nabla g,\nabla h\).
+\end{rmk}
+
+\begin{prop}[Method, two constraints]
+  Solve the five equations in \(x,y,z,\lambda,\mu\)
+  \[f_x=\lambda g_x+\mu h_x,\quad f_y=\lambda g_y+\mu h_y,\quad f_z=\lambda g_z+\mu h_z,\quad g=k,\quad h=c,\]
+  and compare the values of \(f\) at the solutions.
+\end{prop}
+
+\begin{example}
+  Find the maximum value of \(f(x,y,z)=x+2y+3z\) on the curve of intersection of the plane \(x-y+z=1\) and the cylinder \(x^2+y^2=1\).
+\end{example}
+
+\begin{proof}[Solution]
+  Take \(g=x-y+z\), \(h=x^2+y^2\). The system is
+  \[1=\lambda+2x\mu,\quad 2=-\lambda+2y\mu,\quad 3=\lambda,\quad x-y+z=1,\quad x^2+y^2=1.\]
+  The third equation gives \(\lambda=3\). Then \(2x\mu=-2\) and \(2y\mu=5\), so \(x=-\tfrac1\mu\) and \(y=\tfrac5{2\mu}\) (note \(\mu\neq0\)). Substituting in \(x^2+y^2=1\):
+  \[\frac1{\mu^2}+\frac{25}{4\mu^2}=1\ \Longrightarrow\ \mu^2=\frac{29}4,\quad \mu=\pm\frac{\sqrt{29}}2.\]
+  Hence \(x=\mp\tfrac2{\sqrt{29}}\), \(y=\pm\tfrac5{\sqrt{29}}\), and from the plane, \(z=1-x+y=1\pm\tfrac7{\sqrt{29}}\). The values of \(f\) are
+  \[\mp\frac2{\sqrt{29}}+2\left(\pm\frac5{\sqrt{29}}\right)+3\left(1\pm\frac7{\sqrt{29}}\right)=3\pm\frac{29}{\sqrt{29}}=3\pm\sqrt{29}.\]
+  The maximum value is \(3+\sqrt{29}\) (and the minimum is \(3-\sqrt{29}\)).
+\end{proof}
+
+\end{document}

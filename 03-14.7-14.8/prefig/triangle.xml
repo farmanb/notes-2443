@@ -1,0 +1,13 @@
+<diagram dimensions="(300,300)" margins="5">
+  <coordinates bbox="[-1,-3,3,3]">
+    <axes xlabel="x" ylabel="y"/>
+    <polygon points="((2,0),(0,2),(0,-2))" fill="lightgreen" stroke="black" thickness="2"/>
+    <point p="(1,0)" fill="red"/>
+    <point p="(0,2)" fill="blue"/>
+    <point p="(0,-2)" fill="blue"/>
+    <label anchor="(1,0)" alignment="northeast"><m>(1,0)</m></label>
+    <label anchor="(0,2)" alignment="northwest"><m>(0,2)</m></label>
+    <label anchor="(0,-2)" alignment="southwest"><m>(0,-2)</m></label>
+    <label anchor="(2,0)" alignment="northeast"><m>(2,0)</m></label>
+  </coordinates>
+</diagram>

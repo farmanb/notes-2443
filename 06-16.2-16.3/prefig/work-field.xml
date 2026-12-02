@@ -1,0 +1,12 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>F(x,y) = (x**2, -x*y)</definition>
+  <definition>r(t) = (cos(t), sin(t))</definition>
+  <coordinates bbox="[-0.3,-0.3,1.5,1.5]">
+    <grid-axes xlabel="x" ylabel="y" decorations="no"/>
+    <vector-field function="F" spacings="((0.125,0.25,1.5),(0.125,0.25,1.5))" stroke="blue" thickness="1.5" scale="0.2" exponent="0"/>
+    <parametric-curve function="r" domain="(0,pi/2)" stroke="red" thickness="3" arrows="1" arrow-location="0.8"/>
+    <label anchor="(1,0)" alignment="south"><m>1</m></label>
+    <label anchor="(0,1)" alignment="west"><m>1</m></label>
+    <label anchor="(0.62,0.62)" alignment="southwest" clear-background="yes"><m>C</m></label>
+  </coordinates>
+</diagram>

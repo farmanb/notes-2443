@@ -1,0 +1,16 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>f(x,y) = x*exp(y)</definition>
+  <coordinates bbox="[-1,-1,4,3]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <implicit-curve function="f" k="1" stroke="blue" thickness="2"/>
+    <implicit-curve function="f" k="2" stroke="blue" thickness="2"/>
+    <implicit-curve function="f" k="3" stroke="blue" thickness="2"/>
+    <point p="(2,0)" fill="black"/>
+    <vector v="(1,2)" tail="(2,0)" stroke="red" thickness="2"/>
+    <vector v="(-1.5,2)" tail="(2,0)" stroke="darkgreen" thickness="2"/>
+    <point p="(0.5,2)" fill="black"/>
+    <label anchor="(2.1,-0.1)" alignment="southeast"><m>P</m></label>
+    <label anchor="(0.4,2)" alignment="southwest"><m>Q</m></label>
+    <label anchor="(3.1,2.2)" alignment="west"><m>\nabla f(2,0)</m></label>
+  </coordinates>
+</diagram>

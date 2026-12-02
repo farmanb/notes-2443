@@ -1,0 +1,463 @@
+\documentclass[12pt]{amsart}
+\usepackage{../../../style}
+\title[Math 2443 -- Day 15]{Math 2443 Notes\\Day 15}
+\date{February 16, 2027}
+\author{Blake Farman}
+\address{Louisiana Tech University}
+
+\numberwithin{thm}{subsection}
+
+\begin{document}
+\maketitle
+\setcounter{section}{10}
+\section{Sequences, Series, and Power Series}
+\setcounter{subsection}{8}
+\subsection{Representations of Functions as Power Series}
+
+\subsubsection*{Geometric series as a function}
+
+\begin{thm}[Geometric power series]
+  For every \(x\) with \(\abs{x}<1\),
+  \[\frac{1}{1-x} = 1 + x + x^2 + x^3 + \cdots = \sum_{n=0}^\infty x^n.\]
+\end{thm}
+
+\begin{rmk}
+  This is the geometric series with first term \(1\) and ratio \(x\), now read as a statement about the \emph{function} \(f(x)=1/(1-x)\): on \((-1,1)\) it is the limit of the partial sums \(s_n(x)=1+x+\cdots+x^n\). Every other series in this section is obtained from this one by substitution, algebra, differentiation, or integration. See Figure~\ref{fig:geom}.
+\end{rmk}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\textwidth]{geometric-partial-sums}
+  \caption{The graph of \(f(x)=1/(1-x)\) (black) with the partial sums \(s_2\) (blue) and \(s_4\) (red). Inside \((-1,1)\) the polynomials hug \(f\) more closely as the degree grows; outside they do not.}\label{fig:geom}
+\end{figure}
+
+\textbf{Procedure.} To expand a rational function, rewrite it as \(\dfrac{a}{1-r}\) where \(r\) is a function of \(x\); then
+\(\dfrac{a}{1-r}=\sum_{n=0}^\infty a r^n\) for \(\abs{r}<1\). The interval of convergence is found by solving \(\abs{r}<1\).
+
+\begin{example}
+  Express \(\dfrac{1}{1+x^2}\) as a power series and find its interval of convergence.
+\end{example}
+
+\begin{proof}[Solution]
+  Replace \(x\) by \(-x^2\) in the geometric series:
+  \[\frac{1}{1+x^2}=\frac{1}{1-(-x^2)}=\sum_{n=0}^\infty (-x^2)^n=\sum_{n=0}^\infty(-1)^n x^{2n}=1-x^2+x^4-x^6+\cdots.\]
+  It converges when \(\abs{-x^2}<1\), i.e.\ \(\abs{x}<1\). The interval of convergence is \((-1,1)\).
+\end{proof}
+
+\begin{example}
+  Find a power series representation of \(\dfrac{1}{x+2}\) and its interval of convergence.
+\end{example}
+
+\begin{proof}[Solution]
+  Factor the constant out of the denominator so that it has the form \(1-r\):
+  \[\frac{1}{x+2}=\frac{1}{2\left(1-\left(-\frac{x}{2}\right)\right)}=\frac12\sum_{n=0}^\infty\left(-\frac x2\right)^n=\sum_{n=0}^\infty\frac{(-1)^n}{2^{n+1}}x^n.\]
+  The condition \(\abs{-x/2}<1\) means \(\abs x<2\), so the interval of convergence is \((-2,2)\).
+\end{proof}
+
+\begin{example}
+  Find a power series representation of \(\dfrac{x^3}{x+2}\).
+\end{example}
+
+\begin{proof}[Solution]
+  Multiply the series of the previous example by \(x^3\) (a constant with respect to the summation index):
+  \[\frac{x^3}{x+2}=x^3\sum_{n=0}^\infty\frac{(-1)^n}{2^{n+1}}x^n=\sum_{n=0}^\infty\frac{(-1)^n}{2^{n+1}}x^{n+3}=\frac12x^3-\frac14x^4+\frac18x^5-\frac1{16}x^6+\cdots.\]
+  Multiplying by \(x^3\) does not change where the series converges: the interval is \((-2,2)\). Re-indexing with \(m=n+3\) gives the equivalent form \(\sum_{m=3}^\infty \dfrac{(-1)^{m-3}}{2^{m-2}}x^m\).
+\end{proof}
+
+\begin{example}[Extra]
+  Find a power series for \(\dfrac{1}{3-x}\) and its radius of convergence.
+\end{example}
+
+\begin{proof}[Solution]
+  \(\dfrac1{3-x}=\dfrac{1}{3(1-x/3)}=\dfrac13\sum_{n=0}^\infty\left(\dfrac x3\right)^n=\sum_{n=0}^\infty\dfrac{x^n}{3^{n+1}}\), valid when \(\abs{x/3}<1\). Thus \(R=3\).
+\end{proof}
+
+\subsubsection*{Differentiation and integration of power series}
+
+\begin{thm}[Term-by-term calculus]\label{thm:termwise}
+  Suppose \(\sum_{n=0}^\infty c_n(x-a)^n\) has radius of convergence \(R>0\), and let \(f(x)\) be its sum. Then \(f\) is differentiable (hence continuous) on \((a-R,a+R)\), and for \(\abs{x-a}<R\):
+  \begin{enumerate}[(i)]
+    \item \(f'(x)=\displaystyle\sum_{n=1}^\infty n c_n (x-a)^{n-1}=c_1+2c_2(x-a)+3c_3(x-a)^2+\cdots\);
+    \item \(\displaystyle\int f(x)\dif x = C+\sum_{n=0}^\infty c_n\frac{(x-a)^{n+1}}{n+1}\).
+  \end{enumerate}
+  Both new series have the same radius of convergence \(R\).
+\end{thm}
+
+\begin{rmk}
+  Equivalently, one may differentiate and integrate the series one term at a time, as for a polynomial. Caution: the \emph{radius} is unchanged, but the behavior at the endpoints of the interval may change; a series may converge at an endpoint while its derivative series diverges there.
+\end{rmk}
+
+\begin{example}
+  Express \(\dfrac{1}{(1-x)^2}\) as a power series and give its radius of convergence.
+\end{example}
+
+\begin{proof}[Solution]
+  Since \(\dfrac{d}{dx}\dfrac{1}{1-x}=\dfrac{1}{(1-x)^2}\), differentiate the geometric series term by term:
+  \[\frac1{(1-x)^2}=\sum_{n=1}^\infty nx^{n-1}=1+2x+3x^2+\cdots=\sum_{n=0}^\infty(n+1)x^n.\]
+  By Theorem~\ref{thm:termwise}, \(R=1\).
+\end{proof}
+
+\begin{example}
+  Find a power series representation of \(\ln(1+x)\) and its radius of convergence.
+\end{example}
+
+\begin{proof}[Solution]
+  The derivative of \(\ln(1+x)\) is \(\dfrac1{1+x}=\dfrac{1}{1-(-x)}=\sum_{n=0}^\infty(-1)^nx^n\) for \(\abs x<1\). Integrate:
+  \[\ln(1+x)=C+\sum_{n=0}^\infty(-1)^n\frac{x^{n+1}}{n+1}=C+x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots.\]
+  Setting \(x=0\) gives \(0=\ln 1=C\). Hence
+  \[\ln(1+x)=\sum_{n=1}^\infty(-1)^{n-1}\frac{x^n}{n},\qquad R=1.\]
+\end{proof}
+
+\begin{example}
+  Find a power series representation for \(\tan^{-1}x\).
+\end{example}
+
+\begin{proof}[Solution]
+  We have \(\dfrac{d}{dx}\tan^{-1}x=\dfrac1{1+x^2}=\sum_{n=0}^\infty(-1)^nx^{2n}\) for \(\abs x<1\) (Example 1). Integrating,
+  \[\tan^{-1}x=C+\sum_{n=0}^\infty(-1)^n\frac{x^{2n+1}}{2n+1}.\]
+  At \(x=0\): \(C=\tan^{-1}0=0\). So \(\tan^{-1}x=x-\frac{x^3}3+\frac{x^5}5-\frac{x^7}7+\cdots\) with \(R=1\).
+\end{proof}
+
+\begin{rmk}
+  This is Gregory's series. It also converges at \(x=1\), and the value there is \(\pi/4\), giving Leibniz's formula \(\frac\pi4=1-\frac13+\frac15-\frac17+\cdots\).
+\end{rmk}
+
+\begin{example}[Extra: summing a series]
+  Find \(\displaystyle\sum_{n=1}^\infty\frac n{2^n}\).
+\end{example}
+
+\begin{proof}[Solution]
+  From \(\sum_{n=1}^\infty nx^{n-1}=\frac1{(1-x)^2}\) for \(\abs x<1\), multiply by \(x\): \(\sum_{n=1}^\infty nx^n=\dfrac{x}{(1-x)^2}\). At \(x=\tfrac12\):
+  \(\displaystyle\sum_{n=1}^\infty\frac n{2^n}=\frac{1/2}{(1/2)^2}=2.\)
+\end{proof}
+
+\begin{example}
+  (a) Evaluate \(\displaystyle\int\frac{1}{1+x^7}\dif x\) as a power series.\\ (b) Approximate \(\displaystyle\int_0^{1/2}\frac1{1+x^7}\dif x\) to within \(10^{-7}\).
+\end{example}
+
+\begin{proof}[Solution]
+  (a) Replace \(x\) by \(-x^7\): \(\dfrac1{1+x^7}=\sum_{n=0}^\infty(-1)^nx^{7n}\), valid for \(\abs x<1\). Integrate term by term:
+  \[\int\frac1{1+x^7}\dif x=C+\sum_{n=0}^\infty(-1)^n\frac{x^{7n+1}}{7n+1}=C+x-\frac{x^8}8+\frac{x^{15}}{15}-\frac{x^{22}}{22}+\cdots,\quad \abs x<1.\]
+  (b) Use the antiderivative with \(C=0\):
+  \[\int_0^{1/2}\frac{\dif x}{1+x^7}=\frac12-\frac1{8\cdot2^8}+\frac1{15\cdot2^{15}}-\frac1{22\cdot2^{22}}+\cdots+\frac{(-1)^n}{(7n+1)2^{7n+1}}+\cdots.\]
+  This is an alternating series with decreasing terms, so the error after the term \(n=3\) is smaller than the next term, \(\dfrac1{29\cdot2^{29}}\approx6.4\times10^{-11}<10^{-7}\). Therefore
+  \[\int_0^{1/2}\frac{\dif x}{1+x^7}\approx\frac12-\frac1{2048}+\frac1{491520}-\frac1{92274688}\approx0.49951374.\]
+\end{proof}
+
+\begin{example}[Bessel function]
+  The Bessel function of order \(0\) is \(J_0(x)=\displaystyle\sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{2^{2n}(n!)^2}\). (a) Find its domain. (b) Find \(J_0'(x)\).
+\end{example}
+
+\begin{proof}[Solution]
+  (a) With \(a_n=\dfrac{(-1)^nx^{2n}}{2^{2n}(n!)^2}\),
+  \[\abs{\frac{a_{n+1}}{a_n}}=\frac{\abs x^{2n+2}}{2^{2n+2}((n+1)!)^2}\cdot\frac{2^{2n}(n!)^2}{\abs x^{2n}}=\frac{x^2}{4(n+1)^2}\to0<1\]
+  for every \(x\). By the Ratio Test the series converges for all \(x\); the domain is \(\R\).
+
+  (b) By Theorem~\ref{thm:termwise}, differentiate term by term:
+  \[J_0'(x)=\sum_{n=1}^\infty\frac{(-1)^n\,2n\,x^{2n-1}}{2^{2n}(n!)^2}.\]
+\end{proof}
+
+\subsection{Taylor and Maclaurin Series}
+\setcounter{thm}{0}
+
+\subsubsection*{Taylor and Maclaurin series}
+
+\begin{thm}[Coefficients of a power series]\label{thm:coeff}
+  If \(f\) is represented by a power series centered at \(a\),
+  \[f(x)=\sum_{n=0}^\infty c_n(x-a)^n\quad\text{for }\abs{x-a}<R,\]
+  then \(c_n=\dfrac{f^{(n)}(a)}{n!}\) for every \(n\ge0\) (with \(0!=1\) and \(f^{(0)}=f\)).
+\end{thm}
+
+\begin{rmk}
+  Why: differentiate the series \(n\) times term by term (Theorem~\ref{thm:termwise}) and set \(x=a\); only the term \(n!\,c_n\) survives. Consequently a power series representation of a function about \(a\), however obtained, is unique.
+\end{rmk}
+
+\begin{defn}[Taylor and Maclaurin series]
+  Let \(f\) have derivatives of all orders at \(a\). The \textit{Taylor series of \(f\) at \(a\)} (centered at \(a\)) is
+  \[\sum_{n=0}^\infty\frac{f^{(n)}(a)}{n!}(x-a)^n=f(a)+\frac{f'(a)}{1!}(x-a)+\frac{f''(a)}{2!}(x-a)^2+\frac{f'''(a)}{3!}(x-a)^3+\cdots.\]
+  For \(a=0\) it is called the \textit{Maclaurin series} of \(f\):
+  \[\sum_{n=0}^\infty\frac{f^{(n)}(0)}{n!}x^n=f(0)+\frac{f'(0)}{1!}x+\frac{f''(0)}{2!}x^2+\cdots.\]
+\end{defn}
+
+\begin{rmk}
+  Writing down the Taylor series of \(f\) does \emph{not} by itself guarantee that its sum equals \(f\); there are smooth functions, such as \(e^{-1/x^2}\) for \(x\ne0\) with value \(0\) at \(0\), whose Maclaurin series is identically zero. Equality has to be checked (see the remainder below). By Theorem~\ref{thm:coeff}, every power series representation found in Section 11.9 is a Taylor series.
+\end{rmk}
+
+\textbf{Procedure (direct method).} Compute \(f(a),f'(a),f''(a),\dots\), look for the pattern of \(f^{(n)}(a)\), substitute into \(\sum f^{(n)}(a)(x-a)^n/n!\), and find the radius of convergence by the Ratio Test.
+
+\begin{example}
+  Find the Maclaurin series of \(f(x)=\dfrac1{1-x}\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f(x)=(1-x)^{-1}\), \(f'(x)=(1-x)^{-2}\), \(f''(x)=2(1-x)^{-3}\), \(f'''(x)=3!\,(1-x)^{-4}\), and in general \(f^{(n)}(x)=\dfrac{n!}{(1-x)^{n+1}}\). Hence \(f^{(n)}(0)=n!\) and \(c_n=n!/n!=1\):
+  \[\frac1{1-x}=\sum_{n=0}^\infty x^n,\]
+  which is the geometric series, as it must be by uniqueness.
+\end{proof}
+
+\begin{example}
+  Find the Maclaurin series of \(e^x\) and its radius of convergence.
+\end{example}
+
+\begin{proof}[Solution]
+  Every derivative of \(e^x\) is \(e^x\), so \(f^{(n)}(0)=1\) and the series is \(\sum_{n=0}^\infty\dfrac{x^n}{n!}=1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\cdots\). For \(a_n=x^n/n!\),
+  \[\abs{\frac{a_{n+1}}{a_n}}=\frac{\abs x^{n+1}}{(n+1)!}\cdot\frac{n!}{\abs x^n}=\frac{\abs x}{n+1}\to0<1,\]
+  so \(R=\infty\).
+\end{proof}
+
+\begin{example}[Extra: a series centered away from 0]
+  Find the Taylor series of \(f(x)=\dfrac1x\) at \(a=1\) and its radius of convergence.
+\end{example}
+
+\begin{proof}[Solution]
+  \(f^{(n)}(x)=(-1)^nn!\,x^{-n-1}\), so \(f^{(n)}(1)=(-1)^nn!\) and \(c_n=(-1)^n\). The series is
+  \[\frac1x=\sum_{n=0}^\infty(-1)^n(x-1)^n=1-(x-1)+(x-1)^2-\cdots,\]
+  geometric with ratio \(-(x-1)\); it converges for \(\abs{x-1}<1\), so \(R=1\) (the interval is \((0,2)\)).
+\end{proof}
+
+\subsubsection*{When is a function equal to its Taylor series?}
+
+\begin{defn}[Taylor polynomial and remainder]
+  The \textit{\(n\)th-degree Taylor polynomial of \(f\) at \(a\)} is
+  \[T_n(x)=\sum_{i=0}^n\frac{f^{(i)}(a)}{i!}(x-a)^i=f(a)+f'(a)(x-a)+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n,\]
+  the \(n\)th partial sum of the Taylor series. The \textit{remainder} is \(R_n(x)=f(x)-T_n(x)\), so \(f(x)=T_n(x)+R_n(x)\).
+\end{defn}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{exp-taylor}\quad
+  \includegraphics[width=0.45\textwidth]{sin-taylor}
+  \caption{Left: \(y=e^x\) (black) and its Maclaurin polynomials \(T_1\) (blue), \(T_2\) (green), \(T_3\) (red). Right: \(y=\sin x\) (black) and \(T_1\) (blue), \(T_3\) (green), \(T_5\) (red). Higher-degree polynomials follow the function over a wider interval around \(0\).}\label{fig:taylorpoly}
+\end{figure}
+
+\begin{thm}[Convergence to \(f\)]
+  Suppose \(f(x)=T_n(x)+R_n(x)\) where \(T_n\) is the \(n\)th-degree Taylor polynomial at \(a\). If \(\lim_{n\to\infty}R_n(x)=0\) for \(\abs{x-a}<R\), then \(f\) equals the sum of its Taylor series on \(\abs{x-a}<R\).
+\end{thm}
+
+\begin{thm}[Taylor's Inequality]
+  If \(\abs{f^{(n+1)}(x)}\le M\) for \(\abs{x-a}\le d\), then the remainder satisfies
+  \[\abs{R_n(x)}\le\frac{M}{(n+1)!}\abs{x-a}^{n+1}\qquad\text{for }\abs{x-a}\le d.\]
+\end{thm}
+
+\begin{prop}[A useful limit]
+  For every real number \(x\), \(\displaystyle\lim_{n\to\infty}\frac{x^n}{n!}=0\).
+\end{prop}
+
+\begin{rmk}
+  This holds because \(\sum x^n/n!\) converges for all \(x\) (Ratio Test), so its terms tend to \(0\). Together with Taylor's Inequality and the Squeeze Theorem it shows \(R_n(x)\to0\) whenever the derivatives of \(f\) are bounded uniformly in \(n\).
+\end{rmk}
+
+\begin{example}
+  Show that \(e^x\) equals the sum of its Maclaurin series for all \(x\).
+\end{example}
+
+\begin{proof}[Solution]
+  Fix \(d>0\) and let \(\abs x\le d\). Every derivative is \(f^{(n+1)}(x)=e^x\le e^d=:M\), independent of \(n\). Taylor's Inequality with \(a=0\) gives
+  \[0\le\abs{R_n(x)}\le\frac{e^d}{(n+1)!}\abs x^{n+1}\to0\]
+  by the useful limit. By the Squeeze Theorem \(R_n(x)\to0\), so
+  \[e^x=\sum_{n=0}^\infty\frac{x^n}{n!}\ \text{ for all }x;\qquad\text{in particular } e=\sum_{n=0}^\infty\frac1{n!}=1+\frac1{1!}+\frac1{2!}+\cdots.\]
+\end{proof}
+
+\begin{example}[Extra: error estimate]
+  Estimate \(e\) using \(T_3\) at \(a=0\) and bound the error.
+\end{example}
+
+\begin{proof}[Solution]
+  \(T_3(1)=1+1+\frac12+\frac16=\frac{8}{3}\approx2.667\). On \(\abs x\le1\), \(\abs{f^{(4)}(x)}=e^x\le e<3=M\). Taylor's Inequality: \(\abs{R_3(1)}\le\dfrac{3}{4!}=\dfrac18=0.125\).
+\end{proof}
+
+\begin{example}
+  Find the Taylor series of \(f(x)=e^x\) at \(a=2\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f^{(n)}(2)=e^2\) for all \(n\), so \(\displaystyle e^x=\sum_{n=0}^\infty\frac{e^2}{n!}(x-2)^n\). The Ratio Test gives \(R=\infty\), and as above \(R_n(x)\to0\), so the equality holds for all \(x\). This expansion is better for \(x\) near \(2\); the Maclaurin series is better near \(0\).
+\end{proof}
+
+\subsubsection*{Taylor series of important functions}
+
+\begin{example}
+  Find the Maclaurin series of \(\sin x\) and show that it represents \(\sin x\) for all \(x\).
+\end{example}
+
+\begin{proof}[Solution]
+  The derivatives cycle with period four:
+  \[\begin{array}{llll}
+  f=\sin x,& f(0)=0;\quad& f'=\cos x,& f'(0)=1;\\
+  f''=-\sin x,& f''(0)=0;& f'''=-\cos x,& f'''(0)=-1,
+  \end{array}\]
+  then \(f^{(4)}=\sin x\) and the pattern repeats. Only odd powers appear, with alternating signs:
+  \[\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots=\sum_{n=0}^\infty(-1)^n\frac{x^{2n+1}}{(2n+1)!}.\]
+  Since \(f^{(n+1)}\) is \(\pm\sin x\) or \(\pm\cos x\), \(\abs{f^{(n+1)}(x)}\le1\) for all \(x\). Taylor's Inequality with \(M=1\) gives \(\abs{R_n(x)}\le\abs x^{n+1}/(n+1)!\to0\). So the series equals \(\sin x\) for all \(x\) (\(R=\infty\)).
+\end{proof}
+
+\begin{example}
+  Find the Maclaurin series of \(\cos x\).
+\end{example}
+
+\begin{proof}[Solution]
+  Differentiate the series for \(\sin x\) term by term (Theorem~\ref{thm:termwise}):
+  \[\cos x=\frac d{dx}\left(x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\right)=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots=\sum_{n=0}^\infty(-1)^n\frac{x^{2n}}{(2n)!},\]
+  with \(R=\infty\).
+\end{proof}
+
+\begin{example}
+  Find the Taylor series of \(\sin x\) centered at \(a=\pi/3\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(f=\sin x\), \(f(\pi/3)=\frac{\sqrt3}2\); \(f'=\cos x\), \(f'(\pi/3)=\frac12\); \(f''=-\sin x\), \(f''(\pi/3)=-\frac{\sqrt3}2\); \(f'''=-\cos x\), \(f'''(\pi/3)=-\frac12\); and then the values repeat. Thus
+  \[\sin x=\frac{\sqrt3}2+\frac1{2\cdot1!}\left(x-\frac\pi3\right)-\frac{\sqrt3}{2\cdot2!}\left(x-\frac\pi3\right)^2-\frac1{2\cdot3!}\left(x-\frac\pi3\right)^3+\cdots.\]
+  Separating the terms containing \(\sqrt3\) (even powers) from those without (odd powers):
+  \[\sin x=\sum_{n=0}^\infty\frac{(-1)^n\sqrt3}{2(2n)!}\left(x-\frac\pi3\right)^{2n}+\sum_{n=0}^\infty\frac{(-1)^n}{2(2n+1)!}\left(x-\frac\pi3\right)^{2n+1},\]
+  valid for all \(x\) (the remainder estimate is the same as for the Maclaurin series with \(x\) replaced by \(x-\pi/3\)).
+\end{proof}
+
+\subsubsection*{The binomial series}
+
+\begin{defn}[Binomial coefficients]
+  For a real number \(k\) and an integer \(n\ge0\),
+  \[\binom kn=\frac{k(k-1)(k-2)\cdots(k-n+1)}{n!},\qquad\binom k0=1.\]
+\end{defn}
+
+\begin{thm}[The binomial series]\label{thm:binomial}
+  If \(k\) is any real number and \(\abs x<1\), then
+  \[(1+x)^k=\sum_{n=0}^\infty\binom kn x^n=1+kx+\frac{k(k-1)}{2!}x^2+\frac{k(k-1)(k-2)}{3!}x^3+\cdots.\]
+\end{thm}
+
+\begin{rmk}
+  If \(k\) is a nonnegative integer, then \(\binom kn=0\) for \(n>k\) and the series is the finite binomial theorem. Otherwise no coefficient vanishes, and the Ratio Test gives \(\abs{a_{n+1}/a_n}=\frac{\abs{k-n}}{n+1}\abs x\to\abs x\), so \(R=1\). Convergence at the endpoints \(x=\pm1\) depends on \(k\): the series converges at \(x=1\) if \(-1<k\le0\), and at both endpoints if \(k\ge0\).
+\end{rmk}
+
+\begin{example}
+  Find the Maclaurin series of \(f(x)=(1+x)^k\) by the direct method.
+\end{example}
+
+\begin{proof}[Solution]
+  \(f^{(n)}(x)=k(k-1)\cdots(k-n+1)(1+x)^{k-n}\), so \(f^{(n)}(0)=k(k-1)\cdots(k-n+1)\) and \(c_n=\binom kn\). The Ratio Test as in the remark shows convergence for \(\abs x<1\) and divergence for \(\abs x>1\).
+\end{proof}
+
+\begin{example}
+  Find the Maclaurin series of \(f(x)=\dfrac1{\sqrt{4-x}}\) and its radius of convergence.
+\end{example}
+
+\begin{proof}[Solution]
+  Factor out the 4 to reach the form \((1+u)^k\):
+  \[\frac1{\sqrt{4-x}}=\frac1{2\sqrt{1-x/4}}=\frac12\left(1-\frac x4\right)^{-1/2}.\]
+  Apply the binomial series with \(k=-\frac12\) and \(u=-x/4\). The coefficients are
+  \begin{align*}\binom{-1/2}{n}\left(-\frac14\right)^n&=\frac{(-\frac12)(-\frac32)\cdots(-\frac12-n+1)}{n!}\cdot\frac{(-1)^n}{4^n}\\&=\frac{1\cdot3\cdot5\cdots(2n-1)}{n!\,2^n\,4^n}=\frac{1\cdot3\cdots(2n-1)}{n!\,8^n},\end{align*}
+  so
+  \[\frac1{\sqrt{4-x}}=\frac12\left[1+\frac18x+\frac{1\cdot3}{2!\,8^2}x^2+\frac{1\cdot3\cdot5}{3!\,8^3}x^3+\cdots+\frac{1\cdot3\cdot5\cdots(2n-1)}{n!\,8^n}x^n+\cdots\right].\]
+  It converges when \(\abs{-x/4}<1\), i.e.\ \(\abs x<4\); thus \(R=4\).
+\end{proof}
+
+\begin{example}[Extra]
+  Use the binomial series to write the first four terms of \(\sqrt{1+x}\).
+\end{example}
+
+\begin{proof}[Solution]
+  With \(k=\frac12\): \(\binom{1/2}{2}=\frac{(1/2)(-1/2)}{2}=-\frac18\) and \(\binom{1/2}{3}=\frac{(1/2)(-1/2)(-3/2)}{6}=\frac1{16}\). So
+  \(\sqrt{1+x}=1+\tfrac12x-\tfrac18x^2+\tfrac1{16}x^3-\cdots\) for \(\abs x<1\).
+\end{proof}
+
+\subsubsection*{Table of important Maclaurin series}
+
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{rcl}
+  \(\dfrac1{1-x}\) & \(=\displaystyle\sum_{n=0}^\infty x^n=1+x+x^2+x^3+\cdots\) & \(R=1\)\\
+  \(e^x\) & \(=\displaystyle\sum_{n=0}^\infty\frac{x^n}{n!}=1+\frac x{1!}+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\) & \(R=\infty\)\\
+  \(\sin x\) & \(=\displaystyle\sum_{n=0}^\infty(-1)^n\frac{x^{2n+1}}{(2n+1)!}=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}+\cdots\) & \(R=\infty\)\\
+  \(\cos x\) & \(=\displaystyle\sum_{n=0}^\infty(-1)^n\frac{x^{2n}}{(2n)!}=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots\) & \(R=\infty\)\\
+  \(\tan^{-1}x\) & \(=\displaystyle\sum_{n=0}^\infty(-1)^n\frac{x^{2n+1}}{2n+1}=x-\frac{x^3}3+\frac{x^5}5-\frac{x^7}7+\cdots\) & \(R=1\)\\
+  \(\ln(1+x)\) & \(=\displaystyle\sum_{n=1}^\infty(-1)^{n-1}\frac{x^n}{n}=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+\cdots\) & \(R=1\)\\
+  \((1+x)^k\) & \(=\displaystyle\sum_{n=0}^\infty\binom knx^n=1+kx+\frac{k(k-1)}{2!}x^2+\cdots\) & \(R=1\)
+\end{tabular}
+\end{center}
+
+\subsubsection*{New Taylor series from old}
+
+\begin{rmk}
+  Because a power series representation is unique (Theorem~\ref{thm:coeff}), any series obtained from the table by substituting \(x\mapsto cx^m\), multiplying or dividing by a power of \(x\), adding, subtracting, multiplying, dividing (when the denominator's constant term is nonzero), differentiating, or integrating term by term \emph{is} the Taylor series of the resulting function. This is almost always easier than computing derivatives.
+\end{rmk}
+
+\begin{example}
+  Find the Maclaurin series of (a) \(f(x)=x\cos x\); (b) \(f(x)=\ln(1+3x^2)\).
+\end{example}
+
+\begin{proof}[Solution]
+  (a) Multiply the series of \(\cos x\) by \(x\):
+  \(x\cos x=\sum_{n=0}^\infty(-1)^n\dfrac{x^{2n+1}}{(2n)!}\), for all \(x\).
+
+  (b) Replace \(x\) by \(3x^2\) in the series of \(\ln(1+x)\):
+  \(\ln(1+3x^2)=\sum_{n=1}^\infty(-1)^{n-1}\dfrac{(3x^2)^n}{n}=\sum_{n=1}^\infty(-1)^{n-1}\dfrac{3^nx^{2n}}{n}\). It converges when \(\abs{3x^2}<1\), i.e.\ \(\abs x<1/\sqrt3\), so \(R=1/\sqrt3\).
+\end{proof}
+
+\begin{example}
+  Find the function represented by \(\displaystyle\sum_{n=0}^\infty(-1)^n\frac{2^nx^n}{n!}\).
+\end{example}
+
+\begin{proof}[Solution]
+  Write the term as \(\dfrac{(-2x)^n}{n!}\). This is the series of \(e^u\) with \(u=-2x\), so the sum is \(e^{-2x}\), for all \(x\).
+\end{proof}
+
+\begin{example}
+  Find the sum of \(\dfrac1{1\cdot2}-\dfrac1{2\cdot2^2}+\dfrac1{3\cdot2^3}-\dfrac1{4\cdot2^4}+\cdots\).
+\end{example}
+
+\begin{proof}[Solution]
+  The series is \(\sum_{n=1}^\infty(-1)^{n-1}\dfrac{(1/2)^n}{n}\), which is the series of \(\ln(1+x)\) at \(x=\frac12\) (inside \(R=1\)). The sum is \(\ln\frac32\).
+\end{proof}
+
+\begin{example}
+  (a) Evaluate \(\displaystyle\int e^{-x^2}\dif x\) as an infinite series.\\ (b) Approximate \(\displaystyle\int_0^1e^{-x^2}\dif x\) to within \(0.001\).
+\end{example}
+
+\begin{proof}[Solution]
+  (a) Replace \(x\) by \(-x^2\) in the series of \(e^x\): \(e^{-x^2}=\sum_{n=0}^\infty(-1)^n\dfrac{x^{2n}}{n!}=1-x^2+\dfrac{x^4}{2!}-\dfrac{x^6}{3!}+\cdots\) for all \(x\). Integrating term by term,
+  \[\int e^{-x^2}\dif x=C+\sum_{n=0}^\infty(-1)^n\frac{x^{2n+1}}{(2n+1)\,n!}=C+x-\frac{x^3}{3\cdot1!}+\frac{x^5}{5\cdot2!}-\frac{x^7}{7\cdot3!}+\cdots,\]
+  valid for all \(x\).
+
+  (b) Take \(C=0\) and evaluate from \(0\) to \(1\):
+  \[\int_0^1e^{-x^2}\dif x=1-\frac13+\frac1{10}-\frac1{42}+\frac1{216}-\cdots.\]
+  The series alternates with decreasing terms, so stopping after \(\frac1{216}\) leaves an error less than the next term \(\frac1{11\cdot5!}=\frac1{1320}<0.001\). The approximation is
+  \(1-\frac13+\frac1{10}-\frac1{42}+\frac1{216}\approx0.7475\).
+\end{proof}
+
+\begin{example}
+  Evaluate \(\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}\).
+\end{example}
+
+\begin{proof}[Solution]
+  Substitute the series of \(e^x\):
+  \[\frac{e^x-1-x}{x^2}=\frac1{x^2}\left(\frac{x^2}{2!}+\frac{x^3}{3!}+\frac{x^4}{4!}+\cdots\right)=\frac1{2!}+\frac x{3!}+\frac{x^2}{4!}+\cdots.\]
+  A power series is continuous inside its interval of convergence, so the limit as \(x\to0\) is \(\frac1{2!}=\frac12\).
+\end{proof}
+
+\begin{example}[Multiplying and dividing series]
+  Find the first three nonzero terms of the Maclaurin series of (a) \(e^x\sin x\); (b) \(\tan x\).
+\end{example}
+
+\begin{proof}[Solution]
+  (a) Multiply \(\left(1+x+\frac{x^2}2+\frac{x^3}6+\cdots\right)\left(x-\frac{x^3}6+\cdots\right)\) like polynomials, collecting by degree:
+  \begin{align*}
+  x^1&:\ 1\cdot x=x,\\
+  x^2&:\ x\cdot x=x^2,\\
+  x^3&:\ \tfrac12x^2\cdot x+1\cdot\left(-\tfrac16x^3\right)=\left(\tfrac12-\tfrac16\right)x^3=\tfrac13x^3.
+  \end{align*}
+  So \(e^x\sin x=x+x^2+\frac13x^3+\cdots\).
+
+  (b) \(\tan x=\dfrac{\sin x}{\cos x}=\dfrac{x-\frac16x^3+\frac1{120}x^5-\cdots}{1-\frac12x^2+\frac1{24}x^4-\cdots}\). Seek \(\tan x=b_1x+b_3x^3+b_5x^5+\cdots\) (it is odd) with \(\left(1-\frac12x^2+\frac1{24}x^4\right)(b_1x+b_3x^3+b_5x^5)=x-\frac16x^3+\frac1{120}x^5\). Matching coefficients:
+  \begin{align*}
+  x:&\ b_1=1,\\
+  x^3:&\ b_3-\tfrac12b_1=-\tfrac16\ \Rightarrow\ b_3=\tfrac13,\\
+  x^5:&\ b_5-\tfrac12b_3+\tfrac1{24}b_1=\tfrac1{120}\ \Rightarrow\ b_5=\tfrac1{120}+\tfrac16-\tfrac1{24}=\tfrac{1+20-5}{120}=\tfrac2{15}.
+  \end{align*}
+  Hence \(\tan x=x+\frac13x^3+\frac2{15}x^5+\cdots\). (Long division gives the same result.)
+\end{proof}
+
+\begin{rmk}
+  Products and quotients of power series are legitimate: if \(\sum c_nx^n\) and \(\sum b_nx^n\) both converge for \(\abs x<R\), their product, multiplied like polynomials, converges there to \(f(x)g(x)\). For a quotient one needs \(b_0\ne0\), and the quotient series converges for sufficiently small \(\abs x\).
+\end{rmk}
+
+\end{document}

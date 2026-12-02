@@ -1,0 +1,357 @@
+\documentclass[12pt]{amsart}
+\usepackage{../../../style}
+\title[Math 2443 -- Day 06]{Math 2443 Notes\\Day 06}
+\date{January 7, 2027}
+\author{Blake Farman}
+\address{Louisiana Tech University}
+
+\numberwithin{thm}{subsection}
+
+\begin{document}
+\maketitle
+\setcounter{section}{15}
+\section{Vector Calculus}
+\setcounter{subsection}{1}
+\subsection{Line Integrals}
+
+\subsubsection*{Recap: scalar line integrals}
+Let \(C\) be a smooth curve \(\mathbf{r}(t)\), \(a\le t\le b\) (in the plane or in space), and let \(f\) be continuous on \(C\). The line integral of a scalar function \(f\) along \(C\) with respect to arc length is
+\[\int_C f\dif s=\int_a^b f(\mathbf{r}(t))\,\abs{\mathbf{r}'(t)}\dif t,\qquad \dif s=\abs{\mathbf{r}'(t)}\dif t.\]
+It does not depend on the parametrization (as long as \(C\) is traced exactly once) or on the orientation of \(C\); for a piecewise-smooth curve we add the integrals over the smooth pieces. For \(f=1\) we get the length of \(C\).
+
+\subsubsection*{Line integrals with respect to \(x\), \(y\), \(z\)}
+Replacing the arc-length increment \(\Delta s_i\) in the Riemann sums by \(\Delta x_i\), \(\Delta y_i\), or \(\Delta z_i\) gives three more kinds of line integral.
+
+\begin{defn}[Line integrals with respect to coordinates]
+  Let \(C\) be a smooth curve \(x=x(t)\), \(y=y(t)\), \(z=z(t)\), \(a\le t\le b\), and let \(P,Q,R\) be continuous on \(C\). Then
+  \begin{align*}
+    \int_C P\dif x&=\int_a^b P(x(t),y(t),z(t))\,x'(t)\dif t,\\
+    \int_C Q\dif y&=\int_a^b Q(x(t),y(t),z(t))\,y'(t)\dif t,\\
+    \int_C R\dif z&=\int_a^b R(x(t),y(t),z(t))\,z'(t)\dif t,
+  \end{align*}
+  and we abbreviate
+  \[\int_C P\dif x+Q\dif y+R\dif z=\int_C P\dif x+\int_C Q\dif y+\int_C R\dif z.\]
+  In the plane we simply omit \(z\) and \(R\).
+\end{defn}
+
+To evaluate one, express everything in terms of the parameter: \(x=x(t)\), \(y=y(t)\), \(z=z(t)\), \(\dif x=x'(t)\dif t\), and so on.
+
+\begin{prop}[Parametrizing a line segment]
+  The line segment from the point with position vector \(\mathbf{r}_0\) to the point with position vector \(\mathbf{r}_1\) is
+  \[\mathbf{r}(t)=(1-t)\mathbf{r}_0+t\,\mathbf{r}_1,\qquad 0\le t\le 1.\]
+\end{prop}
+
+\begin{defn}[Orientation]
+  A parametrization \(\mathbf{r}(t)\), \(a\le t\le b\), orients \(C\) in the direction of increasing \(t\). The curve \(-C\) is the same set of points traversed in the opposite direction.
+\end{defn}
+
+\begin{prop}[Effect of orientation]
+  Reversing orientation changes the sign of integrals with respect to \(x\), \(y\), \(z\):
+  \[\int_{-C}P\dif x+Q\dif y+R\dif z=-\int_C P\dif x+Q\dif y+R\dif z,\]
+  but it does not change integrals with respect to arc length: \(\int_{-C}f\dif s=\int_C f\dif s\). The reason is that \(\Delta s_i>0\) always, while \(\Delta x_i,\Delta y_i,\Delta z_i\) change sign.
+\end{prop}
+
+\begin{example}\label{ex:paths}
+  Evaluate \(\displaystyle\int_C y^2\dif x+x\dif y\) where (a) \(C=C_1\) is the line segment from \((-5,-3)\) to \((0,2)\), and (b) \(C=C_2\) is the arc of the parabola \(x=4-y^2\) from \((-5,-3)\) to \((0,2)\) (Figure~\ref{fig:paths}).
+\end{example}
+
+\begin{proof}[Solution]
+  (a) With \(\mathbf{r}_0=\langle -5,-3\rangle\) and \(\mathbf{r}_1=\langle 0,2\rangle\), \(\mathbf{r}(t)=(1-t)\langle-5,-3\rangle+t\langle 0,2\rangle\), so \(x=5t-5\), \(y=5t-3\), \(0\le t\le1\), and \(\dif x=5\dif t\), \(\dif y=5\dif t\). Then
+  \begin{align*}
+    \int_{C_1}y^2\dif x+x\dif y&=\int_0^1\bigl[(5t-3)^2\cdot 5+(5t-5)\cdot 5\bigr]\dif t\\
+    &=5\int_0^1(25t^2-30t+9+5t-5)\dif t=5\int_0^1(25t^2-25t+4)\dif t\\
+    &=5\Bigl[\tfrac{25}{3}t^3-\tfrac{25}{2}t^2+4t\Bigr]_0^1=5\cdot\Bigl(-\tfrac16\Bigr)=-\tfrac56.
+  \end{align*}
+  (b) The parabola is a function of \(y\), so use \(y\) as parameter: \(x=4-y^2\), \(-3\le y\le 2\), \(\dif x=-2y\dif y\). Then
+  \begin{align*}
+    \int_{C_2}y^2\dif x+x\dif y&=\int_{-3}^{2}\bigl[y^2(-2y)+(4-y^2)\bigr]\dif y=\int_{-3}^2(-2y^3-y^2+4)\dif y\\
+    &=\Bigl[-\tfrac{y^4}{2}-\tfrac{y^3}{3}+4y\Bigr]_{-3}^{2}=-\tfrac83-\Bigl(-\tfrac{87}{2}\Bigr)=\tfrac{245}{6}=40\tfrac56.
+  \end{align*}
+  The two curves have the same endpoints but the integrals differ: in general a line integral depends on the path. Also, \(-C_1\) (from \((0,2)\) to \((-5,-3)\)) gives \(+\tfrac56\).
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\textwidth]{paths}
+  \caption{The segment \(C_1\) and the parabolic arc \(C_2\) of Example~\ref{ex:paths}, both from \((-5,-3)\) to \((0,2)\).}\label{fig:paths}
+\end{figure}
+
+\begin{example}\label{ex:space}
+  Evaluate \(\displaystyle\int_C y\dif x+z\dif y+x\dif z\), where \(C\) consists of the segment \(C_1\) from \((2,0,0)\) to \((3,4,5)\) followed by the vertical segment \(C_2\) from \((3,4,5)\) to \((3,4,0)\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(C_1\): \(\mathbf{r}(t)=(1-t)\langle2,0,0\rangle+t\langle3,4,5\rangle=\langle 2+t,4t,5t\rangle\), \(0\le t\le1\), so \(\dif x=\dif t\), \(\dif y=4\dif t\), \(\dif z=5\dif t\):
+  \[\int_{C_1}=\int_0^1\bigl[4t+5t\cdot4+(2+t)\cdot5\bigr]\dif t=\int_0^1(10+29t)\dif t=10+\tfrac{29}{2}=24.5.\]
+  \(C_2\): \(\mathbf{r}(t)=\langle3,4,5-5t\rangle\), \(0\le t\le1\); \(\dif x=\dif y=0\), \(\dif z=-5\dif t\):
+  \[\int_{C_2}=\int_0^1 3\cdot(-5)\dif t=-15.\]
+  Therefore the integral over \(C\) is \(24.5-15=9.5\).
+\end{proof}
+
+\subsubsection*{Line integrals of vector fields; work}
+Recall that a constant force \(\mathbf{F}\) moving an object along a displacement \(\mathbf{D}\) does work \(W=\mathbf{F}\cdot\mathbf{D}\). For a variable force along a curve, cut \(C\) into short arcs of length \(\Delta s_i\); along each the motion is nearly in the direction of the unit tangent \(\mathbf{T}\), so the work is about \(\mathbf{F}\cdot\mathbf{T}\,\Delta s_i\). Summing and taking the limit gives:
+
+\begin{defn}[Work]
+  If \(\mathbf{F}\) is a continuous force field on a smooth curve \(C\) with unit tangent vector \(\mathbf{T}\), the \textit{work} done by \(\mathbf{F}\) in moving a particle along \(C\) is
+  \[W=\int_C\mathbf{F}\cdot\mathbf{T}\dif s.\]
+  That is, work is the line integral with respect to arc length of the tangential component of the force.
+\end{defn}
+
+\begin{defn}[Line integral of a vector field]
+  Let \(\mathbf{F}\) be a continuous vector field defined on a smooth curve \(C\) given by \(\mathbf{r}(t)\), \(a\le t\le b\). The \textit{line integral of \(\mathbf{F}\) along \(C\)} is
+  \[\int_C\mathbf{F}\cdot\dif\mathbf{r}=\int_a^b\mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\dif t=\int_C\mathbf{F}\cdot\mathbf{T}\dif s.\]
+\end{defn}
+
+Here \(\mathbf{F}(\mathbf{r}(t))\) means \(\mathbf{F}(x(t),y(t),z(t))\), and formally \(\dif\mathbf{r}=\mathbf{r}'(t)\dif t\). The second equality holds because \(\mathbf{T}=\mathbf{r}'/\abs{\mathbf{r}'}\) and \(\dif s=\abs{\mathbf{r}'}\dif t\).
+
+\begin{prop}[Orientation]
+  \(\displaystyle\int_{-C}\mathbf{F}\cdot\dif\mathbf{r}=-\int_C\mathbf{F}\cdot\dif\mathbf{r}\), because \(\mathbf{T}\) is replaced by \(-\mathbf{T}\). (Contrast this with scalar integrals, which do not change.) For piecewise-smooth \(C\), add the integrals over the pieces.
+\end{prop}
+
+\begin{prop}[Vector fields versus coordinate integrals]
+  If \(\mathbf{F}=P\,\mathbf{i}+Q\,\mathbf{j}+R\,\mathbf{k}\) (resp.\ \(\mathbf{F}=P\,\mathbf{i}+Q\,\mathbf{j}\) in the plane), then
+  \[\int_C\mathbf{F}\cdot\dif\mathbf{r}=\int_C P\dif x+Q\dif y+R\dif z\quad\Bigl(\text{resp. }\int_C P\dif x+Q\dif y\Bigr).\]
+  So the integral in Example~\ref{ex:space} is \(\int_C\mathbf{F}\cdot\dif\mathbf{r}\) for \(\mathbf{F}=\langle y,z,x\rangle\). This holds because \(\mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)=Px'+Qy'+Rz'\).
+\end{prop}
+
+\begin{example}\label{ex:work1}
+  Find the work done by the force field \(\mathbf{F}(x,y)=x^2\,\mathbf{i}-xy\,\mathbf{j}\) in moving a particle along the quarter circle \(\mathbf{r}(t)=\cos t\,\mathbf{i}+\sin t\,\mathbf{j}\), \(0\le t\le\pi/2\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(\mathbf{F}(\mathbf{r}(t))=\langle\cos^2t,\,-\cos t\sin t\rangle\) and \(\mathbf{r}'(t)=\langle-\sin t,\cos t\rangle\). So
+  \begin{align*}
+    W&=\int_0^{\pi/2}\bigl(-\cos^2t\sin t-\cos^2t\sin t\bigr)\dif t=\int_0^{\pi/2}(-2\cos^2t\sin t)\dif t\\
+    &=\Bigl[\tfrac23\cos^3t\Bigr]_0^{\pi/2}=0-\tfrac23=-\tfrac23.
+  \end{align*}
+  The work is negative: the field has a component against the direction of motion (Figure~\ref{fig:work}).
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\textwidth]{work-field}
+  \caption{The field \(\mathbf{F}=\langle x^2,-xy\rangle\) and the quarter circle \(C\) of Example~\ref{ex:work1}. Arrows show direction only (all drawn with equal length). Along the curve they point mostly down and to the right, against the counterclockwise direction of travel.}\label{fig:work}
+\end{figure}
+
+\begin{example}\label{ex:work2}
+  Evaluate \(\int_C\mathbf{F}\cdot\dif\mathbf{r}\), where \(\mathbf{F}(x,y,z)=xy\,\mathbf{i}+yz\,\mathbf{j}+zx\,\mathbf{k}\) and \(C\) is the twisted cubic \(x=t\), \(y=t^2\), \(z=t^3\), \(0\le t\le1\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(\mathbf{r}(t)=\langle t,t^2,t^3\rangle\), \(\mathbf{r}'(t)=\langle1,2t,3t^2\rangle\), and \(\mathbf{F}(\mathbf{r}(t))=\langle t^3,t^5,t^4\rangle\). Then
+  \[\int_C\mathbf{F}\cdot\dif\mathbf{r}=\int_0^1\bigl(t^3+2t^6+3t^6\bigr)\dif t=\int_0^1(t^3+5t^6)\dif t=\tfrac14+\tfrac57=\tfrac{27}{28}.\]
+\end{proof}
+
+\begin{example}\label{ex:circ}
+  Let \(\mathbf{F}(x,y)=\langle -y,x\rangle\) and let \(C\) be the circle \(x^2+y^2=4\) traversed once counterclockwise. Find \(\int_C\mathbf{F}\cdot\dif\mathbf{r}\), and the value when \(C\) is traversed clockwise.
+\end{example}
+
+\begin{proof}[Solution]
+  Take \(\mathbf{r}(t)=\langle2\cos t,2\sin t\rangle\), \(0\le t\le2\pi\). Then \(\mathbf{F}(\mathbf{r}(t))=\langle-2\sin t,2\cos t\rangle\) and \(\mathbf{r}'(t)=\langle-2\sin t,2\cos t\rangle\), so
+  \[\int_C\mathbf{F}\cdot\dif\mathbf{r}=\int_0^{2\pi}(4\sin^2t+4\cos^2t)\dif t=\int_0^{2\pi}4\dif t=8\pi.\]
+  The clockwise circle is \(-C\), so its integral is \(-8\pi\). Here \(\mathbf{F}\) points along \(\mathbf{T}\) everywhere, so the work is \(\abs{\mathbf{F}}\) times the length: \(2\cdot4\pi=8\pi\).
+\end{proof}
+
+\newpage
+\subsection{The Fundamental Theorem for Line Integrals}
+
+Part~2 of the Fundamental Theorem of Calculus says \(\int_a^bF'(x)\dif x=F(b)-F(a)\) when \(F'\) is continuous on \([a,b]\). The gradient plays the role of the derivative in the following version for line integrals.
+
+\begin{thm}[Fundamental Theorem for Line Integrals]\label{thm:ftli}
+  Let \(C\) be a smooth curve given by \(\mathbf{r}(t)\), \(a\le t\le b\), and let \(f\) be a differentiable function of two or three variables whose gradient \(\nabla f\) is continuous on \(C\). Then
+  \[\int_C\nabla f\cdot\dif\mathbf{r}=f(\mathbf{r}(b))-f(\mathbf{r}(a)).\]
+\end{thm}
+
+\begin{rmk}
+  The proof is the Chain Rule, \(\nabla f(\mathbf{r}(t))\cdot\mathbf{r}'(t)=\frac{\dif}{\dif t}f(\mathbf{r}(t))\), followed by the ordinary Fundamental Theorem of Calculus. Consequences:
+  \begin{enumerate}[(i)]
+    \item The integral of \(\nabla f\) is the net change of \(f\) between the endpoints: if \(C\) goes from \(A(x_1,y_1)\) to \(B(x_2,y_2)\), the value is \(f(x_2,y_2)-f(x_1,y_1)\); similarly \(f(x_2,y_2,z_2)-f(x_1,y_1,z_1)\) in space.
+    \item If \(C_1,C_2\) are smooth curves with the same initial point and the same terminal point, then \(\int_{C_1}\nabla f\cdot\dif\mathbf{r}=\int_{C_2}\nabla f\cdot\dif\mathbf{r}\).
+    \item The theorem also holds for piecewise-smooth curves (apply it to each piece and add; the intermediate values cancel).
+  \end{enumerate}
+\end{rmk}
+
+\begin{defn}[Conservative field and potential function]
+  A vector field \(\mathbf{F}\) is \textit{conservative} if \(\mathbf{F}=\nabla f\) for some function \(f\), called a \textit{potential function} for \(\mathbf{F}\).
+\end{defn}
+
+\begin{example}\label{ex:grav}
+  Find the work done by the gravitational field \(\mathbf{F}(\mathbf{x})=-\dfrac{mMG}{\abs{\mathbf{x}}^3}\mathbf{x}\) in moving a particle of mass \(m\) from \((3,4,12)\) to \((2,2,0)\) along a piecewise-smooth curve \(C\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(\mathbf{F}=\nabla f\) with \(f(x,y,z)=\dfrac{mMG}{\sqrt{x^2+y^2+z^2}}\), since \(\nabla\bigl(\abs{\mathbf{x}}^{-1}\bigr)=-\mathbf{x}/\abs{\mathbf{x}}^3\). By Theorem~\ref{thm:ftli},
+  \[W=f(2,2,0)-f(3,4,12)=\frac{mMG}{\sqrt{8}}-\frac{mMG}{\sqrt{169}}=mMG\Bigl(\frac1{2\sqrt2}-\frac1{13}\Bigr).\]
+  The path itself does not matter, provided it avoids the origin, where \(\mathbf{F}\) is undefined (the curve must lie in the domain of \(\mathbf{F}\)).
+\end{proof}
+
+\subsubsection*{Independence of path}
+
+\begin{defn}[Path, closed curve]
+  A \textit{path} is a piecewise-smooth curve. A curve \(C\) given by \(\mathbf{r}(t)\), \(a\le t\le b\), is \textit{closed} if \(\mathbf{r}(b)=\mathbf{r}(a)\). A curve is \textit{simple} if it does not cross itself between its endpoints: \(\mathbf{r}(t_1)\ne\mathbf{r}(t_2)\) for \(a<t_1<t_2<b\).
+\end{defn}
+
+\begin{defn}[Independence of path]
+  Let \(\mathbf{F}\) be a continuous vector field with domain \(D\). The line integral \(\int_C\mathbf{F}\cdot\dif\mathbf{r}\) is \textit{independent of path} in \(D\) if \(\int_{C_1}\mathbf{F}\cdot\dif\mathbf{r}=\int_{C_2}\mathbf{F}\cdot\dif\mathbf{r}\) for any two paths \(C_1,C_2\) in \(D\) with the same initial and terminal points (Figure~\ref{fig:indep}).
+\end{defn}
+
+By the Fundamental Theorem, line integrals of conservative fields are independent of path. Example~\ref{ex:paths} shows that for a general field the integral does depend on the path.
+
+\begin{thm}[Closed paths]\label{thm:closed}
+  \(\int_C\mathbf{F}\cdot\dif\mathbf{r}\) is independent of path in \(D\) if and only if \(\int_C\mathbf{F}\cdot\dif\mathbf{r}=0\) for every closed path \(C\) in \(D\).
+\end{thm}
+
+\begin{rmk}
+  Idea: if \(C_1\) and \(C_2\) both run from \(A\) to \(B\), then \(C_1\) followed by \(-C_2\) is a closed path, with integral \(\int_{C_1}-\int_{C_2}\) (Figure~\ref{fig:indep}). In particular, a conservative force field does zero work around any closed path.
+\end{rmk}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.42\textwidth]{independence}
+  \caption{Two paths \(C_1\) and \(C_2\) from \(A\) to \(B\). The closed path ``\(C_1\) followed by \(-C_2\)'' has integral \(\int_{C_1}-\int_{C_2}\).}\label{fig:indep}
+\end{figure}
+
+A set \(D\) is \textit{open} if every point of \(D\) is the center of a disk lying entirely in \(D\), and \textit{connected} if any two points of \(D\) can be joined by a path in \(D\).
+
+\begin{thm}[Independence of path implies conservative]\label{thm:conv}
+  Suppose \(\mathbf{F}\) is continuous on an open connected region \(D\). If \(\int_C\mathbf{F}\cdot\dif\mathbf{r}\) is independent of path in \(D\), then \(\mathbf{F}\) is conservative on \(D\): there is a function \(f\) with \(\nabla f=\mathbf{F}\).
+\end{thm}
+
+\begin{rmk}
+  The potential is built as \(f(x,y)=\int_{(a,b)}^{(x,y)}\mathbf{F}\cdot\dif\mathbf{r}\) for a fixed base point \((a,b)\); independence of path is what makes this well defined. Together with the Fundamental Theorem: on an open connected region, \(\mathbf{F}\) is conservative \(\iff\) independent of path \(\iff\) zero integral around every closed path.
+\end{rmk}
+
+\subsubsection*{Testing for a conservative field; finding a potential}
+
+\begin{thm}[Necessary condition]\label{thm:nec}
+  If \(\mathbf{F}=P\,\mathbf{i}+Q\,\mathbf{j}\) is conservative on a domain \(D\), where \(P\) and \(Q\) have continuous first-order partial derivatives, then throughout \(D\)
+  \[\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}.\]
+\end{thm}
+
+\begin{rmk}
+  If \(\mathbf{F}=\nabla f\) then \(P=f_x\), \(Q=f_y\), and both sides equal \(f_{xy}=f_{yx}\) by Clairaut's Theorem. So if \(\partial P/\partial y\ne\partial Q/\partial x\) at some point, \(\mathbf{F}\) is \emph{not} conservative.
+\end{rmk}
+
+\begin{defn}[Simply-connected region]
+  A \textit{simply-connected region} in the plane is a connected region \(D\) such that every simple closed curve in \(D\) encloses only points of \(D\). Informally: \(D\) is in one piece and has no holes.
+\end{defn}
+
+\begin{thm}[Test for conservative fields]\label{thm:test}
+  Let \(\mathbf{F}=P\,\mathbf{i}+Q\,\mathbf{j}\) be a vector field on an open simply-connected region \(D\), where \(P\) and \(Q\) have continuous first-order partial derivatives. If
+  \[\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}\quad\text{throughout }D,\]
+  then \(\mathbf{F}\) is conservative on \(D\).
+\end{thm}
+
+\begin{rmk}
+  The simply-connected hypothesis cannot be dropped; see Example~\ref{ex:punct}. (The corresponding test for fields in space is in Section 16.5.)
+\end{rmk}
+
+\begin{example}\label{ex:test}
+  Determine whether each vector field is conservative.
+  (a) \(\mathbf{F}(x,y)=(x-y)\,\mathbf{i}+(x-2)\,\mathbf{j}\).\quad
+  (b) \(\mathbf{F}(x,y)=(3+2xy)\,\mathbf{i}+(x^2-3y^2)\,\mathbf{j}\).
+\end{example}
+
+\begin{proof}[Solution]
+  (a) \(P=x-y\), \(Q=x-2\): \(\partial P/\partial y=-1\) but \(\partial Q/\partial x=1\). These differ, so \(\mathbf{F}\) is not conservative by Theorem~\ref{thm:nec}.
+
+  (b) \(P=3+2xy\), \(Q=x^2-3y^2\): \(\partial P/\partial y=2x=\partial Q/\partial x\). The domain is all of \(\R^2\), which is open and simply-connected, so \(\mathbf{F}\) is conservative by Theorem~\ref{thm:test}.
+\end{proof}
+
+\begin{prop}[Finding a potential function by partial integration]
+  Suppose \(\mathbf{F}=\langle P,Q\rangle\) (or \(\langle P,Q,R\rangle\)) is conservative. To find \(f\) with \(\nabla f=\mathbf{F}\):
+  \begin{enumerate}[1.]
+    \item Integrate \(f_x=P\) with respect to \(x\); the ``constant'' is a function \(g(y)\) (resp.\ \(g(y,z)\)).
+    \item Differentiate the result with respect to \(y\) and compare with \(f_y=Q\) to determine \(g'(y)\) (resp.\ \(g_y\)); integrate to find \(g\) (in space, \(g=\int g_y\dif y+h(z)\)). In space, repeat with \(z\): differentiate, compare with \(f_z=R\), and integrate, leaving a final constant \(K\).
+    \item Check that \(\nabla f=\mathbf{F}\).
+  \end{enumerate}
+  The potential function is determined only up to an additive constant.
+\end{prop}
+
+\begin{example}\label{ex:pot2}
+  For \(\mathbf{F}(x,y)=(3+2xy)\,\mathbf{i}+(x^2-3y^2)\,\mathbf{j}\), find \(f\) with \(\mathbf{F}=\nabla f\).
+\end{example}
+
+\begin{proof}[Solution]
+  By Example~\ref{ex:test}(b), \(\mathbf{F}\) is conservative. We need \(f_x=3+2xy\) and \(f_y=x^2-3y^2\). Integrating the first in \(x\):
+  \[f(x,y)=3x+x^2y+g(y).\]
+  Then \(f_y=x^2+g'(y)\). Comparing with \(x^2-3y^2\) gives \(g'(y)=-3y^2\), so \(g(y)=-y^3+K\). Hence
+  \[f(x,y)=3x+x^2y-y^3+K.\]
+\end{proof}
+
+\begin{example}\label{ex:ftli}
+  Evaluate \(\int_C\mathbf{F}\cdot\dif\mathbf{r}\) where \(\mathbf{F}(x,y)=(3+2xy)\,\mathbf{i}+(x^2-3y^2)\,\mathbf{j}\) and \(C\) is \(\mathbf{r}(t)=e^t\sin t\,\mathbf{i}+e^t\cos t\,\mathbf{j}\), \(0\le t\le\pi\).
+\end{example}
+
+\begin{proof}[Solution 1]
+  \(\mathbf{F}=\nabla f\) with \(f=3x+x^2y-y^3\) (Example~\ref{ex:pot2}, \(K=0\)). The endpoints are \(\mathbf{r}(0)=(0,1)\) and \(\mathbf{r}(\pi)=(0,-e^\pi)\), so
+  \[\int_C\mathbf{F}\cdot\dif\mathbf{r}=f(0,-e^\pi)-f(0,1)=e^{3\pi}-(-1)=e^{3\pi}+1.\]
+\end{proof}
+
+\begin{proof}[Solution 2]
+  Since the integral is independent of path, replace \(C\) by the segment \(C_1\) from \((0,1)\) to \((0,-e^\pi)\): \(\mathbf{r}(t)=-t\,\mathbf{j}\), \(-1\le t\le e^\pi\). Then \(\mathbf{F}(\mathbf{r}(t))=\langle3,-3t^2\rangle\), \(\mathbf{r}'(t)=\langle0,-1\rangle\), and
+  \[\int_{C_1}\mathbf{F}\cdot\dif\mathbf{r}=\int_{-1}^{e^\pi}3t^2\dif t=\bigl[t^3\bigr]_{-1}^{e^\pi}=e^{3\pi}+1.\]
+\end{proof}
+
+\begin{example}\label{ex:own}
+  Evaluate \(\int_C 2xy\dif x+(x^2+3y^2)\dif y\) where \(C\) is \(x=t^2\), \(y=t^3\), \(0\le t\le1\).
+\end{example}
+
+\begin{proof}[Solution]
+  The integrand is \(\mathbf{F}\cdot\dif\mathbf{r}\) with \(P=2xy\), \(Q=x^2+3y^2\). Since \(P_y=2x=Q_x\) on \(\R^2\), \(\mathbf{F}\) is conservative. Integrating \(f_x=2xy\) gives \(f=x^2y+g(y)\); then \(f_y=x^2+g'(y)=x^2+3y^2\) forces \(g=y^3\), so \(f=x^2y+y^3\). The curve runs from \((0,0)\) to \((1,1)\), so the integral is \(f(1,1)-f(0,0)=2\). (Direct computation gives \(\int_0^1(7t^6+9t^8)\dif t=1+1=2\).)
+\end{proof}
+
+\begin{example}\label{ex:pot3}
+  If \(\mathbf{F}(x,y,z)=y^2\,\mathbf{i}+(2xy+e^{3z})\,\mathbf{j}+3ye^{3z}\,\mathbf{k}\), find \(f\) with \(\nabla f=\mathbf{F}\).
+\end{example}
+
+\begin{proof}[Solution]
+  We need \(f_x=y^2\), \(f_y=2xy+e^{3z}\), \(f_z=3ye^{3z}\). Integrating \(f_x\) in \(x\): \(f=xy^2+g(y,z)\). Then \(f_y=2xy+g_y\); comparing with the second equation, \(g_y=e^{3z}\), so \(g=ye^{3z}+h(z)\) and \(f=xy^2+ye^{3z}+h(z)\). Finally \(f_z=3ye^{3z}+h'(z)\); comparing with the third equation, \(h'(z)=0\), so \(h=K\). Thus
+  \[f(x,y,z)=xy^2+ye^{3z}+K,\]
+  and one checks that \(\nabla f=\mathbf{F}\).
+\end{proof}
+
+\begin{example}\label{ex:punct}
+  Let \(\mathbf{F}(x,y)=\dfrac{-y\,\mathbf{i}+x\,\mathbf{j}}{x^2+y^2}\) on \(D=\R^2\setminus\{(0,0)\}\). Show that \(\partial P/\partial y=\partial Q/\partial x\) on \(D\) but \(\mathbf{F}\) is not conservative.
+\end{example}
+
+\begin{proof}[Solution]
+  \(\dfrac{\partial}{\partial y}\dfrac{-y}{x^2+y^2}=\dfrac{-(x^2+y^2)+2y^2}{(x^2+y^2)^2}=\dfrac{y^2-x^2}{(x^2+y^2)^2}\) and \(\dfrac{\partial}{\partial x}\dfrac{x}{x^2+y^2}=\dfrac{(x^2+y^2)-2x^2}{(x^2+y^2)^2}=\dfrac{y^2-x^2}{(x^2+y^2)^2}\). They agree. On the unit circle \(\mathbf{r}(t)=\langle\cos t,\sin t\rangle\), \(0\le t\le2\pi\), we have \(\mathbf{F}(\mathbf{r}(t))=\langle-\sin t,\cos t\rangle=\mathbf{r}'(t)\), so
+  \[\int_C\mathbf{F}\cdot\dif\mathbf{r}=\int_0^{2\pi}1\dif t=2\pi\ne0.\]
+  By Theorem~\ref{thm:closed} (and the Fundamental Theorem), \(\mathbf{F}\) is not conservative. There is no contradiction with Theorem~\ref{thm:test}: \(D\) has a hole at the origin, so it is not simply-connected (Figure~\ref{fig:punct}).
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.45\textwidth]{punctured}
+  \caption{The field of Example~\ref{ex:punct} circulates counterclockwise around the origin (arrows have equal length); the unit circle \(C\) gives \(2\pi\), not \(0\).}\label{fig:punct}
+\end{figure}
+
+\subsubsection*{Conservation of energy}
+
+Let a continuous force field \(\mathbf{F}\) move an object of mass \(m\) along a path \(\mathbf{r}(t)\), \(a\le t\le b\), from \(A\) to \(B\). Newton's Second Law gives \(\mathbf{F}(\mathbf{r}(t))=m\mathbf{r}''(t)\), and the velocity is \(\mathbf{v}=\mathbf{r}'\).
+
+\begin{prop}[Work--energy]
+  The work done is the change in kinetic energy:
+  \[W=\int_C\mathbf{F}\cdot\dif\mathbf{r}=\tfrac12m\abs{\mathbf{v}(b)}^2-\tfrac12m\abs{\mathbf{v}(a)}^2=K(B)-K(A),\]
+  where \(K=\tfrac12m\abs{\mathbf{v}}^2\) is the \textit{kinetic energy}.
+\end{prop}
+
+\begin{rmk}
+  Because \(\mathbf{r}''\cdot\mathbf{r}'=\tfrac12\frac{\dif}{\dif t}\abs{\mathbf{r}'}^2\), the integrand is a derivative and the Fundamental Theorem of Calculus applies.
+\end{rmk}
+
+\begin{defn}[Potential energy]
+  If \(\mathbf{F}=\nabla f\) is conservative, the \textit{potential energy} at \((x,y,z)\) is \(P(x,y,z)=-f(x,y,z)\), so \(\mathbf{F}=-\nabla P\).
+\end{defn}
+
+\begin{thm}[Law of Conservation of Energy]
+  If an object moves from \(A\) to \(B\) under a conservative force field, then
+  \[P(A)+K(A)=P(B)+K(B).\]
+\end{thm}
+
+\begin{rmk}
+  By Theorem~\ref{thm:ftli}, \(W=-\int_C\nabla P\cdot\dif\mathbf{r}=P(A)-P(B)\); equating with \(K(B)-K(A)\) gives the law. This is why such fields are called conservative.
+\end{rmk}
+
+\end{document}

@@ -1,0 +1,15 @@
+<diagram dimensions="(300,300)" margins="5">
+  <coordinates bbox="[-0.5,-0.5,6,4]">
+    <axes xlabel="u" ylabel="v" decorations="no"/>
+    <polygon points="((0.5,0.5),(4.5,0.5),(4.5,3.5),(0.5,3.5))" fill="lightgreen" stroke="darkgreen" thickness="2" fill-opacity="0.4"/>
+    <line p1="(2.5,0.5)" p2="(2.5,3.5)" stroke="red" thickness="2"/>
+    <line p1="(0.5,2)" p2="(4.5,2)" stroke="blue" thickness="2"/>
+    <point p="(2.5,2)" size="4" fill="black"/>
+    <label anchor="(1.2,3.1)"><m>D</m></label>
+    <label anchor="(2.5,0.5)" alignment="south"><m>u_0</m></label>
+    <label anchor="(0.5,2)" alignment="west"><m>v_0</m></label>
+    <label anchor="(2.5,3.5)" alignment="ne"><m>u=u_0</m></label>
+    <label anchor="(4.5,2)" alignment="se"><m>v=v_0</m></label>
+    <label anchor="(2.5,2)" alignment="sw"><m>(u_0,v_0)</m></label>
+  </coordinates>
+</diagram>

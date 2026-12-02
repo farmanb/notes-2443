@@ -1,0 +1,15 @@
+<diagram dimensions="(300,300)" margins="5">
+  <coordinates bbox="[-1,-0.15,7.3,0.65]">
+    <axes xlabel="\theta" ylabel="r" decorations="no"/>
+    <polygon points="((0,0),(6.28318,0),(6.28318,0.5),(0,0.5))" fill="lightgreen" stroke="darkgreen" thickness="2" fill-opacity="0.4"/>
+    <line p1="(2,0)" p2="(2,0.5)" stroke="red" thickness="2"/>
+    <line p1="(0,0.3)" p2="(6.28318,0.3)" stroke="blue" thickness="2"/>
+    <label anchor="(6.28318,0)" alignment="south"><m>2\pi</m></label>
+    <label anchor="(0,0.5)" alignment="west"><m>\tfrac12</m></label>
+    <label anchor="(2,0)" alignment="south"><m>c</m></label>
+    <label anchor="(0,0.3)" alignment="west"><m>k</m></label>
+    <label anchor="(2,0.5)" alignment="ne"><m>\theta=c</m></label>
+    <label anchor="(6.28318,0.3)" alignment="sw"><m>r=k</m></label>
+    <label anchor="(1,0.15)"><m>D</m></label>
+  </coordinates>
+</diagram>

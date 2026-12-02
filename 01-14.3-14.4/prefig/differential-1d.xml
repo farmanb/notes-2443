@@ -1,0 +1,22 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>f(x) = 0.5 + 0.25*x**2</definition>
+  <definition>a = 1.5</definition>
+  <definition>fa = 1.0625</definition>
+  <coordinates bbox="[-0.5,-1,4.5,4.5]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <graph function="f" domain="(0,3.7)" stroke="blue" thickness="2"/>
+    <tangent-line function="f" point="a" infinite="yes" stroke="red" thickness="2"/>
+    <line p1="(1.5,1.0625)" p2="(3,1.0625)" stroke="gray" thickness="1"/>
+    <line p1="(3,1.0625)" p2="(3,2.1875)" stroke="darkgreen" thickness="3"/>
+    <line p1="(3.15,2.1875)" p2="(3.15,2.75)" stroke="purple" thickness="3"/>
+    <line p1="(3,0)" p2="(3,2.75)" stroke="gray" thickness="1"/>
+    <line p1="(1.5,0)" p2="(1.5,1.0625)" stroke="gray" thickness="1"/>
+    <point p="(1.5,1.0625)" fill="black"/>
+    <label anchor="(1.5,-0.4)" alignment="south"><m>a</m></label>
+    <label anchor="(3,-0.4)" alignment="south"><m>a+\Delta x</m></label>
+    <label anchor="(2.25,1.0625)" alignment="south"><m>dx=\Delta x</m></label>
+    <label anchor="(2.95,1.65)" alignment="west"><m>dy</m></label>
+    <label anchor="(3.25,1.8)" alignment="east"><m>\Delta y-dy</m></label>
+    <label anchor="(0.4,3.1)" alignment="east"><m>y=f(x)</m></label>
+  </coordinates>
+</diagram>

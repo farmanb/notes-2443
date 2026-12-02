@@ -1,0 +1,11 @@
+<diagram dimensions="(300,300)" margins="5">
+  <coordinates bbox="[-0.5,-0.5,6,5]">
+    <polygon points="[(0.5,0.5),(3.5,1),(5,3.5),(2,3)]" fill="lightblue" stroke="gray" thickness="1"/>
+    <vector v="(3,0.5)" tail="(0.5,0.5)" stroke="red" thickness="2"/>
+    <vector v="(1.5,2.5)" tail="(0.5,0.5)" stroke="blue" thickness="2"/>
+    <point p="(0.5,0.5)" fill="black" size="4"/>
+    <label anchor="(0.5,0.5)" alignment="sw"><m>P_{ij}</m></label>
+    <label anchor="(2,0.6)" alignment="south"><m>\Delta u\,\mathbf r_u</m></label>
+    <label anchor="(1.1,2)" alignment="west"><m>\Delta v\,\mathbf r_v</m></label>
+  </coordinates>
+</diagram>

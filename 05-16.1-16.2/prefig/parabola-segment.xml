@@ -1,0 +1,15 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>r(t) = (t, t**2)</definition>
+  <coordinates bbox="[-0.5,-0.5,2,2.5]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <parametric-curve function="r" domain="(0,1)" stroke="red" thickness="2" arrows="1" arrow-location="0.6"/>
+    <line p1="(1,1)" p2="(1,2)" stroke="red" thickness="2" arrows="1"/>
+    <point p="(0,0)" fill="blue" size="5"/>
+    <point p="(1,1)" fill="blue" size="5"/>
+    <point p="(1,2)" fill="blue" size="5"/>
+    <label anchor="(0.5,0.25)" alignment="se"><m>C_1</m></label>
+    <label anchor="(1,1.5)" alignment="e"><m>C_2</m></label>
+    <label anchor="(1,2)" alignment="ne"><m>(1,2)</m></label>
+    <label anchor="(1,1)" alignment="se"><m>(1,1)</m></label>
+  </coordinates>
+</diagram>

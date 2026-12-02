@@ -1,0 +1,12 @@
+<diagram dimensions="(300,300)" margins="5">
+  <coordinates bbox="[-1,-0.2,16,1.4]">
+    <grid-axes xlabel="n"/>
+    <line p1="(0,1)" p2="(16,1)" stroke="blue" thickness="2"/>
+    <line p1="(0,0.9)" p2="(16,0.9)" stroke="green" thickness="1"/>
+    <repeat parameter="k=1..15">
+      <point p="(k,k/(k+1))" size="3" fill="red" stroke="red"/>
+    </repeat>
+    <label anchor="(2,1.02)" alignment="n"><m>L=1</m></label>
+    <label anchor="(2,0.89)" alignment="s"><m>L-\varepsilon</m></label>
+  </coordinates>
+</diagram>

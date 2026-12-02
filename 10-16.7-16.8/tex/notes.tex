@@ -1,0 +1,327 @@
+\documentclass[12pt]{amsart}
+\usepackage{../../../style}
+\title[Math 2443 -- Day 10]{Math 2443 Notes\\Day 10}
+\date{January 21, 2027}
+\author{Blake Farman}
+\address{Louisiana Tech University}
+
+\numberwithin{thm}{subsection}
+\newcommand{\curl}{\operatorname{curl}}
+\pgfplotsset{every axis/.append style={width=0.62\textwidth, xlabel={$x$}, ylabel={$y$}, zlabel={$z$}, ticks=none}}
+
+\begin{document}
+\maketitle
+\setcounter{section}{15}
+\section{Vector Calculus}
+\setcounter{subsection}{6}
+\subsection{Surface Integrals}
+
+\subsubsection*{Recap: surface integrals of scalar functions}
+
+\begin{defn}[Surface integral of a function]
+  Let \(S\) be a parametric surface \(\mathbf{r}(u,v) = \langle x(u,v), y(u,v), z(u,v)\rangle\), \((u,v)\in D\), traced out once, with \(\mathbf{r}_u\) and \(\mathbf{r}_v\) continuous and \(\mathbf{r}_u\times\mathbf{r}_v\neq \zero\) in the interior of \(D\). For a continuous function \(f(x,y,z)\) on \(S\), the \textit{surface integral of \(f\) over \(S\)} is the limit of Riemann sums \(\sum f(P_{ij}^*)\,\Delta S_{ij}\) over patches of \(S\), and it is computed by
+  \[
+    \iint_S f(x,y,z)\dif S = \iint_D f(\mathbf{r}(u,v))\,\abs{\mathbf{r}_u\times\mathbf{r}_v}\dif A .
+  \]
+  In particular \(\iint_S 1\dif S\) is the surface area of \(S\).
+\end{defn}
+
+\begin{prop}[Graphs]
+  If \(S\) is the graph \(z=g(x,y)\) over a region \(D\) in the \(xy\)-plane, then \(\mathbf{r}_x\times\mathbf{r}_y = \langle -g_x,-g_y,1\rangle\), and
+  \[
+    \iint_S f(x,y,z)\dif S = \iint_D f(x,y,g(x,y))\sqrt{\left(\frac{\partial g}{\partial x}\right)^2+\left(\frac{\partial g}{\partial y}\right)^2+1}\dif A .
+  \]
+  Similarly, if \(y=h(x,z)\) over a region \(D\) in the \(xz\)-plane, 
+  \[\iint_S f\dif S=\iint_D f(x,h(x,z),z)\sqrt{h_x^2+h_z^2+1}\dif A,\]
+  and likewise for \(x=k(y,z)\).
+  If \(S\) is piecewise smooth (a finite union of smooth surfaces meeting only along their edges), \(\iint_S f\dif S\) is the sum of the integrals over the pieces.
+\end{prop}
+
+\begin{example}
+  Evaluate \(\iint_S y\dif S\), where \(S\) is the surface \(z=x+y^2\), \(0\le x\le1\), \(0\le y\le 2\).
+\end{example}
+
+\begin{proof}[Solution]
+  Here \(g(x,y)=x+y^2\), so \(g_x=1\), \(g_y=2y\), and \(\sqrt{g_x^2+g_y^2+1}=\sqrt{2+4y^2}=\sqrt2\sqrt{1+2y^2}\). Then
+  \begin{align*}
+    \iint_S y\dif S &= \int_0^1\!\!\int_0^2 y\sqrt2\sqrt{1+2y^2}\dif y\dif x
+    = \sqrt2\int_0^1\dif x\int_0^2 y\sqrt{1+2y^2}\dif y\\
+    &= \sqrt2\left[\tfrac16(1+2y^2)^{3/2}\right]_0^2 = \sqrt2\cdot\tfrac{27-1}{6} = \frac{13\sqrt2}{3}.
+  \end{align*}
+\end{proof}
+
+\subsubsection*{Oriented surfaces}
+
+\begin{defn}[Oriented surface]
+  At each point of a smooth surface \(S\) (other than boundary points) there are two unit normal vectors \(\mathbf{n}\) and \(-\mathbf{n}\). If a unit normal \(\mathbf{n}\) can be chosen at every point so that \(\mathbf{n}\) varies continuously over \(S\), then \(S\) is an \textit{oriented surface}, and the choice of \(\mathbf{n}\) is an \textit{orientation} of \(S\). An oriented surface has exactly two orientations, \(\mathbf{n}\) and \(-\mathbf{n}\).
+\end{defn}
+
+\begin{rmk}
+  Not every surface is orientable: the M\"obius strip has only one side, so a continuous choice of normal is impossible. From now on all surfaces are assumed orientable (two-sided).
+\end{rmk}
+
+\begin{prop}[Standard orientations]
+  \begin{enumerate}[(a)]
+    \item If \(S\) is the graph \(z=g(x,y)\), the \textit{upward} orientation is
+      \[\mathbf{n}=\frac{\langle -g_x,-g_y,1\rangle}{\sqrt{1+g_x^2+g_y^2}}.\]
+      (Its \(\mathbf{k}\)-component is positive.) The opposite orientation is \emph{downward}.
+    \item If \(S\) is parametrized by \(\mathbf{r}(u,v)\), the orientation \textit{induced by the parametrization} is
+      \[\mathbf{n}=\frac{\mathbf{r}_u\times\mathbf{r}_v}{\abs{\mathbf{r}_u\times\mathbf{r}_v}} ,\]
+      and swapping the order of the parameters reverses it.
+  \end{enumerate}
+\end{prop}
+
+\begin{defn}[Positive orientation of a closed surface]
+  A \textit{closed surface} is the boundary of a solid region \(E\). Its \textit{positive orientation} is the one whose normals point \emph{outward} from \(E\); the inward-pointing normals give the negative orientation.
+\end{defn}
+
+\begin{rmk}
+  For the sphere \(x^2+y^2+z^2=a^2\) with \(\mathbf{r}(\phi,\theta)=\langle a\sin\phi\cos\theta,a\sin\phi\sin\theta,a\cos\phi\rangle\), one has \(\mathbf{r}_\phi\times\mathbf{r}_\theta = \langle a^2\sin^2\phi\cos\theta,a^2\sin^2\phi\sin\theta,a^2\sin\phi\cos\phi\rangle\) and \(\abs{\mathbf{r}_\phi\times\mathbf{r}_\theta}=a^2\sin\phi\), so \(\mathbf{n}=\frac1a\mathbf{r}(\phi,\theta)\): the parametrization induces the outward (positive) orientation.
+\end{rmk}
+
+\subsubsection*{Surface integrals of vector fields: flux}
+
+\begin{defn}[Surface integral of a vector field; flux]
+  Let \(\mathbf{F}\) be a continuous vector field on an oriented surface \(S\) with unit normal \(\mathbf{n}\). The \textit{surface integral of \(\mathbf{F}\) over \(S\)}, also called the \textit{flux of \(\mathbf{F}\) across \(S\)}, is
+  \[
+    \iint_S\mathbf{F}\cdot\dif\mathbf{S} = \iint_S \mathbf{F}\cdot\mathbf{n}\dif S .
+  \]
+  If \(\mathbf{F}=\rho\mathbf{v}\) for a fluid of density \(\rho\) and velocity \(\mathbf{v}\), this is the mass of fluid crossing \(S\) per unit time in the direction of \(\mathbf{n}\). Reversing the orientation changes the sign of the flux.
+\end{defn}
+
+\begin{thm}[Flux through a parametric surface]
+  If \(S\) is given by \(\mathbf{r}(u,v)\), \((u,v)\in D\), with the orientation induced by \(\mathbf{r}_u\times\mathbf{r}_v\), then
+  \[
+    \iint_S\mathbf{F}\cdot\dif\mathbf{S} = \iint_D \mathbf{F}(\mathbf{r}(u,v))\cdot(\mathbf{r}_u\times\mathbf{r}_v)\dif A .
+  \]
+  For the opposite orientation, multiply by \(-1\). (The factor \(\abs{\mathbf{r}_u\times\mathbf{r}_v}\) from the scalar formula cancels the denominator of \(\mathbf{n}\).)
+\end{thm}
+
+\begin{thm}[Flux through a graph]
+  Let \(S\) be the graph \(z=g(x,y)\), \((x,y)\in D\), oriented upward, and \(\mathbf{F}=\langle P,Q,R\rangle\). Then
+  \[
+    \iint_S\mathbf{F}\cdot\dif\mathbf{S} = \iint_D\left(-P\frac{\partial g}{\partial x} - Q\frac{\partial g}{\partial y} + R\right)\dif A,
+  \]
+  where \(P,Q,R\) are evaluated at \((x,y,g(x,y))\). For the downward orientation, multiply by \(-1\).
+\end{thm}
+
+\begin{rmk}[Other graphs]
+  The same computation for a graph \(y=h(x,z)\) over a region \(D\) of the \(xz\)-plane, oriented in the direction of positive \(y\)-component (normal proportional to \(\langle -h_x,1,-h_z\rangle\)), gives
+  \(\iint_S\mathbf{F}\cdot\dif\mathbf{S}=\iint_D(-Ph_x+Q-Rh_z)\dif A\). For a graph \(x=k(y,z)\) over a region \(D\) of the \(yz\)-plane, oriented with positive \(x\)-component (normal proportional to \(\langle 1,-k_y,-k_z\rangle\)), it gives
+  \(\iint_S\mathbf{F}\cdot\dif\mathbf{S}=\iint_D(P-Qk_y-Rk_z)\dif A\). In both cases the opposite orientation multiplies by \(-1\).
+\end{rmk}
+
+\begin{example}
+  Find the flux of \(\mathbf{F}(x,y,z)=\langle z,y,x\rangle\) across the unit sphere \(x^2+y^2+z^2=1\) (outward orientation).
+\end{example}
+
+\begin{proof}[Solution]
+  Use \(\mathbf{r}(\phi,\theta)=\langle\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi\rangle\), \(0\le\phi\le\pi\), \(0\le\theta\le2\pi\), which induces the outward orientation, with \(\mathbf{r}_\phi\times\mathbf{r}_\theta=\langle\sin^2\phi\cos\theta,\sin^2\phi\sin\theta,\sin\phi\cos\phi\rangle\). Then \(\mathbf{F}(\mathbf{r}(\phi,\theta))=\langle\cos\phi,\sin\phi\sin\theta,\sin\phi\cos\theta\rangle\) and
+  \[
+    \begin{aligned}\mathbf{F}\cdot(\mathbf{r}_\phi\times\mathbf{r}_\theta) &= \cos\phi\sin^2\phi\cos\theta + \sin^3\phi\sin^2\theta + \sin^2\phi\cos\phi\cos\theta\\
+    &= 2\sin^2\phi\cos\phi\cos\theta+\sin^3\phi\sin^2\theta .\end{aligned}
+  \]
+  Therefore
+  \begin{align*}
+    \iint_S\mathbf{F}\cdot\dif\mathbf{S} &= 2\int_0^\pi\sin^2\phi\cos\phi\dif\phi\int_0^{2\pi}\cos\theta\dif\theta + \int_0^\pi\sin^3\phi\dif\phi\int_0^{2\pi}\sin^2\theta\dif\theta\\
+    &= 0 + \frac43\cdot\pi = \frac{4\pi}{3},
+  \end{align*}
+  using \(\int_0^{2\pi}\cos\theta\dif\theta=0\), \(\int_0^\pi\sin^3\phi\dif\phi=\int_0^\pi(1-\cos^2\phi)\sin\phi\dif\phi=\frac43\), and \(\int_0^{2\pi}\sin^2\theta\dif\theta=\pi\).
+\end{proof}
+
+\begin{example}
+  Find the flux of \(\mathbf{F}(x,y,z)=\langle x,y,3\rangle\) across the part of the paraboloid \(z=x^2+y^2\) with \(z\le1\), oriented downward.
+\end{example}
+
+\begin{proof}[Solution]
+  The surface is the graph of \(g(x,y)=x^2+y^2\) over the disk \(D: x^2+y^2\le1\), with \(g_x=2x\), \(g_y=2y\). For the \emph{upward} orientation,
+  \[
+    \iint_D\bigl(-x\cdot 2x - y\cdot 2y + 3\bigr)\dif A = \int_0^{2\pi}\!\!\int_0^1(3-2r^2)\,r\dif r\dif\theta = 2\pi\left[\tfrac32r^2-\tfrac12r^4\right]_0^1 = 2\pi .
+  \]
+  The downward orientation reverses the sign, so the flux is \(-2\pi\).
+\end{proof}
+
+\begin{example}
+  Evaluate \(\iint_S\mathbf{F}\cdot\dif\mathbf{S}\), where \(\mathbf{F}(x,y,z)=\langle y,x,z\rangle\) and \(S\) is the boundary of the solid region \(E\) enclosed by the paraboloid \(z=1-x^2-y^2\) and the plane \(z=0\).
+\end{example}
+
+\begin{proof}[Solution]
+  \(S\) is closed, so it carries the outward orientation. It consists of the paraboloid top \(S_1\) (oriented upward) and the disk bottom \(S_2\) (oriented downward); see Figure~\ref{fig:paraboloid}. On \(S_1\), \(g=1-x^2-y^2\), \(g_x=-2x\), \(g_y=-2y\), \(P=y\), \(Q=x\), \(R=1-x^2-y^2\), over the disk \(D:x^2+y^2\le1\):
+  \begin{align*}
+    \iint_{S_1}\mathbf{F}\cdot\dif\mathbf{S} &= \iint_D\bigl(-y(-2x)-x(-2y)+1-x^2-y^2\bigr)\dif A=\iint_D(1+4xy-x^2-y^2)\dif A\\
+    &=\int_0^{2\pi}\!\!\int_0^1(1+4r^2\cos\theta\sin\theta-r^2)\,r\dif r\dif\theta
+    =\int_0^{2\pi}\left(\tfrac14+\cos\theta\sin\theta\right)\dif\theta=\frac\pi2 .
+  \end{align*}
+  On \(S_2\), \(\mathbf{n}=-\mathbf{k}\) and \(z=0\), so \(\mathbf{F}\cdot\mathbf{n}=-z=0\) and the flux through \(S_2\) is \(0\). Hence the total flux is \(\frac\pi2+0=\frac\pi2\).
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[view={125}{25}, zmin=-0.7, zmax=1.2]
+      \addplot3[surf, opacity=0.6, colormap={b}{color=(blue!15) color=(blue!40)}, z buffer=sort, domain=0:360, y domain=0:1, samples=25, samples y=5]
+        ({y*cos(x)},{y*sin(x)},{1-y^2});
+      \addplot3[thick, red, domain=0:360, samples=40]({cos(x)},{sin(x)},{0});
+      \addplot3[->, red, thick] coordinates {(0.5,0,0.75) (0.9,0,0.95)};
+      \addplot3[->, red, thick] coordinates {(0,0.5,0.75) (0,0.9,0.95)};
+      \addplot3[->, red, thick] coordinates {(-0.5,0,0.75) (-0.9,0,0.95)};
+      \addplot3[->, red, thick] coordinates {(0,0,1) (0,0,1.4)};
+      \addplot3[->, red, thick] coordinates {(0.6,0.3,0) (0.6,0.3,-0.5)};
+      \addplot3[->, red, thick] coordinates {(-0.4,-0.4,0) (-0.4,-0.4,-0.5)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The closed surface of the example: the paraboloid top \(S_1\) with upward normals and the disk bottom \(S_2\) with downward normals. Together they carry the outward orientation.}
+  \label{fig:paraboloid}
+\end{figure}
+
+\begin{example}[Heat flow]
+  The temperature in a metal ball is \(u(x,y,z)=C(x^2+y^2+z^2)\). Find the rate of heat flow, the flux of \(\mathbf{F}=-K\nabla u\) (\(K\) the conductivity), outward across the sphere \(S\) of radius \(a\) centered at the origin.
+\end{example}
+
+\begin{proof}[Solution]
+  \(\mathbf{F}=-KC\langle 2x,2y,2z\rangle\). The outward unit normal at \((x,y,z)\) on \(S\) is \(\mathbf{n}=\frac1a\langle x,y,z\rangle\), so
+  \(\mathbf{F}\cdot\mathbf{n}=-\frac{2KC}{a}(x^2+y^2+z^2)=-\frac{2KC}{a}a^2=-2aKC\), which is constant on \(S\). Hence
+  \[
+    \iint_S\mathbf{F}\cdot\dif\mathbf{S}=-2aKC\iint_S\dif S=-2aKC\cdot4\pi a^2=-8\pi KCa^3 .
+  \]
+  (The negative sign says heat flows inward, toward the cooler center.)
+\end{proof}
+
+\begin{rmk}
+  The flux of an electric field \(\mathbf{E}\) across a closed surface is the \textit{electric flux}; Gauss's Law says the charge enclosed by a closed surface \(S\) is \(Q=\varepsilon_0\iint_S\mathbf{E}\cdot\dif\mathbf{S}\), where \(\varepsilon_0\) is the permittivity of free space.
+\end{rmk}
+
+\subsection{Stokes' Theorem}
+
+\begin{defn}[Positive orientation of the boundary]
+  Let \(S\) be an oriented surface with unit normal \(\mathbf{n}\), bounded by a simple closed curve \(C\). The \textit{positive orientation} of \(C\) is the direction in which you walk along \(C\), with your head pointing in the direction of \(\mathbf{n}\), so that \(S\) stays on your left. (This is the right-hand rule: curl the fingers of your right hand along \(C\), and the thumb points along \(\mathbf{n}\).) The positively oriented boundary of \(S\) is written \(\partial S\).
+\end{defn}
+
+\begin{thm}[Stokes' Theorem]
+  Let \(S\) be an oriented piecewise-smooth surface bounded by a simple, closed, piecewise-smooth curve \(C\) with positive orientation. Let \(\mathbf{F}\) be a vector field whose components have continuous partial derivatives on an open region of \(\R^3\) containing \(S\). Then
+  \[
+    \oint_C\mathbf{F}\cdot\dif\mathbf{r}=\iint_S\curl\mathbf{F}\cdot\dif\mathbf{S},
+    \qquad\text{that is,}\qquad
+    \iint_S\curl\mathbf{F}\cdot\dif\mathbf{S}=\oint_{\partial S}\mathbf{F}\cdot\dif\mathbf{r}.
+  \]
+  In words: the circulation of \(\mathbf{F}\) around the boundary equals the flux of \(\operatorname{curl}\mathbf{F}\) through the surface.
+\end{thm}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[view={120}{30}, zmin=1.5, zmax=2.6, height=0.5\textwidth]
+      \addplot3[surf, opacity=0.6, colormap={b}{color=(blue!15) color=(blue!40)}, z buffer=sort, domain=0:360, y domain=0:1, samples=25, samples y=6]
+        ({y*cos(x)},{y*sin(x)},{sqrt(4-y^2)});
+      \addplot3[thick, red, domain=0:360, samples=40]({cos(x)},{sin(x)},{sqrt(3)});
+      \addplot3[->, red, very thick] coordinates {(0,1,1.7320508) (-0.25,0.968,1.7320508)};
+      \addplot3[->, blue, thick] coordinates {(0,0,2) (0,0,2.4)};
+      \node[blue] at (axis cs:0.15,0,2.3) {$\mathbf{n}$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{An oriented surface \(S\) (a spherical cap) with upward normal \(\mathbf{n}\) and its positively oriented boundary \(C\): counterclockwise as seen from above.}
+  \label{fig:cap}
+\end{figure}
+
+\begin{rmk}
+  If \(S\) is a flat region in the \(xy\)-plane with upward orientation, then \(\mathbf{n}=\mathbf{k}\) and \(\curl\mathbf{F}\cdot\mathbf{k}=Q_x-P_y\), so Stokes' Theorem becomes Green's Theorem. Thus Green's Theorem is the special case of Stokes' Theorem for planar surfaces.
+\end{rmk}
+
+\begin{cor}[Surface independence]
+  If \(S_1\) and \(S_2\) are oriented surfaces with the same positively oriented boundary curve \(C\), and both satisfy the hypotheses of Stokes' Theorem, then
+  \[
+    \iint_{S_1}\curl\mathbf{F}\cdot\dif\mathbf{S}=\oint_C\mathbf{F}\cdot\dif\mathbf{r}=\iint_{S_2}\curl\mathbf{F}\cdot\dif\mathbf{S}.
+  \]
+\end{cor}
+
+\begin{rmk}
+  Strategy: to compute a line integral around a closed space curve, find the curl and integrate it over a convenient surface bounded by the curve (often the flat piece of a plane), using the graph formula for flux. Conversely, to compute the flux of a curl through a surface that is awkward, replace the surface by an easier one with the same boundary. Always check that the orientation of the surface matches the stated direction of the curve.
+\end{rmk}
+
+\begin{example}
+  Evaluate \(\oint_C\mathbf{F}\cdot\dif\mathbf{r}\), where \(\mathbf{F}(x,y,z)=\langle -y^2,x,z^2\rangle\) and \(C\) is the curve of intersection of the plane \(y+z=2\) and the cylinder \(x^2+y^2=1\), oriented counterclockwise when viewed from above.
+\end{example}
+
+\begin{proof}[Solution]
+  First,
+  \[
+    \curl\mathbf{F}=\begin{vmatrix}\mathbf{i}&\mathbf{j}&\mathbf{k}\\ \partial_x&\partial_y&\partial_z\\ -y^2&x&z^2\end{vmatrix}=(1+2y)\,\mathbf{k}.
+  \]
+  Let \(S\) be the elliptical region of the plane \(y+z=2\) bounded by \(C\), oriented upward; then \(C\) has the positive orientation. \(S\) is the graph \(z=g(x,y)=2-y\) over the disk \(D:x^2+y^2\le1\) (Figure~\ref{fig:ellipse}), with \(g_x=0\), \(g_y=-1\). With \(P=0\), \(Q=0\), \(R=1+2y\),
+  \[
+    \oint_C\mathbf{F}\cdot\dif\mathbf{r}=\iint_D(1+2y)\dif A=\int_0^{2\pi}\!\!\int_0^1(1+2r\sin\theta)\,r\dif r\dif\theta=\int_0^{2\pi}\left(\tfrac12+\tfrac23\sin\theta\right)\dif\theta=\pi .
+  \]
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[view={125}{25}, zmin=0, zmax=3.3]
+      \addplot3[surf, opacity=0.6, colormap={b}{color=(blue!15) color=(blue!40)}, z buffer=sort, domain=0:360, y domain=0:1, samples=25, samples y=5]
+        ({y*cos(x)},{y*sin(x)},{2-y*sin(x)});
+      \addplot3[thick, red, domain=0:360, samples=40]({cos(x)},{sin(x)},{2-sin(x)});
+      \addplot3[dashed, gray, domain=0:360, samples=40]({cos(x)},{sin(x)},{0});
+      \addplot3[->, red, very thick] coordinates {(0.9,0.4359,1.5641) (0.8,0.6,1.4)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The elliptical region \(S\) in the plane \(y+z=2\), its boundary \(C\) (red, oriented counterclockwise from above), and its projection, the unit disk, in the \(xy\)-plane.}
+  \label{fig:ellipse}
+\end{figure}
+
+\begin{example}
+  Use Stokes' Theorem to compute \(\iint_S\curl\mathbf{F}\cdot\dif\mathbf{S}\), where \(\mathbf{F}(x,y,z)=\langle xz,yz,xy\rangle\) and \(S\) is the part of the sphere \(x^2+y^2+z^2=4\) that lies inside the cylinder \(x^2+y^2=1\) and above the \(xy\)-plane (oriented upward; see Figure~\ref{fig:cap}).
+\end{example}
+
+\begin{proof}[Solution]
+  Solving \(x^2+y^2+z^2=4\), \(x^2+y^2=1\) gives \(z^2=3\), so the boundary curve is the circle \(C\): \(\mathbf{r}(t)=\langle\cos t,\sin t,\sqrt3\rangle\), \(0\le t\le2\pi\), which is counterclockwise from above, hence positively oriented. Then \(\mathbf{r}'(t)=\langle-\sin t,\cos t,0\rangle\) and \(\mathbf{F}(\mathbf{r}(t))=\langle\sqrt3\cos t,\sqrt3\sin t,\cos t\sin t\rangle\), so
+  \[
+    \iint_S\curl\mathbf{F}\cdot\dif\mathbf{S}=\oint_C\mathbf{F}\cdot\dif\mathbf{r}=\int_0^{2\pi}\bigl(-\sqrt3\cos t\sin t+\sqrt3\sin t\cos t\bigr)\dif t=0 .
+  \]
+
+  \emph{Alternative.} Let \(S_1\) be the flat disk \(x^2+y^2\le1\) in the plane \(z=\sqrt3\), oriented upward; it has the same boundary \(C\). Here \(\curl\mathbf{F}=\langle x-y,x-y,0\rangle\) and \(\mathbf{n}=\mathbf{k}\), so \(\curl\mathbf{F}\cdot\mathbf{n}=0\) and the integral over \(S_1\), hence over \(S\), is \(0\).
+\end{proof}
+
+\begin{example}
+  Evaluate \(\oint_C\mathbf{F}\cdot\dif\mathbf{r}\), where \(\mathbf{F}(x,y,z)=\langle x+y^2,\ y+z^2,\ z+x^2\rangle\) and \(C\) is the triangle with vertices \((1,0,0)\), \((0,1,0)\), \((0,0,1)\), oriented counterclockwise as viewed from above.
+\end{example}
+
+\begin{proof}[Solution]
+  \(\curl\mathbf{F}=\langle 0-2z,\ 0-2x,\ 0-2y\rangle=\langle-2z,-2x,-2y\rangle\). Let \(S\) be the triangle in the plane \(x+y+z=1\), the graph \(z=1-x-y\) over the triangle \(D\) in the \(xy\)-plane with vertices \((0,0)\), \((1,0)\), \((0,1)\), oriented upward (Figure~\ref{fig:triangle}). Here \(g_x=g_y=-1\), and with \(P=-2z\), \(Q=-2x\), \(R=-2y\) the integrand is
+  \[
+    -P g_x-Qg_y+R=-(-2z)(-1)-(-2x)(-1)-2y=-2(x+y+z)=-2,
+  \]
+  since \(x+y+z=1\) on \(S\). Therefore
+  \[
+    \oint_C\mathbf{F}\cdot\dif\mathbf{r}=\iint_D(-2)\dif A=-2\cdot\text{area}(D)=-2\cdot\tfrac12=-1 .
+  \]
+\end{proof}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.4\textwidth]{triangle-domain}
+  \caption{The projection \(D\) of the triangle onto the \(xy\)-plane. Its boundary, traversed counterclockwise (arrows), is the shadow of the positively oriented curve \(C\).}
+  \label{fig:triangle}
+\end{figure}
+
+\subsubsection*{Curl and circulation}
+
+\begin{defn}[Circulation]
+  If \(\mathbf{v}\) is the velocity field of a fluid and \(C\) is an oriented closed curve, \(\oint_C\mathbf{v}\cdot\dif\mathbf{r}=\oint_C\mathbf{v}\cdot\mathbf{T}\dif s\) is the \textit{circulation} of \(\mathbf{v}\) around \(C\). It measures the tendency of the fluid to move around \(C\) in the direction of the orientation: positive if the flow is mostly along \(C\), negative if mostly against it.
+\end{defn}
+
+\begin{prop}[Curl as circulation density]
+  Let \(P_0\) be a point, \(\mathbf{n}\) a unit vector, and \(C_a\) the circle of radius \(a\) centered at \(P_0\), in the plane through \(P_0\) perpendicular to \(\mathbf{n}\), positively oriented with respect to \(\mathbf{n}\). If \(\mathbf{v}\) has continuous derivatives (so that \(\curl\mathbf{v}\) is continuous), then
+  \[
+    \curl\mathbf{v}(P_0)\cdot\mathbf{n}=\lim_{a\to0}\frac1{\pi a^2}\oint_{C_a}\mathbf{v}\cdot\dif\mathbf{r}.
+  \]
+\end{prop}
+
+\begin{rmk}
+  This follows from Stokes' Theorem: for the small disk \(S_a\) bounded by \(C_a\), \(\oint_{C_a}\mathbf{v}\cdot\dif\mathbf{r}=\iint_{S_a}\curl\mathbf{v}\cdot\mathbf{n}\dif S\approx\curl\mathbf{v}(P_0)\cdot\mathbf{n}\,\pi a^2\). So a tiny paddle wheel spins fastest when its axis is parallel to \(\curl\mathbf{v}\).
+\end{rmk}
+
+\begin{rmk}
+  Stokes' Theorem also explains why \(\curl\mathbf{F}=\zero\) on all of \(\R^3\) implies \(\mathbf{F}\) is conservative: for any closed curve \(C\) bounding an oriented surface \(S\), \(\oint_C\mathbf{F}\cdot\dif\mathbf{r}=\iint_S\zero\cdot\dif\mathbf{S}=0\).
+\end{rmk}
+
+\end{document}

@@ -1,0 +1,11 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>F(x,y) = (x**2, y**2)</definition>
+  <coordinates bbox="[-3,-3,3,3]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <vector-field function="F" scale="0.06" stroke="blue"/>
+    <line endpoints="(-3,3),(3,-3)" stroke="red" thickness="2" dash="6 3"/>
+    <point p="(1,2)" fill="red" alignment="se"><m>P_1</m></point>
+    <point p="(-1,-2)" fill="red" alignment="nw"><m>P_2</m></point>
+    <label anchor="(-2.9,2.7)" alignment="southeast"><m>y=-x</m></label>
+  </coordinates>
+</diagram>

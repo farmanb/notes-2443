@@ -1,0 +1,10 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>r(t) = (cos(t), sin(t))</definition>
+  <coordinates bbox="[-1.6,-0.6,1.6,1.6]">
+    <grid-axes xlabel="x" ylabel="y"/>
+    <parametric-curve function="r" domain="(0,pi)" stroke="red" thickness="2" arrows="1" arrow-location="1.7"/>
+    <point p="(0,0.38)" fill="blue" size="5"/>
+    <label anchor="(0.08,0.3)" alignment="se"><m>(\bar x,\bar y)</m></label>
+    <label anchor="(0.8,0.8)" alignment="ne"><m>C</m></label>
+  </coordinates>
+</diagram>

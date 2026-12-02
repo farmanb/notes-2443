@@ -1,0 +1,11 @@
+<diagram dimensions="(300,300)" margins="5">
+  <definition>f(t) = ((2.4+0.5*cos(3*t))*cos(t), (2.4+0.5*cos(3*t))*sin(t))</definition>
+  <coordinates bbox="[-3.5,-3.5,3.5,3.5]">
+    <parametric-curve function="f" domain="(0,2*pi)" stroke="blue" thickness="2"/>
+    <circle center="(0,0)" radius="1" stroke="red" thickness="2" fill="lightyellow"/>
+    <point p="(0,0)" fill="black" alignment="east"><m>O</m></point>
+    <label anchor="(0.85,0.85)" alignment="northeast"><m>S_1</m></label>
+    <label anchor="(2.0,2.0)" alignment="northeast"><m>S</m></label>
+    <label anchor="(0.5,-1.45)" alignment="center"><m>E</m></label>
+  </coordinates>
+</diagram>
