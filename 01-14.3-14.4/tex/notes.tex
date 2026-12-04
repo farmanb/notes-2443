@@ -53,16 +53,19 @@
 \begin{proof}[Solution]
   For \(f_x\),
   \begin{align*}
-    \frac{f(x+h,y)-f(x,y)}{h}
-    &=\frac{(x+h)y^2-(x+h)^3y-xy^2+x^3y}{h}\\
-    &=\frac{hy^2-y(3x^2h+3xh^2+h^3)}{h}\\
-    &= y^2-y(3x^2+3xh+h^2)\longrightarrow y^2-3x^2y.
+    f_x(x,y)&=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}{h}\\
+    &=\lim_{h\to 0}\frac{(x+h)y^2-(x+h)^3y-xy^2+x^3y}{h}\\
+    &=\lim_{h\to 0}\frac{hy^2-y(3x^2h+3xh^2+h^3)}{h}\\
+    &=\lim_{h\to 0}\bigl(y^2-y(3x^2+3xh+h^2)\bigr)\\
+    &= y^2-3x^2y.
   \end{align*}
   For \(f_y\),
   \begin{align*}
-    \frac{f(x,y+h)-f(x,y)}{h}
-    &=\frac{x(y+h)^2-x^3(y+h)-xy^2+x^3y}{h}\\
-    &=\frac{x(2yh+h^2)-x^3h}{h}=2xy+xh-x^3\longrightarrow 2xy-x^3.
+    f_y(x,y)&=\lim_{h\to 0}\frac{f(x,y+h)-f(x,y)}{h}\\
+    &=\lim_{h\to 0}\frac{x(y+h)^2-x^3(y+h)-xy^2+x^3y}{h}\\
+    &=\lim_{h\to 0}\frac{x(2yh+h^2)-x^3h}{h}\\
+    &=\lim_{h\to 0}\bigl(2xy+xh-x^3\bigr)\\
+    &=2xy-x^3.
   \end{align*}
   So \(f_x=y^2-3x^2y\) and \(f_y=2xy-x^3\), exactly what the rule gives.
 \end{proof}
@@ -137,32 +140,6 @@
   \caption{The paraboloid \(z=4-x^2-2y^2\) with the traces \(C_1\) (plane \(y=1\)) and \(C_2\) (plane \(x=1\)) through \(P=(1,1,1)\), and their tangent lines of slopes \(f_x(1,1)=-2\) and \(f_y(1,1)=-4\).}
   \label{fig:traces}
 \end{figure}
-
-\begin{example}
-  The body mass index of a person of mass \(m\) kg and height \(h\) m is \(B(m,h)=m/h^2\).
-  Find the partial derivatives of \(B\) at \(m=64\), \(h=1.68\) and interpret them.
-\end{example}
-
-\begin{proof}[Solution]
-  \(\dfrac{\partial B}{\partial m}=\dfrac1{h^2}\), so \(\dfrac{\partial B}{\partial m}(64,1.68)=\dfrac1{(1.68)^2}\approx 0.35\ (\mathrm{kg/m^2})/\mathrm{kg}\).
-  Holding height fixed, each extra kilogram raises the BMI by about \(0.35\).
-
-  \(\dfrac{\partial B}{\partial h}=-\dfrac{2m}{h^3}\), so \(\dfrac{\partial B}{\partial h}(64,1.68)=-\dfrac{128}{(1.68)^3}\approx -27\ (\mathrm{kg/m^2})/\mathrm{m}\).
-  Holding weight fixed, each extra centimeter of height lowers the BMI by about \(0.27\).
-\end{proof}
-
-\begin{example}[Estimating from a table]
-  Let \(I=f(T,H)\) be the heat index (perceived temperature, \({}^\circ\)F) at actual temperature \(T\) and relative humidity \(H\%\).
-  From the National Weather Service table: \(f(96,70)=125\), \(f(98,70)=133\), \(f(94,70)=118\), \(f(96,75)=130\), \(f(96,65)=121\).
-  Estimate \(f_T(96,70)\) and \(f_H(96,70)\).
-\end{example}
-
-\begin{proof}[Solution]
-  Use difference quotients (with \(h=\pm2\) for \(T\), \(h=\pm5\) for \(H\)) and average the two sides:
-  \[f_T(96,70)\approx\frac12\left(\frac{133-125}{2}+\frac{118-125}{-2}\right)=\frac12(4+3.5)=3.75,\]
-  \[f_H(96,70)\approx\frac12\left(\frac{130-125}{5}+\frac{121-125}{-5}\right)=\frac12(1+0.8)=0.9.\]
-  At \(96^\circ\)F and \(70\%\) humidity the heat index rises about \(3.75^\circ\)F per degree of actual temperature and about \(0.9^\circ\)F per percentage point of humidity.
-\end{proof}
 
 \subsubsection*{Implicit differentiation}
 
@@ -252,49 +229,6 @@
     f_{xxyz}&=-9\cos(3x+yz)+9yz\sin(3x+yz),
   \end{align*}
   where the last step uses the product rule in \(z\).
-\end{proof}
-
-\subsubsection*{Partial differential equations}
-
-\begin{defn}[Laplace's equation; harmonic functions]
-  The partial differential equation
-  \[\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0\]
-  is \textit{Laplace's equation}; its solutions are called \textit{harmonic functions}. In three variables the equation is
-  \[\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}=0.\]
-  It arises in heat conduction, fluid flow, and electric potential.
-\end{defn}
-
-\begin{defn}[Wave equation]
-  The \textit{wave equation} is
-  \[\frac{\partial^2u}{\partial t^2}=a^2\frac{\partial^2u}{\partial x^2},\]
-  where \(a\) is a constant; \(u(x,t)\) might be the displacement of a vibrating string at position \(x\) and time \(t\).
-\end{defn}
-
-\begin{example}
-  Show that \(u(x,y)=e^x\sin y\) solves Laplace's equation.
-\end{example}
-
-\begin{proof}[Solution]
-  \(u_x=e^x\sin y\), \(u_{xx}=e^x\sin y\), \(u_y=e^x\cos y\), \(u_{yy}=-e^x\sin y\). Hence \(u_{xx}+u_{yy}=0\).
-\end{proof}
-
-\begin{example}
-  Verify that \(u(x,t)=\sin(x-at)\) satisfies the wave equation.
-\end{example}
-
-\begin{proof}[Solution]
-  \(u_x=\cos(x-at)\), \(u_{xx}=-\sin(x-at)\); \(u_t=-a\cos(x-at)\), \(u_{tt}=-a^2\sin(x-at)=a^2u_{xx}\).
-\end{proof}
-
-\begin{example}
-  Show that \(u(x,y,z)=1/\sqrt{x^2+y^2+z^2}\) satisfies the three-dimensional Laplace equation on \(\R^3\setminus\{\zero\}\).
-\end{example}
-
-\begin{proof}[Solution]
-  Let \(\rho=x^2+y^2+z^2\), so \(u=\rho^{-1/2}\). Then \(u_x=-x\rho^{-3/2}\) and
-  \[u_{xx}=-\rho^{-3/2}+3x^2\rho^{-5/2}.\]
-  By symmetry \(u_{yy}=-\rho^{-3/2}+3y^2\rho^{-5/2}\) and \(u_{zz}=-\rho^{-3/2}+3z^2\rho^{-5/2}\). Adding,
-  \[u_{xx}+u_{yy}+u_{zz}=-3\rho^{-3/2}+3\rho\cdot\rho^{-5/2}=0.\]
 \end{proof}
 
 \setcounter{subsection}{3}
@@ -446,20 +380,6 @@
   So \(\Delta z\approx\dif z\), and \(\dif z\) was much easier to compute.
 \end{proof}
 
-\begin{example}[Error estimation]
-  The radius and height of a right circular cone are measured as \(10\) cm and \(25\) cm, each with possible error at most \(\varepsilon\) cm.
-  (a) Use differentials to estimate the maximum error in the computed volume.
-  (b) Do this for \(\varepsilon=0.1\) cm.
-\end{example}
-
-\begin{proof}[Solution]
-  (a) \(V=\pi r^2h/3\), so
-  \[\dif V=\frac{2\pi rh}{3}\dif r+\frac{\pi r^2}{3}\dif h.\]
-  Since \(\abs{\Delta r},\abs{\Delta h}\le\varepsilon\), take the worst case \(\dif r=\dif h=\varepsilon\) at \(r=10\), \(h=25\):
-  \[\Delta V\approx\dif V=\frac{500\pi}{3}\varepsilon+\frac{100\pi}{3}\varepsilon=200\pi\varepsilon\ \mathrm{cm}^3.\]
-  (b) With \(\varepsilon=0.1\), \(\dif V=20\pi\approx63\ \mathrm{cm}^3\). Since \(V=\pi(100)(25)/3\approx2618\ \mathrm{cm}^3\), the relative error is about \(63/2618\approx2.4\%\).
-\end{proof}
-
 \subsubsection*{Functions of three or more variables}
 
 \begin{defn}[Linearization and differential in three variables]
@@ -469,18 +389,6 @@
   \(\Delta w=f(x+\Delta x,y+\Delta y,z+\Delta z)-f(x,y,z)\), and the differential is
   \[\dif w=\frac{\partial w}{\partial x}\dif x+\frac{\partial w}{\partial y}\dif y+\frac{\partial w}{\partial z}\dif z.\]
 \end{defn}
-
-\begin{example}[Error estimation]
-  The dimensions of a box are measured as \(75\), \(60\), \(40\) cm, each correct to within \(\varepsilon\) cm.
-  (a) Estimate the largest possible error in the computed volume.
-  (b) Do this for \(\varepsilon=0.2\) cm.
-\end{example}
-
-\begin{proof}[Solution]
-  (a) \(V=xyz\), so \(\dif V=yz\dif x+xz\dif y+xy\dif z\). With \(\dif x=\dif y=\dif z=\varepsilon\):
-  \[\Delta V\approx\dif V=(60)(40)\varepsilon+(75)(40)\varepsilon+(75)(60)\varepsilon=(2400+3000+4500)\varepsilon=9900\varepsilon\ \mathrm{cm}^3.\]
-  (b) For \(\varepsilon=0.2\), \(\dif V=1980\ \mathrm{cm}^3\); this is only about \(1\%\) of \(V=180{,}000\ \mathrm{cm}^3\).
-\end{proof}
 
 \begin{example}
   Find the linearization of \(f(x,y,z)=\sqrt{x^2+y^2+z^2}\) at \((3,2,6)\) and use it to approximate \(\sqrt{(3.02)^2+(1.97)^2+(5.99)^2}\).
