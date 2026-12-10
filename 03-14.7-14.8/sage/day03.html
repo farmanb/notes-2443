@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math 2443, Day 03</title>
+  <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+  <script>
+    sagecell.makeSagecell({
+      inputLocation: '.sage',
+      evalButtonText: 'Evaluate',
+      linked: true,
+      hide: ['permalink']
+    });
+  </script>
+  <style>
+    body { font-family: Georgia, serif; font-size: 20px; line-height: 1.4;
+           max-width: 1000px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 26px; margin-top: 48px; border-bottom: 1px solid #999; }
+    h3 { font-size: 21px; margin-top: 32px; }
+    nav a { margin-right: 18px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    header figure { margin: 0; text-align: center; }
+    header figcaption { font-family: monospace; font-size: 13px; margin-top: 4px; }
+    .qr { width: 220px; height: 220px; display: block; margin: 0 auto; }
+    .sagecell .CodeMirror { font-size: 17px; height: auto; }
+    .sagecell .CodeMirror-scroll { max-height: none; }
+    .sagecell_output { font-size: 17px; }
+    /* The editor's default line-number grey (#999) fails WCAG AA contrast. */
+    .sagecell .CodeMirror-linenumber { color: #595959 !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Math 2443, Day 03</h1>
+    <p>
+      Every cell can be edited.
+      Press Evaluate (or Shift+Enter) to run a cell.
+      Reloading the page restores the original code.
+    </p>
+  </div>
+  <figure>
+    <svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code linking to this page"><rect width="37" height="37" fill="#fff"/><path fill="#000" d="M2 2h7v1h-7zM12 2h2v1h-2zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h4v1h-4zM25 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h2v1h-2zM14 3h1v1h-1zM16 3h2v1h-2zM20 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h2v1h-2zM13 4h2v1h-2zM23 4h2v1h-2zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h5v1h-5zM17 5h1v1h-1zM19 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM18 6h2v1h-2zM21 6h3v1h-3zM25 6h2v1h-2zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h2v1h-2zM17 7h2v1h-2zM20 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h3v1h-3zM14 9h1v1h-1zM16 9h3v1h-3zM20 9h1v1h-1zM22 9h2v1h-2zM2 10h1v1h-1zM4 10h5v1h-5zM11 10h3v1h-3zM15 10h2v1h-2zM18 10h2v1h-2zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h5v1h-5zM5 11h2v1h-2zM9 11h2v1h-2zM13 11h3v1h-3zM18 11h5v1h-5zM25 11h1v1h-1zM28 11h2v1h-2zM31 11h2v1h-2zM34 11h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h2v1h-2zM15 12h4v1h-4zM20 12h1v1h-1zM24 12h1v1h-1zM30 12h1v1h-1zM32 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h2v1h-2zM17 13h2v1h-2zM21 13h8v1h-8zM30 13h5v1h-5zM2 14h1v1h-1zM4 14h5v1h-5zM11 14h1v1h-1zM13 14h1v1h-1zM16 14h2v1h-2zM19 14h3v1h-3zM24 14h2v1h-2zM27 14h1v1h-1zM29 14h3v1h-3zM2 15h6v1h-6zM13 15h3v1h-3zM18 15h1v1h-1zM21 15h6v1h-6zM28 15h1v1h-1zM31 15h1v1h-1zM33 15h2v1h-2zM3 16h1v1h-1zM5 16h5v1h-5zM12 16h2v1h-2zM15 16h3v1h-3zM22 16h2v1h-2zM26 16h3v1h-3zM31 16h1v1h-1zM33 16h1v1h-1zM2 17h2v1h-2zM6 17h2v1h-2zM11 17h1v1h-1zM14 17h2v1h-2zM17 17h2v1h-2zM20 17h5v1h-5zM27 17h2v1h-2zM31 17h2v1h-2zM3 18h1v1h-1zM5 18h1v1h-1zM7 18h2v1h-2zM10 18h2v1h-2zM13 18h3v1h-3zM17 18h1v1h-1zM19 18h3v1h-3zM24 18h1v1h-1zM26 18h2v1h-2zM29 18h2v1h-2zM34 18h1v1h-1zM2 19h1v1h-1zM4 19h3v1h-3zM10 19h1v1h-1zM13 19h1v1h-1zM15 19h2v1h-2zM18 19h1v1h-1zM20 19h2v1h-2zM23 19h3v1h-3zM28 19h2v1h-2zM31 19h4v1h-4zM3 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM15 20h3v1h-3zM20 20h1v1h-1zM28 20h3v1h-3zM32 20h2v1h-2zM3 21h3v1h-3zM9 21h1v1h-1zM11 21h2v1h-2zM14 21h1v1h-1zM17 21h2v1h-2zM20 21h5v1h-5zM26 21h1v1h-1zM29 21h4v1h-4zM3 22h4v1h-4zM8 22h1v1h-1zM12 22h2v1h-2zM17 22h5v1h-5zM24 22h1v1h-1zM29 22h3v1h-3zM33 22h2v1h-2zM2 23h2v1h-2zM6 23h2v1h-2zM9 23h2v1h-2zM12 23h1v1h-1zM18 23h2v1h-2zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h2v1h-2zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM11 24h2v1h-2zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM26 24h1v1h-1zM29 24h1v1h-1zM32 24h2v1h-2zM2 25h1v1h-1zM4 25h1v1h-1zM7 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM17 25h1v1h-1zM22 25h2v1h-2zM25 25h2v1h-2zM28 25h1v1h-1zM31 25h3v1h-3zM2 26h1v1h-1zM5 26h2v1h-2zM8 26h2v1h-2zM11 26h1v1h-1zM14 26h2v1h-2zM18 26h2v1h-2zM24 26h1v1h-1zM26 26h5v1h-5zM33 26h2v1h-2zM10 27h2v1h-2zM13 27h3v1h-3zM18 27h1v1h-1zM20 27h4v1h-4zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h7v1h-7zM13 28h1v1h-1zM15 28h6v1h-6zM22 28h2v1h-2zM25 28h2v1h-2zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h2v1h-2zM16 29h2v1h-2zM23 29h4v1h-4zM30 29h4v1h-4zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM10 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM19 30h2v1h-2zM24 30h1v1h-1zM26 30h6v1h-6zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h3v1h-3zM14 31h2v1h-2zM18 31h5v1h-5zM26 31h2v1h-2zM30 31h1v1h-1zM32 31h3v1h-3zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h2v1h-2zM14 32h1v1h-1zM17 32h1v1h-1zM22 32h4v1h-4zM28 32h2v1h-2zM31 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM18 33h1v1h-1zM21 33h5v1h-5zM27 33h2v1h-2zM30 33h3v1h-3zM2 34h7v1h-7zM10 34h2v1h-2zM14 34h1v1h-1zM16 34h1v1h-1zM19 34h1v1h-1zM24 34h1v1h-1zM26 34h4v1h-4zM31 34h1v1h-1zM33 34h1v1h-1z"/></svg>
+    <figcaption>blakefarman.phd/materials/latech/2443/sage/day03.html</figcaption>
+  </figure>
+</header>
+<nav>
+  <a href="#extrema">14.7 Local extrema</a>
+  <a href="#absolute">14.7 Absolute extrema</a>
+  <a href="#lagrange">14.8 Lagrange multipliers</a>
+  <a href="#two">14.8 Two constraints</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="extrema">14.7 Maximum and Minimum Values</h2>
+
+<h3>A local minimum: f(x,y) = x<sup>2</sup> + y<sup>2</sup> &minus; 2x &minus; 6y + 14</h3>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x^2 + y^2 - 2*x - 6*y + 14
+a, b = 1, 3                        # the critical point
+c = f(x=a, y=b)
+
+S = plot3d(f, (x, a-2, a+2), (y, b-2, b+2), color='lightblue', opacity=0.85)
+T = plot3d(c, (x, a-2, a+2), (y, b-2, b+2), color='orange', opacity=0.4)   # tangent plane
+P = point3d((a, b, c), size=25, color='red')
+show(S + T + P)
+</script></div>
+
+<h3>A saddle point: f(x,y) = y<sup>2</sup> &minus; x<sup>2</sup></h3>
+<div class="sage"><script type="text/x-sage">
+x, y, t = var('x y t')
+f = y^2 - x^2
+
+S = plot3d(f, (x, -2, 2), (y, -2, 2), color='lightblue', opacity=0.85)
+T = plot3d(0, (x, -2, 2), (y, -2, 2), color='orange', opacity=0.4)         # tangent plane
+P = point3d((0, 0, 0), size=25, color='red')
+# the traces over the x-axis and over the y-axis
+Cx = parametric_plot3d((t, 0, f(x=t, y=0)), (t, -2, 2), color='blue', thickness=6)
+Cy = parametric_plot3d((0, t, f(x=0, y=t)), (t, -2, 2), color='green', thickness=6)
+show(S + T + P + Cx + Cy)
+</script></div>
+
+<h3>Second Derivatives Test: f(x,y) = x<sup>4</sup> + y<sup>4</sup> &minus; 4xy + 1</h3>
+<p>The graph, with the critical points in red.</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x^4 + y^4 - 4*x*y + 1
+crit = [(0, 0), (1, 1), (-1, -1)]
+
+# the graph is cut off at height 5 so that the critical points stay visible
+S = plot3d(min_symbolic(f, 5), (x, -1.6, 1.6), (y, -1.6, 1.6), color='lightblue',
+           opacity=0.85, plot_points=80, aspect_ratio=(1, 1, 0.5))
+P = sum(point3d((a, b, f(x=a, y=b)), size=25, color='red') for a, b in crit)
+show(S + P)
+</script></div>
+
+<p>The level curves. The curve f = 1 through the saddle point is drawn in red.</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x^4 + y^4 - 4*x*y + 1
+crit = [(0, 0), (1, 1), (-1, -1)]
+R = ((x, -1.6, 1.6), (y, -1.6, 1.6))
+
+C = contour_plot(f, *R, contours=[-0.5, 0, 0.5, 1.5, 3, 6], fill=False,
+                 labels=True, label_inline=True, label_fontsize=12,
+                 cmap='winter', plot_points=200)
+C1 = implicit_plot(f == 1, *R, color='red', linewidth=2, plot_points=300)
+P = points(crit, color='red', size=50, zorder=5)
+show(C + C1 + P, aspect_ratio=1, figsize=7)
+</script></div>
+
+<p>The test at each critical point.</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x^4 + y^4 - 4*x*y + 1
+crit = [(0, 0), (1, 1), (-1, -1)]
+
+fxx, fxy, fyy = f.diff(x, x), f.diff(x, y), f.diff(y, y)
+D = (fxx*fyy - fxy^2).expand()
+print("D(x,y) =", D)
+rows = [["point", "f", "f_xx", "D"]]
+for a, b in crit:
+    rows.append([(a, b), f(x=a, y=b), fxx(x=a, y=b), D(x=a, y=b)])
+show(table(rows, header_row=True, frame=True))
+</script></div>
+
+<h3>Five critical points: f(x,y) = 10x<sup>2</sup>y &minus; 5x<sup>2</sup> &minus; 4y<sup>2</sup> &minus; x<sup>4</sup> &minus; 2y<sup>4</sup></h3>
+<p>The critical points are found numerically, and then the test is applied.</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = 10*x^2*y - 5*x^2 - 4*y^2 - x^4 - 2*y^4
+
+# x = 0 forces y = 0.  Otherwise x^2 = 5y - 5/2, where 4y^3 - 21y + 12.5 = 0.
+crit = [(0, 0)]
+for yr, mult in (4*y^3 - 21*y + 12.5).roots(ring=RR):
+    if 5*yr - 2.5 > 0:
+        xr = sqrt(5*yr - 2.5)
+        crit += [(xr, yr), (-xr, yr)]
+
+fxx, fxy, fyy = f.diff(x, x), f.diff(x, y), f.diff(y, y)
+D = fxx*fyy - fxy^2
+rows = [["point", "f", "f_xx", "D"]]
+for a, b in crit:
+    rows.append([(round(a, 4), round(b, 4)), round(f(x=a, y=b), 2),
+                 round(fxx(x=a, y=b), 2), round(D(x=a, y=b), 1)])
+show(table(rows, header_row=True, frame=True))
+</script></div>
+
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = 10*x^2*y - 5*x^2 - 4*y^2 - x^4 - 2*y^4
+crit = [(0, 0), (2.6442, 1.8984), (-2.6442, 1.8984), (0.8567, 0.6468), (-0.8567, 0.6468)]
+R = ((x, -3.2, 3.2), (y, -1, 2.6))
+
+# the graph is cut off at height -12 so that the critical points stay visible
+S = plot3d(max_symbolic(f, -12), *R, color='lightblue', opacity=0.85, plot_points=100,
+           aspect_ratio=(1, 1, 0.2))
+P = sum(point3d((a, b, f(x=a, y=b)), size=25, color='red') for a, b in crit)
+show(S + P)
+
+C = contour_plot(f, *R, contours=[-30, -20, -10, -5, -3, -1.48, -1, -0.5, 0.5, 2, 4, 6, 8],
+                 fill=False, cmap='winter', plot_points=250)
+show(C + points(crit, color='red', size=50, zorder=5), aspect_ratio=1, figsize=8)
+</script></div>
+
+<!-- ============================================================ -->
+<h2 id="absolute">14.7 Absolute Maximum and Minimum Values</h2>
+
+<h3>f(x,y) = x<sup>2</sup> &minus; 2xy + 2y on the rectangle 0 &le; x &le; 3, 0 &le; y &le; 2</h3>
+<p>The graph over the rectangle, with the graph over each side of the boundary drawn as a thick curve.</p>
+<div class="sage"><script type="text/x-sage">
+x, y, t = var('x y t')
+f = x^2 - 2*x*y + 2*y
+
+def lift(xt, yt, t0, t1, color):
+    """The curve on the graph of f lying over the plane curve (xt, yt)."""
+    return parametric_plot3d((xt, yt, f(x=xt, y=yt)), (t, t0, t1), color=color, thickness=7)
+
+S = plot3d(f, (x, 0, 3), (y, 0, 2), color='lightblue', opacity=0.8,
+           aspect_ratio=(1, 1, 0.3))
+B = (lift(t, 0, 0, 3, 'blue')        # L1: y = 0
+     + lift(3, t, 0, 2, 'green')     # L2: x = 3
+     + lift(t, 2, 0, 3, 'purple')    # L3: y = 2
+     + lift(0, t, 0, 2, 'orange'))   # L4: x = 0
+crit = point3d((1, 1, f(x=1, y=1)), size=25, color='black')
+hi = point3d((3, 0, 9), size=30, color='red')
+lo = point3d([(0, 0, 0), (2, 2, 0)], size=30, color='red')
+show(S + B + crit + hi + lo)
+</script></div>
+
+<h3>f(x,y) = x<sup>2</sup> + y<sup>2</sup> &minus; 2x on the triangle with vertices (2,0), (0,2), (0,&minus;2)</h3>
+<div class="sage"><script type="text/x-sage">
+x, y, t, s = var('x y t s')
+f = x^2 + y^2 - 2*x
+
+def lift(xt, yt, t0, t1, color):
+    return parametric_plot3d((xt, yt, f(x=xt, y=yt)), (t, t0, t1), color=color, thickness=7)
+
+# the triangle is 0 <= x <= 2, |y| <= 2 - x.  Parametrize it by x = s, y = t(2 - s).
+S = parametric_plot3d((s, t*(2 - s), f(x=s, y=t*(2 - s))), (s, 0, 2), (t, -1, 1),
+                      color='lightblue', opacity=0.8)
+B = (lift(0, t, -2, 2, 'blue')          # left side x = 0
+     + lift(t, 2 - t, 0, 2, 'green')    # upper side y = 2 - x
+     + lift(t, t - 2, 0, 2, 'purple'))  # lower side y = x - 2
+lo = point3d((1, 0, -1), size=30, color='red')
+hi = point3d([(0, 2, 4), (0, -2, 4)], size=30, color='red')
+side = point3d([(3/2, 1/2, -1/2), (3/2, -1/2, -1/2), (0, 0, 0)], size=25, color='black')
+show(S + B + lo + hi + side)
+</script></div>
+
+<!-- ============================================================ -->
+<h2 id="lagrange">14.8 Lagrange Multipliers</h2>
+
+<h3>f(x,y) = x<sup>2</sup> + 2y<sup>2</sup> on the circle x<sup>2</sup> + y<sup>2</sup> = 1</h3>
+<p>
+  Move the level c.
+  The level curve f = c (blue) meets the constraint (red) for c between the minimum and the maximum, and it is tangent to the constraint at the extreme values.
+</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x^2 + 2*y^2
+g = x^2 + y^2
+k = 1
+R = ((x, -1.8, 1.8), (y, -1.8, 1.8))
+
+@interact
+def _(c=slider(0.25, 3, 0.05, default=0.5, label='c')):
+    bg = contour_plot(f, *R, contours=[0.5, 1, 1.5, 2, 2.5, 3], fill=False,
+                      cmap='Greys_r', linestyles='dotted')
+    con = implicit_plot(g == k, *R, color='red', linewidth=2.5)
+    lev = implicit_plot(f == c, *R, color='blue', linewidth=2.5, plot_points=200)
+    show(bg + con + lev, aspect_ratio=1, figsize=7, title="f = %.2f" % c)
+</script></div>
+
+<p>
+  Move a point around the constraint.
+  The arrows show the directions of &nabla;f (blue) and &nabla;g (red), and the blue curve is the level curve of f through the point.
+  The gradients are parallel exactly where the level curve is tangent to the constraint.
+</p>
+<div class="sage"><script type="text/x-sage">
+x, y, t = var('x y t')
+f = x^2 + 2*y^2
+g = x^2 + y^2
+k = 1
+r = (cos(t), sin(t))               # a parametrization of g = k
+R = ((x, -2.2, 2.2), (y, -2.2, 2.2))
+
+gradf, gradg = f.gradient([x, y]), g.gradient([x, y])
+
+@interact
+def _(deg=slider(0, 360, 5, default=40, label='angle (degrees)')):
+    a, b = [N(w(t=deg*pi/180)) for w in r]
+    p = vector([a, b])
+    vf = vector([N(w(x=a, y=b)) for w in gradf])
+    vg = vector([N(w(x=a, y=b)) for w in gradg])
+    c = N(f(x=a, y=b))
+    con = implicit_plot(g == k, *R, color='red', linewidth=2)
+    lev = implicit_plot(f == c, *R, color='blue', linewidth=1.5, plot_points=200)
+    # only the directions are shown: grad f has length 1 and grad g has length 0.6
+    arrows = (arrow(p, p + vf/vf.norm(), color='blue', width=3)
+              + arrow(p, p + 0.6*vg/vg.norm(), color='red', width=3))
+    pt = point(p, color='black', size=60, zorder=5)
+    show(con + lev + arrows + pt, aspect_ratio=1, figsize=7,
+         title="f = %.3f at (%.3f, %.3f)" % (c, a, b))
+</script></div>
+
+<p>
+  The same problem in three dimensions.
+  The red curve is the part of the graph of f that lies over the circle, and the constrained extrema are its highest and lowest points.
+  The lowest point of the whole surface over the disk is at the origin.
+</p>
+<div class="sage"><script type="text/x-sage">
+x, y, t, s = var('x y t s')
+f = x^2 + 2*y^2
+r = (cos(t), sin(t))               # the constraint curve
+
+# the graph over the disk, in polar coordinates
+S = parametric_plot3d((s*cos(t), s*sin(t), f(x=s*cos(t), y=s*sin(t))),
+                      (s, 0, 1.3), (t, 0, 2*pi), color='lightblue', opacity=0.6)
+base = parametric_plot3d((r[0], r[1], 0), (t, 0, 2*pi), color='grey', thickness=4)
+curve = parametric_plot3d((r[0], r[1], f(x=r[0], y=r[1])), (t, 0, 2*pi),
+                          color='red', thickness=7)
+hi = point3d([(0, 1, 2), (0, -1, 2)], size=30, color='black')
+lo = point3d([(1, 0, 1), (-1, 0, 1)], size=30, color='green')
+show(S + base + curve + hi + lo)
+</script></div>
+
+<p>The height of the red curve as a function of the angle.</p>
+<div class="sage"><script type="text/x-sage">
+x, y, t = var('x y t')
+f = x^2 + 2*y^2
+r = (cos(t), sin(t))
+show(plot(f(x=r[0], y=r[1]), (t, 0, 2*pi), thickness=2, color='red',
+          axes_labels=['$t$', '$f$'], ymin=0, figsize=(8, 4)))
+</script></div>
+
+<h3>f(x,y) = xy on the ellipse 4x<sup>2</sup> + y<sup>2</sup> = 8</h3>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x*y
+g = 4*x^2 + y^2
+k = 8
+R = ((x, -3.5, 3.5), (y, -3.5, 3.5))
+
+@interact
+def _(c=slider(-3, 3, 0.1, default=0.5, label='c')):
+    bg = contour_plot(f, *R, contours=[-3, -2, -1, 0, 1, 2, 3], fill=False,
+                      cmap='Greys_r', linestyles='dotted')
+    con = implicit_plot(g == k, *R, color='red', linewidth=2.5)
+    lev = implicit_plot(f == c, *R, color='blue', linewidth=2.5, plot_points=200)
+    show(bg + con + lev, aspect_ratio=1, figsize=7, title="f = %.2f" % c)
+</script></div>
+
+<div class="sage"><script type="text/x-sage">
+x, y, t = var('x y t')
+f = x*y
+g = 4*x^2 + y^2
+k = 8
+r = (sqrt(2)*cos(t), sqrt(8)*sin(t))   # a parametrization of g = k
+R = ((x, -4, 4), (y, -4, 4))
+
+gradf, gradg = f.gradient([x, y]), g.gradient([x, y])
+
+@interact
+def _(deg=slider(0, 360, 5, default=20, label='angle (degrees)')):
+    a, b = [N(w(t=deg*pi/180)) for w in r]
+    p = vector([a, b])
+    vf = vector([N(w(x=a, y=b)) for w in gradf])
+    vg = vector([N(w(x=a, y=b)) for w in gradg])
+    c = N(f(x=a, y=b))
+    con = implicit_plot(g == k, *R, color='red', linewidth=2)
+    lev = implicit_plot(f == c, *R, color='blue', linewidth=1.5, plot_points=200)
+    # only the directions are shown: grad f has length 1 and grad g has length 0.6
+    arrows = (arrow(p, p + vf/vf.norm(), color='blue', width=3)
+              + arrow(p, p + 0.6*vg/vg.norm(), color='red', width=3))
+    pt = point(p, color='black', size=60, zorder=5)
+    show(con + lev + arrows + pt, aspect_ratio=1, figsize=7,
+         title="f = %.3f at (%.3f, %.3f)" % (c, a, b))
+</script></div>
+
+<h3>The points on the sphere x<sup>2</sup> + y<sup>2</sup> + z<sup>2</sup> = 4 closest to and farthest from (3, 1, &minus;1)</h3>
+<p>
+  Move the squared distance d<sup>2</sup>.
+  The level surface of f is a sphere centered at (3, 1, &minus;1), and it is tangent to the constraint sphere at the closest point (d<sup>2</sup> &asymp; 1.73) and at the farthest point (d<sup>2</sup> &asymp; 28.27).
+</p>
+<div class="sage"><script type="text/x-sage">
+Q = vector([3, 1, -1])
+Pplus = 2*Q/Q.norm()               # closest point
+Pminus = -Pplus                    # farthest point
+
+@interact
+def _(d2=slider(0.5, 30, 0.5, default=6, label='d^2')):
+    con = sphere((0, 0, 0), 2, color='red', opacity=0.5)
+    lev = sphere(tuple(Q), sqrt(d2), color='lightblue', opacity=0.3)
+    pts = (point3d(tuple(Q), size=25, color='black')
+           + point3d(tuple(Pplus), size=30, color='green')
+           + point3d(tuple(Pminus), size=30, color='blue'))
+    axis = line3d([tuple(Q), tuple(Pminus)], color='black', thickness=3)
+    show(con + lev + pts + axis, frame=False)
+</script></div>
+
+<!-- ============================================================ -->
+<h2 id="two">14.8 Two Constraints</h2>
+
+<h3>f(x,y,z) = x + 2y + 3z on the intersection of the plane x &minus; y + z = 1 and the cylinder x<sup>2</sup> + y<sup>2</sup> = 1</h3>
+<p>
+  The level surfaces of f are parallel planes.
+  Move the level c until the plane f = c (blue) just touches the curve of intersection (black).
+  The extreme values are 3 &plusmn; &radic;29, which are approximately 8.385 and &minus;2.385.
+</p>
+<div class="sage"><script type="text/x-sage">
+x, y, u, v, t = var('x y u v t')
+
+cyl = parametric_plot3d((cos(u), sin(u), v), (u, 0, 2*pi), (v, -1.5, 3.5),
+                        color='red', opacity=0.3)
+pl = plot3d(1 - x + y, (x, -1.6, 1.6), (y, -1.6, 1.6), color='orange', opacity=0.3)
+curve = parametric_plot3d((cos(t), sin(t), 1 - cos(t) + sin(t)), (t, 0, 2*pi),
+                          color='black', thickness=7)
+s = sqrt(29.0)
+hi = point3d((-2/s, 5/s, 1 + 7/s), size=30, color='green')
+lo = point3d((2/s, -5/s, 1 - 7/s), size=30, color='purple')
+
+@interact
+def _(c=slider(-4, 10, 0.25, default=3, label='c')):
+    lev = plot3d((c - x - 2*y)/3, (x, -1.6, 1.6), (y, -1.6, 1.6),
+                 color='blue', opacity=0.4)
+    show(cyl + pl + curve + hi + lo + lev, aspect_ratio=1)
+</script></div>
+
+<p>The value of f along the curve of intersection, as a function of the angle around the cylinder.</p>
+<div class="sage"><script type="text/x-sage">
+t = var('t')
+X, Y, Z = cos(t), sin(t), 1 - cos(t) + sin(t)
+h = X + 2*Y + 3*Z
+show(plot(h, (t, 0, 2*pi), thickness=2, axes_labels=['$t$', '$f$'], figsize=(8, 4))
+     + line([(0, 3 + sqrt(29.0)), (2*pi, 3 + sqrt(29.0))], color='green', linestyle='--')
+     + line([(0, 3 - sqrt(29.0)), (2*pi, 3 - sqrt(29.0))], color='purple', linestyle='--'))
+</script></div>
+
+</body>
+</html>
