@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math 2443 Notes, Day 05</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="ink.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="ink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\begin{align*}', right: '\\end{align*}', display: true }
+        ],
+        // The macros from style.sty and the day's preamble.
+        macros: {
+          "\\R": "\\mathbb{R}",
+          "\\abs": "\\left|#1\\right|",
+          "\\dif": "\\mathop{}\\!{d}",
+          "\\zero": "\\mathbf{0}"
+        },
+        ignoredClasses: ['sage', 'sagecell']
+      });
+    });
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>Math 2443 Notes, Day 05</h1>
+  <p class="lede">January 5, 2027.</p>
+</header>
+<nav>
+  <a href="#h1">16.1 Vector Fields</a>
+  <a href="#h2">16.2 Line Integrals</a>
+  <a href="#h3" class="sub">Line integrals with respect to arc length (plane)</a>
+  <a href="#h4" class="sub">Mass and center of mass</a>
+  <a href="#h5" class="sub">Line integrals with respect to \(x\) and \(y\)</a>
+  <a href="#h6" class="sub">Line integrals in space</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="h1">16.1 Vector Fields</h2>
+<div class="box" id="st-16-1-1">
+  <p><span class="name">Definition 16.1.1</span><span class="title">(Vector field on \(\R^2\))</span> Let \(D\subseteq\R^2\) be a plane region. A <em>vector field on \(\R^2\)</em> is a function \(\mathbf{F}\) that assigns to each point \((x,y)\) of \(D\) a two-dimensional vector \(\mathbf{F}(x,y)\). In terms of its <em>component functions</em> \(P\) and \(Q\) (scalar fields),
+  \[\mathbf{F}(x,y) = P(x,y)\,\mathbf{i} + Q(x,y)\,\mathbf{j} = \langle P(x,y), Q(x,y)\rangle.\]</p>
+</div>
+<div class="box" id="st-16-1-2">
+  <p><span class="name">Definition 16.1.2</span><span class="title">(Vector field on \(\R^3\))</span> Let \(E\subseteq\R^3\) be a solid region. A <em>vector field on \(\R^3\)</em> is a function \(\mathbf{F}\) assigning to each point \((x,y,z)\) of \(E\) a three-dimensional vector
+  \[\mathbf{F}(x,y,z) = P(x,y,z)\,\mathbf{i} + Q(x,y,z)\,\mathbf{j} + R(x,y,z)\,\mathbf{k}.\]
+  The field \(\mathbf{F}\) is <em>continuous</em> exactly when \(P\), \(Q\), and \(R\) are continuous. We often write \(\mathbf{F}(\mathbf{x})\) with \(\mathbf{x}=\langle x,y,z\rangle\).</p>
+</div>
+<div class="remark" id="r1">
+  <p><span class="label">Remark.</span> To picture a field, draw the arrow representing \(\mathbf{F}(x,y)\) with its tail at \((x,y)\), for a sample of points. Vector fields model velocities (wind, ocean currents, fluid flow) and forces (gravity, electricity).</p>
+</div>
+<div class="statement" id="ex-16-1-3">
+  <p><span class="label">Example 16.1.3</span> Describe the vector field \(\mathbf{F}(x,y) = -y\,\mathbf{i} + x\,\mathbf{j}\).</p>
+</div>
+<div class="pad" id="ex-16-1-3-pad"></div>
+<details class="sol" id="ex-16-1-3-sol">
+  <summary>Solution</summary>
+  <p>Tabulate some values:
+  \[
+  \begin{array}{c|cccccc}
+    (x,y) &amp; (1,0) &amp; (0,1) &amp; (-1,0) &amp; (0,-1) &amp; (2,2) &amp; (-2,2)\\\hline
+    \mathbf{F}(x,y) &amp; \langle 0,1\rangle &amp; \langle -1,0\rangle &amp; \langle 0,-1\rangle &amp; \langle 1,0\rangle &amp; \langle -2,2\rangle &amp; \langle -2,-2\rangle
+  \end{array}
+  \]
+  and draw each arrow at its point (Figure&nbsp;1). The arrows seem to circle the origin counterclockwise. To confirm, let \(\mathbf{x}=\langle x,y\rangle\). Then
+  \[\mathbf{x}\cdot\mathbf{F}(\mathbf{x}) = -xy + yx = 0,\]
+  so \(\mathbf{F}\) is perpendicular to the position vector, hence tangent to the circle of radius \(\abs{\mathbf{x}}\) about the origin. Moreover
+  \[\abs{\mathbf{F}(x,y)} = \sqrt{y^2+x^2} = \abs{\mathbf{x}},\]
+  so the length of the arrow equals the radius of that circle: the field is zero at the origin and grows linearly with distance.</p>
+</details>
+<div class="fig" id="fig-1">
+  <div class="fig-row"><img src="fig/day05/field-rotation.svg" alt="The field \mathbfF(x,y)=\langle -y,x\rangle (arrows scaled to fit)." style="width: 45%"></div>
+  <p class="figcap"><b>Figure 1.</b> The field \(\mathbf{F}(x,y)=\langle -y,x\rangle\) (arrows scaled to fit).</p>
+</div>
+<div class="statement" id="ex-16-1-4">
+  <p><span class="label">Example 16.1.4</span> Sketch the vector field \(\mathbf{F}(x,y,z)=z\,\mathbf{k}\) on \(\R^3\).</p>
+</div>
+<div class="pad" id="ex-16-1-4-pad"></div>
+<details class="sol" id="ex-16-1-4-sol">
+  <summary>Solution</summary>
+  <p>Every vector is vertical. Above the \(xy\)-plane (\(z&gt;0\)) it points up, below the plane (\(z&lt;0\)) it points down, and its length \(\abs{z}\) grows with the distance from the \(xy\)-plane; on the plane itself \(\mathbf{F}=\zero\).</p>
+</details>
+<div class="statement" id="ex-16-1-5">
+  <p><span class="label">Example 16.1.5</span><span class="title">(Gravitational and electric fields)</span> Put a mass \(M\) at the origin. By Newton's law of gravitation, the force on a mass \(m\) at \(\mathbf{x}=\langle x,y,z\rangle\) has magnitude \(mMG/\abs{\mathbf{x}}^2\) and points toward the origin, that is, in the direction of \(-\mathbf{x}/\abs{\mathbf{x}}\). Hence the <em>gravitational field</em> is
+  \[\mathbf{F}(\mathbf{x}) = -\frac{mMG}{\abs{\mathbf{x}}^3}\,\mathbf{x} = \left\langle \frac{-mMGx}{(x^2+y^2+z^2)^{3/2}}, \frac{-mMGy}{(x^2+y^2+z^2)^{3/2}}, \frac{-mMGz}{(x^2+y^2+z^2)^{3/2}}\right\rangle.\]
+  Similarly, by Coulomb's law a charge \(Q\) at the origin exerts on a charge \(q\) at \(\mathbf{x}\) the force \(\mathbf{F}(\mathbf{x}) = \dfrac{\varepsilon qQ}{\abs{\mathbf{x}}^3}\mathbf{x}\), where \(\varepsilon\) is a constant; it is repulsive if \(qQ&gt;0\) and attractive if \(qQ&lt;0\). The <em>electric field</em> of \(Q\) is the force per unit charge, \(\mathbf{E}(\mathbf{x}) = \dfrac1q\mathbf{F}(\mathbf{x}) = \dfrac{\varepsilon Q}{\abs{\mathbf{x}}^3}\mathbf{x}\). Both are <em>inverse square</em> force fields.</p>
+</div>
+<div class="pad" id="ex-16-1-5-pad"></div>
+<div class="box" id="st-16-1-6">
+  <p><span class="name">Definition 16.1.6</span><span class="title">(Gradient vector field)</span> If \(f\) is a differentiable scalar function, its gradient \(\nabla f\) is a vector field, the <em>gradient vector field</em> of \(f\):
+  \[\nabla f(x,y) = f_x(x,y)\,\mathbf{i} + f_y(x,y)\,\mathbf{j},\qquad \nabla f(x,y,z) = f_x\,\mathbf{i} + f_y\,\mathbf{j} + f_z\,\mathbf{k}.\]</p>
+</div>
+<div class="box" id="st-16-1-7">
+  <p><span class="name">Definition 16.1.7</span><span class="title">(Conservative field, potential function)</span> A vector field \(\mathbf{F}\) is <em>conservative</em> if \(\mathbf{F}=\nabla f\) for some scalar function \(f\). Such an \(f\) is called a <em>potential function</em> for \(\mathbf{F}\).</p>
+</div>
+<div class="remark" id="r2">
+  <p><span class="label">Remark.</span> Not every field is conservative, but many fields in physics are. Tests for conservativeness come in Sections 16.3 and 16.5.</p>
+</div>
+<div class="statement" id="ex-16-1-8">
+  <p><span class="label">Example 16.1.8</span> Find the gradient vector field of \(f(x,y)=x^2y-y^3\) and describe its relation to the level curves of \(f\).</p>
+</div>
+<div class="pad" id="ex-16-1-8-pad"></div>
+<details class="sol" id="ex-16-1-8-sol">
+  <summary>Solution</summary>
+  <p>\[\nabla f(x,y) = \frac{\partial f}{\partial x}\mathbf{i} + \frac{\partial f}{\partial y}\mathbf{j} = 2xy\,\mathbf{i} + (x^2-3y^2)\,\mathbf{j}.\]
+  Figure&nbsp;2 shows the level curves of \(f\) with the gradient field. The gradient is perpendicular to each level curve (Section 14.6) and points in the direction of fastest increase. It is long where level curves crowd together (steep graph) and short where they are far apart, since \(\abs{\nabla f}\) is the maximal directional derivative. It vanishes at the origin, where several level curves cross.</p>
+</details>
+<div class="fig" id="fig-2">
+  <div class="fig-row"><img src="fig/day05/gradient-field.svg" alt="Level curves f=0,\pm2,\pm4 of f=x^2y-y^3 with its gradient field (lengths compressed so that short vectors remain visible)." style="width: 45%"></div>
+  <p class="figcap"><b>Figure 2.</b> Level curves \(f=0,\pm2,\pm4\) of \(f=x^2y-y^3\) with its gradient field (lengths compressed so that short vectors remain visible).</p>
+</div>
+<div class="statement" id="ex-16-1-9">
+  <p><span class="label">Example 16.1.9</span> Show that the gravitational field is conservative, and find the gradient field of \(g(x,y,z)=\sqrt{x^2+y^2+z^2}\).</p>
+</div>
+<div class="pad" id="ex-16-1-9-pad"></div>
+<details class="sol" id="ex-16-1-9-sol">
+  <summary>Solution</summary>
+  <p>Let \(f(x,y,z) = \dfrac{mMG}{\sqrt{x^2+y^2+z^2}}\). Then
+  \[f_x = mMG\cdot\left(-\tfrac12\right)(x^2+y^2+z^2)^{-3/2}\cdot 2x = \frac{-mMGx}{(x^2+y^2+z^2)^{3/2}},\]
+  and likewise for \(f_y\), \(f_z\). Thus \(\nabla f=\mathbf{F}\), so \(f\) is a potential function. For \(g\),
+  \[\nabla g = \left\langle \frac{x}{\sqrt{x^2+y^2+z^2}}, \frac{y}{\sqrt{x^2+y^2+z^2}}, \frac{z}{\sqrt{x^2+y^2+z^2}}\right\rangle = \frac{\mathbf{x}}{\abs{\mathbf{x}}},\]
+  the unit vector field pointing radially outward (for \(\mathbf{x}\ne\zero\)).</p>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="h2">16.2 Line Integrals</h2>
+<h3 id="h3">Line integrals with respect to arc length (plane)</h3>
+<div class="para" id="p1">
+  <p>Let \(C\) be a plane curve with parametric equations
+\[x=x(t),\quad y=y(t),\quad a\le t\le b,\]
+or \(\mathbf{r}(t)=x(t)\,\mathbf{i}+y(t)\,\mathbf{j}\). We assume \(C\) is <em>smooth</em>: \(\mathbf{r}'\) is continuous and \(\mathbf{r}'(t)\ne\zero\). Divide \([a,b]\) into \(n\) equal subintervals; the corresponding points cut \(C\) into subarcs of lengths \(\Delta s_1,\dots,\Delta s_n\), and we choose a sample point \(P_i^*=(x_i^*,y_i^*)\) on the \(i\)th subarc.</p>
+</div>
+<div class="box" id="st-16-2-1">
+  <p><span class="name">Definition 16.2.1</span><span class="title">(Line integral with respect to arc length)</span> If \(f\) is defined on the smooth curve \(C\), the <em>line integral of \(f\) along \(C\)</em> is
+  \[\int_C f(x,y)\dif s = \lim_{n\to\infty}\sum_{i=1}^n f(x_i^*,y_i^*)\,\Delta s_i,\]
+  provided the limit exists.</p>
+</div>
+<div class="box" id="st-16-2-2">
+  <p><span class="name">Theorem 16.2.2</span><span class="title">(Evaluation formula)</span> If \(f\) is continuous on the smooth curve \(C\) given by \(x=x(t)\), \(y=y(t)\), \(a\le t\le b\), then the limit exists and
+  \[\int_C f(x,y)\dif s = \int_a^b f(x(t),y(t))\sqrt{\left(\frac{\dif x}{\dif t}\right)^2+\left(\frac{\dif y}{\dif t}\right)^2}\dif t = \int_a^b f(\mathbf{r}(t))\,\abs{\mathbf{r}'(t)}\dif t.\]</p>
+</div>
+<div class="remark" id="r3">
+  <p><span class="label">Remark.</span> To remember this: write everything in terms of \(t\), and use \(\dif s=\abs{\mathbf{r}'(t)}\dif t=\sqrt{(x')^2+(y')^2}\dif t\), the element of arc length. The value does not depend on the parametrization, provided \(C\) is traced exactly once as \(t\) goes from \(a\) to \(b\). If \(C\) is the segment from \((a,0)\) to \((b,0)\), we may use \(x\) as parameter and get the ordinary integral \(\int_a^b f(x,0)\dif x\). If \(f\ge0\), \(\int_C f\dif s\) is the area of the “curtain” standing on \(C\) with height \(f(x,y)\) above \((x,y)\). For \(f=1\), \(\int_C\dif s\) is the length of \(C\).</p>
+</div>
+<div class="box" id="st-16-2-3">
+  <p><span class="name">Definition 16.2.3</span><span class="title">(Piecewise-smooth curve)</span> A curve \(C\) is <em>piecewise smooth</em> if it is a union of finitely many smooth curves \(C_1,\dots,C_n\) in which the initial point of \(C_{i+1}\) is the terminal point of \(C_i\). Then
+  \[\int_C f(x,y)\dif s = \int_{C_1} f\dif s+\int_{C_2} f\dif s+\cdots+\int_{C_n} f\dif s.\]</p>
+</div>
+<div class="statement" id="ex-16-2-4">
+  <p><span class="label">Example 16.2.4</span> Evaluate \(\displaystyle\int_C (2+x^2y)\dif s\), where \(C\) is the upper half of the unit circle \(x^2+y^2=1\).</p>
+</div>
+<div class="pad" id="ex-16-2-4-pad"></div>
+<details class="sol" id="ex-16-2-4-sol">
+  <summary>Solution</summary>
+  <p>Parametrize \(C\) by \(x=\cos t\), \(y=\sin t\), \(0\le t\le\pi\) (Figure&nbsp;3). Then \(\dif s=\sqrt{\sin^2t+\cos^2t}\dif t=\dif t\), and
+  \[\int_C(2+x^2y)\dif s = \int_0^\pi (2+\cos^2t\sin t)\dif t = \left[2t-\frac{\cos^3t}{3}\right]_0^\pi = 2\pi+\frac23.\]</p>
+</details>
+<div class="statement" id="ex-16-2-5">
+  <p><span class="label">Example 16.2.5</span> Evaluate \(\displaystyle\int_C xy\dif s\), where \(C\) is the line segment from \((0,0)\) to \((3,4)\).</p>
+</div>
+<div class="pad" id="ex-16-2-5-pad"></div>
+<details class="sol" id="ex-16-2-5-sol">
+  <summary>Solution</summary>
+  <p>Take \(x=3t\), \(y=4t\), \(0\le t\le1\). Then \(\dif s=\sqrt{9+16}\dif t=5\dif t\) (the length of the segment is 5), so
+  \[\int_C xy\dif s = \int_0^1 (3t)(4t)\cdot5\dif t = 60\int_0^1t^2\dif t = 20.\]</p>
+</details>
+<div class="statement" id="ex-16-2-6">
+  <p><span class="label">Example 16.2.6</span> Evaluate \(\displaystyle\int_C 2x\dif s\), where \(C\) consists of the arc \(C_1\) of the parabola \(y=x^2\) from \((0,0)\) to \((1,1)\), followed by the vertical segment \(C_2\) from \((1,1)\) to \((1,2)\).</p>
+</div>
+<div class="pad" id="ex-16-2-6-pad"></div>
+<details class="sol" id="ex-16-2-6-sol">
+  <summary>Solution</summary>
+  <p>See Figure&nbsp;4. On \(C_1\) use \(x\) as parameter: \(x=x\), \(y=x^2\), \(0\le x\le1\), so \(\dif s=\sqrt{1+4x^2}\dif x\) and
+  \[\int_{C_1}2x\dif s = \int_0^12x\sqrt{1+4x^2}\dif x = \left[\frac16(1+4x^2)^{3/2}\right]_0^1 = \frac{5\sqrt5-1}{6}.\]
+  On \(C_2\) use \(y\) as parameter: \(x=1\), \(y=y\), \(1\le y\le2\), so \(\dif s=\dif y\) and
+  \[\int_{C_2}2x\dif s = \int_1^2 2\dif y = 2.\]
+  Therefore \(\displaystyle\int_C2x\dif s = \frac{5\sqrt5-1}{6}+2 = \frac{5\sqrt5+11}{6}.\)</p>
+</details>
+<div class="fig" id="fig-3">
+  <div class="fig-row"><div class="fig-unit" style="flex-basis: 45%"><img src="fig/day05/semicircle.svg" alt="The upper semicircle, oriented counterclockwise, with the center of mass of Example~\refex:com marked." style="width: 100%"><p class="figcap"><b>Figure 3.</b> The upper semicircle, oriented counterclockwise, with the center of mass of Example&nbsp;16.2.7 marked.</p></div>
+    <div class="fig-unit" style="flex-basis: 45%"><img src="fig/day05/parabola-segment.svg" alt="The piecewise-smooth curve C=C_1\cup C_2." style="width: 100%"><p class="figcap"><b>Figure 4.</b> The piecewise-smooth curve \(C=C_1\cup C_2\).</p></div></div>
+</div>
+<h3 id="h4">Mass and center of mass</h3>
+<div class="para" id="p2">
+  <p>If \(\rho(x,y)\) is the linear density of a thin wire shaped like \(C\), the mass is
+\[m=\int_C\rho(x,y)\dif s,\]
+and the center of mass is \((\bar x,\bar y)\) with
+\[\bar x=\frac1m\int_Cx\,\rho(x,y)\dif s,\qquad \bar y=\frac1m\int_Cy\,\rho(x,y)\dif s.\]</p>
+</div>
+<div class="statement" id="ex-16-2-7">
+  <p><span class="label">Example 16.2.7</span> A wire has the shape of the semicircle \(x^2+y^2=1\), \(y\ge0\), and its linear density at a point is proportional to the distance from the line \(y=1\). Find its center of mass.</p>
+</div>
+<div class="pad" id="ex-16-2-7-pad"></div>
+<details class="sol" id="ex-16-2-7-sol">
+  <summary>Solution</summary>
+  <p>Then \(\rho=k(1-y)\) for a constant \(k\). With \(x=\cos t\), \(y=\sin t\), \(0\le t\le\pi\), \(\dif s=\dif t\). The mass is
+  \[m=\int_0^\pi k(1-\sin t)\dif t = k\bigl[t+\cos t\bigr]_0^\pi = k(\pi-2).\]
+  By symmetry about the \(y\)-axis, \(\bar x=0\). Next, using \(\int_0^\pi\sin^2t\dif t=\pi/2\),
+  \[\bar y=\frac{1}{k(\pi-2)}\int_0^\pi \sin t\cdot k(1-\sin t)\dif t = \frac{1}{\pi-2}\left(2-\frac\pi2\right) = \frac{4-\pi}{2(\pi-2)}\approx0.38.\]
+  The center of mass is \(\bigl(0,\tfrac{4-\pi}{2(\pi-2)}\bigr)\approx(0,0.38)\).</p>
+</details>
+<h3 id="h5">Line integrals with respect to \(x\) and \(y\)</h3>
+<div class="para" id="p3">
+  <p>Replacing \(\Delta s_i\) by \(\Delta x_i=x_i-x_{i-1}\) or \(\Delta y_i=y_i-y_{i-1}\) in the definition gives
+\[\int_Cf(x,y)\dif x=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*,y_i^*)\Delta x_i,\qquad \int_Cf(x,y)\dif y=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*,y_i^*)\Delta y_i,\]
+the <em>line integrals of \(f\) along \(C\) with respect to \(x\) and \(y\)</em>. For contrast, \(\int_C f\dif s\) is called the integral with respect to arc length.</p>
+</div>
+<div class="box" id="st-16-2-8">
+  <p><span class="name">Theorem 16.2.8</span><span class="title">(Evaluation formulas)</span> If \(C\) is given by \(x=x(t)\), \(y=y(t)\), \(a\le t\le b\), then
+  \[\int_Cf(x,y)\dif x = \int_a^bf(x(t),y(t))\,x'(t)\dif t,\qquad \int_Cf(x,y)\dif y = \int_a^bf(x(t),y(t))\,y'(t)\dif t.\]</p>
+</div>
+<div class="remark" id="r4">
+  <p><span class="label">Remark.</span> Express everything in terms of \(t\): \(x=x(t)\), \(y=y(t)\), \(\dif x=x'(t)\dif t\), \(\dif y=y'(t)\dif t\). The two kinds usually appear together, abbreviated
+  \[\int_CP(x,y)\dif x+\int_CQ(x,y)\dif y=\int_CP(x,y)\dif x+Q(x,y)\dif y.\]</p>
+</div>
+<div class="box" id="st-16-2-9">
+  <p><span class="name">Proposition 16.2.9</span><span class="title">(Line segment)</span> The segment from the point with position vector \(\mathbf{r}_0\) to the point with position vector \(\mathbf{r}_1\) is
+  \[\mathbf{r}(t)=(1-t)\,\mathbf{r}_0+t\,\mathbf{r}_1,\qquad 0\le t\le1.\]</p>
+</div>
+<div class="box" id="st-16-2-10">
+  <p><span class="name">Definition 16.2.10</span><span class="title">(Orientation)</span> A parametrization \(x=x(t)\), \(y=y(t)\), \(a\le t\le b\), determines an <em>orientation</em> of \(C\): the positive direction is that of increasing \(t\). The curve \(-C\) has the same points as \(C\) with the opposite orientation.</p>
+</div>
+<div class="box" id="st-16-2-11">
+  <p><span class="name">Proposition 16.2.11</span><span class="title">(Reversing orientation)</span> \begin{align*}
+    \int_{-C}f(x,y)\dif x&amp;=-\int_Cf(x,y)\dif x, &amp; \int_{-C}f(x,y)\dif y&amp;=-\int_Cf(x,y)\dif y,\\
+    \int_{-C}f(x,y)\dif s&amp;=\int_Cf(x,y)\dif s.
+  \end{align*}</p>
+</div>
+<div class="remark" id="r5">
+  <p><span class="label">Remark.</span> The difference: \(\Delta s_i&gt;0\) always, but \(\Delta x_i\) and \(\Delta y_i\) change sign when the direction is reversed.</p>
+</div>
+<div class="statement" id="ex-16-2-12">
+  <p><span class="label">Example 16.2.12</span> Evaluate \(\displaystyle\int_Cy^2\dif x+x\dif y\) for two paths \(C\) from \((-5,-3)\) to \((0,2)\) (Figure&nbsp;5):
+  (a) \(C=C_1\), the line segment; (b) \(C=C_2\), the arc of the parabola \(x=4-y^2\).</p>
+</div>
+<div class="pad" id="ex-16-2-12-pad"></div>
+<details class="sol" id="ex-16-2-12-sol">
+  <summary>Solution</summary>
+  <p>(a) By the segment formula, with \(\mathbf{r}_0=\langle-5,-3\rangle\), \(\mathbf{r}_1=\langle0,2\rangle\): \(x=5t-5\), \(y=5t-3\), \(0\le t\le1\), so \(\dif x=\dif y=5\dif t\) and
+  \begin{align*}\int_{C_1}y^2\dif x+x\dif y&amp;=\int_0^1\bigl[(5t-3)^2+(5t-5)\bigr]5\dif t \\&amp;= 5\int_0^1(25t^2-25t+4)\dif t = 5\left[\frac{25}{3}-\frac{25}{2}+4\right]=-\frac56.\end{align*}
+  (b) Use \(y\) as parameter: \(x=4-y^2\), \(y=y\), \(-3\le y\le2\), so \(\dif x=-2y\dif y\):
+  \[\int_{C_2}y^2\dif x+x\dif y=\int_{-3}^2\bigl[y^2(-2y)+(4-y^2)\bigr]\dif y=\left[-\frac{y^4}2-\frac{y^3}3+4y\right]_{-3}^2=\frac{245}{6}=40\tfrac56.\]
+  The two paths share endpoints but the integrals differ: in general a line integral depends on the path, not just the endpoints (Section 16.3 will explain when it does not). Also, for \(-C_1\), parametrized by \(x=-5t\), \(y=2-5t\), \(0\le t\le1\), one finds \(+\frac56\), the negative of (a).</p>
+</details>
+<div class="fig" id="fig-4">
+  <div class="fig-row"><img src="fig/day05/two-paths.svg" alt="Two paths from (-5,-3) to (0,2): the segment C_1 and the parabolic arc C_2." style="width: 45%"></div>
+  <p class="figcap"><b>Figure 5.</b> Two paths from \((-5,-3)\) to \((0,2)\): the segment \(C_1\) and the parabolic arc \(C_2\).</p>
+</div>
+<div class="statement" id="ex-16-2-13">
+  <p><span class="label">Example 16.2.13</span> Evaluate \(\displaystyle\int_C x\dif y-y\dif x\), where \(C\) is the unit circle traversed once counterclockwise.</p>
+</div>
+<div class="pad" id="ex-16-2-13-pad"></div>
+<details class="sol" id="ex-16-2-13-sol">
+  <summary>Solution</summary>
+  <p>Take \(x=\cos t\), \(y=\sin t\), \(0\le t\le2\pi\); then \(\dif x=-\sin t\dif t\), \(\dif y=\cos t\dif t\), and
+  \[\int_Cx\dif y-y\dif x=\int_0^{2\pi}(\cos^2t+\sin^2t)\dif t=2\pi.\]
+  Traversed clockwise the value would be \(-2\pi\).</p>
+</details>
+<h3 id="h6">Line integrals in space</h3>
+<div class="para" id="p4">
+  <p>Let \(C\) be a smooth space curve \(x=x(t)\), \(y=y(t)\), \(z=z(t)\), \(a\le t\le b\), i.e. \(\mathbf{r}(t)=x(t)\,\mathbf{i}+y(t)\,\mathbf{j}+z(t)\,\mathbf{k}\), and \(f\) continuous on a region containing \(C\).</p>
+</div>
+<div class="box" id="st-16-2-14">
+  <p><span class="name">Definition 16.2.14</span><span class="title">(Line integral in space)</span> \[\int_Cf(x,y,z)\dif s=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*,y_i^*,z_i^*)\Delta s_i,\qquad \int_Cf(x,y,z)\dif z=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*,y_i^*,z_i^*)\Delta z_i,\]
+  and similarly with respect to \(x\) and \(y\).</p>
+</div>
+<div class="box" id="st-16-2-15">
+  <p><span class="name">Theorem 16.2.15</span><span class="title">(Evaluation formulas in space)</span> \begin{align*}\int_Cf(x,y,z)\dif s&amp;=\int_a^bf(x(t),y(t),z(t))\sqrt{\left(\frac{\dif x}{\dif t}\right)^2+\left(\frac{\dif y}{\dif t}\right)^2+\left(\frac{\dif z}{\dif t}\right)^2}\dif t\\&amp;=\int_a^bf(\mathbf{r}(t))\abs{\mathbf{r}'(t)}\dif t,\end{align*}
+  \[\int_Cf(x,y,z)\dif z=\int_a^bf(x(t),y(t),z(t))\,z'(t)\dif t,\]
+  and likewise for \(\dif x\) and \(\dif y\). Integrals of the form
+  \[\int_CP(x,y,z)\dif x+Q(x,y,z)\dif y+R(x,y,z)\dif z\]
+  are computed by expressing \(x,y,z,\dif x,\dif y,\dif z\) in terms of \(t\). For \(f=1\), \(\int_C\dif s=\int_a^b\abs{\mathbf{r}'(t)}\dif t=L\) is the arc length of \(C\).</p>
+</div>
+<div class="statement" id="ex-16-2-16">
+  <p><span class="label">Example 16.2.16</span> Evaluate \(\displaystyle\int_Cy\sin z\dif s\), where \(C\) is the circular helix \(x=\cos t\), \(y=\sin t\), \(z=t\), \(0\le t\le2\pi\) (Figure&nbsp;6).</p>
+</div>
+<div class="pad" id="ex-16-2-16-pad"></div>
+<details class="sol" id="ex-16-2-16-sol">
+  <summary>Solution</summary>
+  <p>Here \(\dif s=\sqrt{\sin^2t+\cos^2t+1}\dif t=\sqrt2\dif t\), and \(y\sin z=\sin^2t\). So
+  \[\int_Cy\sin z\dif s=\sqrt2\int_0^{2\pi}\sin^2t\dif t=\sqrt2\int_0^{2\pi}\tfrac12(1-\cos2t)\dif t=\frac{\sqrt2}{2}\Bigl[t-\tfrac12\sin2t\Bigr]_0^{2\pi}=\sqrt2\,\pi.\]</p>
+</details>
+<div class="statement" id="ex-16-2-17">
+  <p><span class="label">Example 16.2.17</span> Evaluate \(\displaystyle\int_C(x^2+y^2+z^2)\dif s\) on the same helix.</p>
+</div>
+<div class="pad" id="ex-16-2-17-pad"></div>
+<details class="sol" id="ex-16-2-17-sol">
+  <summary>Solution</summary>
+  <p>On the helix \(x^2+y^2+z^2=1+t^2\), so
+  \[\int_C(x^2+y^2+z^2)\dif s=\sqrt2\int_0^{2\pi}(1+t^2)\dif t=\sqrt2\left(2\pi+\frac{8\pi^3}{3}\right).\]
+  (With \(f=1\) the same method gives the length \(2\sqrt2\,\pi\) of one turn.)</p>
+</details>
+<div class="fig" id="fig-5">
+  <div class="fig-row"><img src="fig/day05/tikz-15c9ad2bb5.svg" alt="The helix \mathbfr(t)=\langle\cos t,\sin t,t\rangle, 0\le t\le2\pi." style="width: 44%"></div>
+  <p class="figcap"><b>Figure 6.</b> The helix \(\mathbf{r}(t)=\langle\cos t,\sin t,t\rangle\), \(0\le t\le2\pi\).</p>
+</div>
+<div class="statement" id="ex-16-2-18">
+  <p><span class="label">Example 16.2.18</span> Evaluate \(\displaystyle\int_Cy\dif x+z\dif y+x\dif z\), where \(C\) consists of the segment \(C_1\) from \((2,0,0)\) to \((3,4,5)\), followed by the vertical segment \(C_2\) from \((3,4,5)\) to \((3,4,0)\).</p>
+</div>
+<div class="pad" id="ex-16-2-18-pad"></div>
+<details class="sol" id="ex-16-2-18-sol">
+  <summary>Solution</summary>
+  <p>For \(C_1\): \(\mathbf{r}(t)=(1-t)\langle2,0,0\rangle+t\langle3,4,5\rangle=\langle2+t,4t,5t\rangle\), \(0\le t\le1\), so \(\dif x=\dif t\), \(\dif y=4\dif t\), \(\dif z=5\dif t\):
+  \[\int_{C_1}=\int_0^1\bigl[4t+5t\cdot4+(2+t)\cdot5\bigr]\dif t=\int_0^1(10+29t)\dif t=10+\frac{29}2=24.5.\]
+  For \(C_2\): \(\mathbf{r}(t)=(1-t)\langle3,4,5\rangle+t\langle3,4,0\rangle=\langle3,4,5-5t\rangle\), so \(\dif x=\dif y=0\), \(\dif z=-5\dif t\):
+  \[\int_{C_2}=\int_0^13(-5)\dif t=-15.\]
+  Hence the integral over \(C\) is \(24.5-15=9.5\).</p>
+</details>
+
+</body>
+</html>

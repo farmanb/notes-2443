@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math 2443 Notes, Day 12</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="ink.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="ink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\begin{align*}', right: '\\end{align*}', display: true }
+        ],
+        // The macros from style.sty and the day's preamble.
+        macros: {
+          "\\abs": "\\left|#1\\right|"
+        },
+        ignoredClasses: ['sage', 'sagecell']
+      });
+    });
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>Math 2443 Notes, Day 12</h1>
+  <p class="lede">February 2, 2027.</p>
+</header>
+<nav>
+  <a href="#h1">11.1 Sequences</a>
+  <a href="#h2" class="sub">Limits of sequences</a>
+  <a href="#h3" class="sub">Monotone and bounded sequences</a>
+  <a href="#h4">11.2 Series</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="h1">11.1 Sequences</h2>
+<div class="box" id="st-11-1-1">
+  <p><span class="name">Definition 11.1.1</span><span class="title">(Sequence)</span> An <em>infinite sequence</em> is an ordered list of numbers
+  \[a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots,\]
+  one term \(a_n\) for each positive integer \(n\) (or for each integer \(n\ge n_0\) if we start the list elsewhere).
+  Equivalently, it is a function whose domain is the positive integers. We write \(\{a_n\}\) or \(\{a_n\}_{n=1}^\infty\).</p>
+</div>
+<div class="statement" id="ex-11-1-2">
+  <p><span class="label">Example 11.1.2</span> (a) Write out the first terms of \(\left\{\dfrac{n}{n+1}\right\}_{n=2}^\infty\)
+  and of
+  \(\left\{(-1)^n\dfrac{n+1}{3^n}\right\}_{n=0}^\infty\).</p>
+  <p>(b) Find a formula for \(a_n\) if the sequence is \(\dfrac35, -\dfrac4{25}, \dfrac5{125}, -\dfrac6{625}, \dfrac7{3125},\dots\)</p>
+</div>
+<div class="pad" id="ex-11-1-2-pad"></div>
+<details class="sol" id="ex-11-1-2-sol">
+  <summary>Solution</summary>
+  <p>(a) Starting at \(n=2\): \(\frac23, \frac34, \frac45, \frac56,\dots\) Starting at \(n=0\): \(1, -\frac23, \frac39, -\frac4{27}, \frac5{81},\dots\); the factor \((-1)^n\) makes the signs alternate.</p>
+  <p>(b) The numerators \(3,4,5,6,7\) are \(n+2\). The denominators \(5,25,125,\dots\) are \(5^n\). The signs alternate starting with \(+\) at \(n=1\), so we need \((-1)^{n-1}\). Hence
+  \[a_n = (-1)^{n-1}\frac{n+2}{5^n}.\]
+  Check: \(a_2 = -\frac{4}{25}\).</p>
+</details>
+<div class="remark" id="r1">
+  <p><span class="label">Remark.</span> Not every sequence has a formula. A <em>recursive</em> sequence gives the first terms and a rule for the next one, e.g. the Fibonacci sequence
+  \(f_1=1,\ f_2=1,\ f_n=f_{n-1}+f_{n-2}\) for \(n\ge3\), giving \(1,1,2,3,5,8,13,21,\dots\)</p>
+</div>
+<h3 id="h2">Limits of sequences</h3>
+<div class="box" id="st-11-1-3">
+  <p><span class="name">Definition 11.1.3</span><span class="title">(Limit of a sequence, intuitive)</span> The sequence \(\{a_n\}\) has <em>limit</em> \(L\), written \(\lim_{n\to\infty}a_n=L\) or \(a_n\to L\), if we can make \(a_n\) as close to \(L\) as we like by taking \(n\) sufficiently large. If such a finite \(L\) exists the sequence <em>converges</em> (is <em>convergent</em>); otherwise it <em>diverges</em>.</p>
+</div>
+<div class="box" id="st-11-1-4">
+  <p><span class="name">Definition 11.1.4</span><span class="title">(Limit of a sequence, precise)</span> \(\lim_{n\to\infty}a_n=L\) means: for every \(\varepsilon&gt;0\) there is an integer \(N\) such that
+  \[ n&gt;N \implies \abs{a_n-L}&lt;\varepsilon.\]</p>
+</div>
+<div class="fig" id="fig-1">
+  <div class="fig-row"><img src="fig/day12/seq-limit.svg" alt="The sequence a_n=n/(n+1) approaches L=1; the lower line is y=L-\varepsilon with \varepsilon=0.1. Every term with n&gt;9 lies above it." style="width: 42%"></div>
+  <p class="figcap"><b>Figure 1.</b> The sequence \(a_n=n/(n+1)\) approaches \(L=1\); the lower line is \(y=L-\varepsilon\) with \(\varepsilon=0.1\). Every term with \(n&gt;9\) lies above it.</p>
+</div>
+<div class="box" id="st-11-1-5">
+  <p><span class="name">Definition 11.1.5</span><span class="title">(Infinite limit)</span> \(\lim_{n\to\infty}a_n=\infty\) means: for every positive number \(M\) there is an integer \(N\) such that \(n&gt;N\implies a_n&gt;M\). The statement \(\lim a_n=-\infty\) is analogous. Such a sequence still <em>diverges</em>.</p>
+</div>
+<div class="box" id="st-11-1-6">
+  <p><span class="name">Theorem 11.1.6</span><span class="title">(Sequences from functions)</span> If \(\lim_{x\to\infty}f(x)=L\) and \(f(n)=a_n\) for every integer \(n\), then \(\lim_{n\to\infty}a_n=L\).</p>
+</div>
+<div class="remark" id="r2">
+  <p><span class="label">Remark.</span> This lets us use l'Hospital's rule, but only on the function \(f(x)\), never on the sequence itself. In particular \(\lim_{n\to\infty}1/n^r=0\) for \(r&gt;0\).</p>
+</div>
+<div class="box" id="st-11-1-7">
+  <p><span class="name">Theorem 11.1.7</span><span class="title">(Limit Laws for Sequences)</span> Suppose \(\{a_n\}\), \(\{b_n\}\) converge and \(c\) is a constant. Then \(\lim_{n\to\infty}c=c\) and
+  \begin{align*}
+    \lim(a_n\pm b_n)&amp;=\lim a_n\pm\lim b_n, &amp; \lim ca_n&amp;=c\lim a_n,\\
+    \lim(a_nb_n)&amp;=\lim a_n\cdot\lim b_n, &amp; \lim\frac{a_n}{b_n}&amp;=\frac{\lim a_n}{\lim b_n}\quad\text{if }\lim b_n\neq0,
+  \end{align*}
+  and \(\lim a_n^p=\left[\lim a_n\right]^p\) if \(p&gt;0\) and \(a_n&gt;0\).</p>
+</div>
+<div class="box" id="st-11-1-8">
+  <p><span class="name">Theorem 11.1.8</span><span class="title">(Squeeze Theorem for Sequences)</span> If \(a_n\le b_n\le c_n\) for all \(n\ge n_0\) and \(\lim a_n=\lim c_n=L\), then \(\lim b_n=L\).</p>
+</div>
+<div class="box" id="st-11-1-9">
+  <p><span class="name">Theorem 11.1.9</span><span class="title">(Absolute value)</span> If \(\lim_{n\to\infty}\abs{a_n}=0\), then \(\lim_{n\to\infty}a_n=0\).</p>
+</div>
+<div class="box" id="st-11-1-10">
+  <p><span class="name">Theorem 11.1.10</span><span class="title">(Continuous functions)</span> If \(\lim_{n\to\infty}a_n=L\) and \(f\) is continuous at \(L\), then \(\lim_{n\to\infty}f(a_n)=f(L)\).</p>
+</div>
+<div class="box" id="st-11-1-11">
+  <p><span class="name">Proposition 11.1.11</span><span class="title">(Geometric sequence)</span> The sequence \(\{r^n\}\) converges if \(-1&lt;r\le1\) and diverges for all other \(r\). Moreover
+  \[\lim_{n\to\infty}r^n=\begin{cases}0&amp;-1&lt;r&lt;1,\\1&amp;r=1,\end{cases}\]
+  and \(r^n\to\infty\) if \(r&gt;1\), while for \(r\le-1\) the terms oscillate.</p>
+</div>
+<div class="statement" id="ex-11-1-12">
+  <p><span class="label">Example 11.1.12</span> Find the limit, or show the sequence diverges:
+  (a) \(\dfrac{n}{n+1}\); (b) \(\dfrac{3n^2-n}{2n^2+5}\); (c) \(\dfrac{n}{\sqrt{10+n}}\); (d) \((-1)^n\).</p>
+</div>
+<div class="pad" id="ex-11-1-12-pad"></div>
+<details class="sol" id="ex-11-1-12-sol">
+  <summary>Solution</summary>
+  <p>(a) Divide top and bottom by \(n\):
+  \[\lim_{n\to\infty}\frac{n}{n+1}=\lim_{n\to\infty}\frac{1}{1+1/n}=\frac{1}{1+0}=1.\]
+  (b) Divide by \(n^2\): \(\dfrac{3-1/n}{2+5/n^2}\to\dfrac{3-0}{2+0}=\dfrac32\).</p>
+  <p>(c) Divide by \(n\): \(\dfrac{n}{\sqrt{10+n}}=\dfrac{1}{\sqrt{10/n^2+1/n}}\). The numerator is \(1\) and the positive denominator tends to \(0\), so the sequence tends to \(\infty\) and diverges.</p>
+  <p>(d) The terms are \(-1,1,-1,1,\dots\), which do not approach one number, so the sequence diverges.</p>
+</details>
+<div class="statement" id="ex-11-1-13">
+  <p><span class="label">Example 11.1.13</span> Evaluate: (a) \(\lim\dfrac{\ln n}{n}\); (b) \(\lim\dfrac{(-1)^n}{n}\); (c) \(\lim\sin\dfrac{\pi}{n}\); (d) \(\lim n^{1/n}\); (e) \(\lim\dfrac{n!}{n^n}\).</p>
+</div>
+<div class="pad" id="ex-11-1-13-pad"></div>
+<details class="sol" id="ex-11-1-13-sol">
+  <summary>Solution</summary>
+  <p>(a) Apply l'Hospital to \(f(x)=\ln x/x\): \(\lim_{x\to\infty}\frac{1/x}{1}=0\). So \(\ln n/n\to0\).</p>
+  <p>(b) \(\abs{(-1)^n/n}=1/n\to0\), so the sequence tends to \(0\) by the absolute value theorem.</p>
+  <p>(c) Sine is continuous at \(0\) and \(\pi/n\to0\), so \(\sin(\pi/n)\to\sin0=0\).</p>
+  <p>(d) Write \(n^{1/n}=e^{(\ln n)/n}\). By (a) the exponent tends to \(0\), and \(e^x\) is continuous, so the limit is \(e^0=1\).</p>
+  <p>(e) Write \(\dfrac{n!}{n^n}=\dfrac1n\cdot\dfrac{2}{n}\cdot\dfrac{3}{n}\cdots\dfrac{n}{n}\). Each factor after the first is at most \(1\), so \(0&lt;\dfrac{n!}{n^n}\le\dfrac1n\). Since \(1/n\to0\), the Squeeze Theorem gives limit \(0\).</p>
+</details>
+<h3 id="h3">Monotone and bounded sequences</h3>
+<div class="box" id="st-11-1-14">
+  <p><span class="name">Definition 11.1.14</span><span class="title">(Monotone)</span> \(\{a_n\}\) is <em>increasing</em> if \(a_n&lt;a_{n+1}\) for all \(n\ge1\), and <em>decreasing</em> if \(a_n&gt;a_{n+1}\) for all \(n\ge1\). It is <em>monotonic</em> if it is either.</p>
+</div>
+<div class="box" id="st-11-1-15">
+  <p><span class="name">Definition 11.1.15</span><span class="title">(Bounded)</span> \(\{a_n\}\) is <em>bounded above</em> if there is \(M\) with \(a_n\le M\) for all \(n\), <em>bounded below</em> if there is \(m\) with \(m\le a_n\) for all \(n\), and <em>bounded</em> if it is both.</p>
+</div>
+<div class="box" id="st-11-1-16">
+  <p><span class="name">Theorem 11.1.16</span><span class="title">(Monotonic Sequence Theorem)</span> Every bounded monotonic sequence converges. In particular, an increasing sequence that is bounded above converges, and a decreasing sequence that is bounded below converges.</p>
+</div>
+<div class="remark" id="r3">
+  <p><span class="label">Remark.</span> Bounded alone is not enough (\((-1)^n\)), and monotone alone is not enough (\(n\)). The theorem gives existence of the limit, not its value.</p>
+</div>
+<div class="statement" id="ex-11-1-17">
+  <p><span class="label">Example 11.1.17</span> Show that \(a_n=\dfrac{n}{n^2+1}\) is decreasing.</p>
+</div>
+<div class="pad" id="ex-11-1-17-pad"></div>
+<details class="sol" id="ex-11-1-17-sol">
+  <summary>Solution</summary>
+  <p>Let \(f(x)=\dfrac{x}{x^2+1}\). Then
+  \[f'(x)=\frac{(x^2+1)-x\cdot2x}{(x^2+1)^2}=\frac{1-x^2}{(x^2+1)^2}&lt;0\quad\text{for }x&gt;1.\]
+  So \(f\) is decreasing on \((1,\infty)\), hence \(a_n=f(n)&gt;f(n+1)=a_{n+1}\) for all \(n\ge1\).
+  (Alternatively, \(a_n&gt;a_{n+1}\) cross-multiplies to \(n[(n+1)^2+1]&gt;(n+1)(n^2+1)\), i.e. \(n^2+n&gt;1\), true for \(n\ge1\).)</p>
+</details>
+<div class="statement" id="ex-11-1-18">
+  <p><span class="label">Example 11.1.18</span> The sequence is defined by \(a_1=2\), \(a_{n+1}=\tfrac12(a_n+6)\). Show it converges and find its limit.</p>
+</div>
+<div class="pad" id="ex-11-1-18-pad"></div>
+<details class="sol" id="ex-11-1-18-sol">
+  <summary>Solution</summary>
+  <p>The first terms are \(2,4,5,5.5,5.75,5.875,\dots\), suggesting it increases toward \(6\).</p>
+  <p><em>Increasing.</em> We show \(a_{n+1}&gt;a_n\) by induction. For \(n=1\): \(a_2=4&gt;2=a_1\). If \(a_{k+1}&gt;a_k\), then \(a_{k+1}+6&gt;a_k+6\), so \(\frac12(a_{k+1}+6)&gt;\frac12(a_k+6)\), i.e. \(a_{k+2}&gt;a_{k+1}\).</p>
+  <p><em>Bounded above.</em> We show \(a_n&lt;6\) by induction. \(a_1=2&lt;6\). If \(a_k&lt;6\) then \(a_k+6&lt;12\) and \(a_{k+1}=\frac12(a_k+6)&lt;6\).</p>
+  <p>By the Monotonic Sequence Theorem, \(L=\lim a_n\) exists. Since also \(a_{n+1}\to L\), letting \(n\to\infty\) in the recursion gives \(L=\frac12(L+6)\), so \(L=6\).</p>
+</details>
+<div class="fig" id="fig-2">
+  <div class="fig-row"><img src="fig/day12/rec-seq.svg" alt="The terms of a_1=2, a_n+1=\frac12(a_n+6) increase and stay below the limit L=6." style="width: 42%"></div>
+  <p class="figcap"><b>Figure 2.</b> The terms of \(a_1=2\), \(a_{n+1}=\frac12(a_n+6)\) increase and stay below the limit \(L=6\).</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="h4">11.2 Series</h2>
+<div class="box" id="st-11-2-1">
+  <p><span class="name">Definition 11.2.1</span><span class="title">(Series and partial sums)</span> An <em>infinite series</em> is the formal sum \(\sum_{n=1}^\infty a_n=a_1+a_2+a_3+\cdots\). Its \(n\)th <em>partial sum</em> is
+  \[s_n=\sum_{i=1}^n a_i=a_1+a_2+\cdots+a_n.\]
+  If \(\{s_n\}\) converges, with \(\lim_{n\to\infty}s_n=s\) a real number, then the series <em>converges</em>, its <em>sum</em> is \(s\), and we write \(\sum_{n=1}^\infty a_n=s\). If \(\{s_n\}\) diverges, the series <em>diverges</em>.</p>
+</div>
+<div class="remark" id="r4">
+  <p><span class="label">Remark.</span> So the sum of a series is the limit of its partial sums: \(\sum_{n=1}^\infty a_n=\lim_{n\to\infty}\sum_{i=1}^na_i\). Every question about a series is a question about the sequence \(\{s_n\}\).</p>
+</div>
+<div class="statement" id="ex-11-2-2">
+  <p><span class="label">Example 11.2.2</span> Suppose the partial sums of \(\sum a_n\) are \(s_n=\dfrac{2n}{3n+5}\). Find the sum of the series.</p>
+</div>
+<div class="pad" id="ex-11-2-2-pad"></div>
+<details class="sol" id="ex-11-2-2-sol">
+  <summary>Solution</summary>
+  <p>\(\sum a_n=\lim s_n=\lim\dfrac{2n}{3n+5}=\lim\dfrac{2}{3+5/n}=\dfrac23.\)</p>
+</details>
+<div class="statement" id="ex-11-2-3">
+  <p><span class="label">Example 11.2.3</span><span class="title">(Telescoping series)</span> Show that \(\sum_{n=1}^\infty\dfrac{1}{n(n+1)}\) converges and find its sum.</p>
+</div>
+<div class="pad" id="ex-11-2-3-pad"></div>
+<details class="sol" id="ex-11-2-3-sol">
+  <summary>Solution</summary>
+  <p>By partial fractions, \(\dfrac1{i(i+1)}=\dfrac1i-\dfrac1{i+1}\). Hence
+  \[s_n=\sum_{i=1}^n\left(\frac1i-\frac1{i+1}\right)=\left(1-\tfrac12\right)+\left(\tfrac12-\tfrac13\right)+\cdots+\left(\tfrac1n-\tfrac1{n+1}\right)=1-\frac1{n+1},\]
+  since all middle terms cancel in pairs. Then \(\lim s_n=1-0=1\), so the series converges and \(\sum_{n=1}^\infty\frac1{n(n+1)}=1\).</p>
+</details>
+<div class="fig" id="fig-3">
+  <div class="fig-row"><img src="fig/day12/partial-sums.svg" alt="For \sum 1/(n(n+1)): the terms a_n (blue) tend to 0 and the partial sums s_n=n/(n+1) (red) tend to 1." style="width: 42%"></div>
+  <p class="figcap"><b>Figure 3.</b> For \(\sum 1/(n(n+1))\): the terms \(a_n\) (blue) tend to \(0\) and the partial sums \(s_n=n/(n+1)\) (red) tend to \(1\).</p>
+</div>
+<div class="box" id="st-11-2-4">
+  <p><span class="name">Definition 11.2.4</span><span class="title">(Geometric series)</span> A <em>geometric series</em> is \(\sum_{n=1}^\infty ar^{n-1}=a+ar+ar^2+\cdots\) with \(a\neq0\); \(r\) is the <em>common ratio</em>. Its partial sums are
+  \[s_n=\frac{a(1-r^n)}{1-r}\quad(r\ne1),\qquad s_n=na\quad(r=1).\]</p>
+</div>
+<div class="box" id="st-11-2-5">
+  <p><span class="name">Theorem 11.2.5</span><span class="title">(Geometric Series)</span> The series \(\sum_{n=1}^\infty ar^{n-1}\) converges if \(\abs r&lt;1\), with sum
+  \[\sum_{n=1}^\infty ar^{n-1}=\frac{a}{1-r}=\frac{\text{first term}}{1-\text{common ratio}}.\]
+  If \(\abs r\ge1\) the series diverges.</p>
+</div>
+<div class="remark" id="r5">
+  <p><span class="label">Remark.</span> The formula for \(s_n\) comes from computing \(s_n-rs_n=a-ar^n\); the limit then follows from \(r^n\to0\) when \(\abs r&lt;1\). An index starting at \(0\), as in \(\sum_{n=0}^\infty x^n=\frac{1}{1-x}\) for \(\abs x&lt;1\), changes nothing: the formula uses the first term that appears.</p>
+</div>
+<div class="statement" id="ex-11-2-6">
+  <p><span class="label">Example 11.2.6</span> Find the sum of \(5-\dfrac{10}3+\dfrac{20}9-\dfrac{40}{27}+\cdots\).</p>
+</div>
+<div class="pad" id="ex-11-2-6-pad"></div>
+<details class="sol" id="ex-11-2-6-sol">
+  <summary>Solution</summary>
+  <p>\(a=5\) and \(r=-\frac{10/3}{5}=-\frac23\). Since \(\abs r=\frac23&lt;1\) the series converges and
+  \[\text{sum}=\frac{5}{1-(-\frac23)}=\frac{5}{5/3}=3.\]</p>
+</details>
+<div class="fig" id="fig-4">
+  <div class="fig-row"><img src="fig/day12/geom-sums.svg" alt="Partial sums s_n=3\bigl(1-(-\frac23)^n\bigr) of the series above oscillate around, and converge to, 3." style="width: 42%"></div>
+  <p class="figcap"><b>Figure 4.</b> Partial sums \(s_n=3\bigl(1-(-\frac23)^n\bigr)\) of the series above oscillate around, and converge to, \(3\).</p>
+</div>
+<div class="statement" id="ex-11-2-7">
+  <p><span class="label">Example 11.2.7</span> Is \(\sum_{n=1}^\infty 2^{2n}3^{1-n}\) convergent or divergent?</p>
+</div>
+<div class="pad" id="ex-11-2-7-pad"></div>
+<details class="sol" id="ex-11-2-7-sol">
+  <summary>Solution</summary>
+  <p>Rewrite the term in the form \(ar^{n-1}\):
+  \(2^{2n}3^{1-n}=\dfrac{4^n}{3^{n-1}}=4\left(\dfrac43\right)^{n-1}\).
+  So \(a=4\), \(r=\frac43&gt;1\), and the series diverges. (Check with the first terms: \(4+\frac{16}3+\frac{64}9+\cdots\))</p>
+</details>
+<div class="statement" id="ex-11-2-8">
+  <p><span class="label">Example 11.2.8</span> Write \(2.3\overline{17}=2.3171717\dots\) as a ratio of integers.</p>
+</div>
+<div class="pad" id="ex-11-2-8-pad"></div>
+<details class="sol" id="ex-11-2-8-sol">
+  <summary>Solution</summary>
+  <p>\[2.3171717\dots=2.3+\frac{17}{10^3}+\frac{17}{10^5}+\frac{17}{10^7}+\cdots.\]
+  After the first term this is geometric with \(a=\frac{17}{1000}\), \(r=\frac1{100}\). So
+  \[2.3+\frac{17/1000}{1-1/100}=\frac{23}{10}+\frac{17/1000}{99/100}=\frac{23}{10}+\frac{17}{990}=\frac{2277+17}{990}=\frac{1147}{495}.\]</p>
+</details>
+<div class="statement" id="ex-11-2-9">
+  <p><span class="label">Example 11.2.9</span><span class="title">(Drug concentration)</span> A patient receives a dose each day. Just before the next injection only \(30\%\) of the drug remains, and each dose raises the concentration by \(0.2\) mg/mL. Let \(C_n\) be the concentration just after the \(n\)th injection, \(C_0=0\).
+  Find (a) \(C_3\); (b) a formula for \(C_n\); (c) \(\lim C_n\).</p>
+</div>
+<div class="pad" id="ex-11-2-9-pad"></div>
+<details class="sol" id="ex-11-2-9-sol">
+  <summary>Solution</summary>
+  <p>The recursion is \(C_{n+1}=0.2+0.3C_n\).</p>
+  <p>(a) \(C_1=0.2\), \(C_2=0.2+0.3(0.2)=0.26\), \(C_3=0.2+0.3(0.26)=0.278\) mg/mL.</p>
+  <p>(b) Unrolling, \(C_n=0.2+0.2(0.3)+\cdots+0.2(0.3)^{n-1}\), a finite geometric sum with \(a=0.2\), \(r=0.3\):
+  \[C_n=\frac{0.2\,[1-(0.3)^n]}{1-0.3}=\frac27\bigl[1-(0.3)^n\bigr]\text{ mg/mL}.\]
+  (c) Since \((0.3)^n\to0\), \(C_n\to\frac27\) mg/mL.</p>
+</details>
+<div class="statement" id="ex-11-2-10">
+  <p><span class="label">Example 11.2.10</span><span class="title">(Harmonic series)</span> Show that the harmonic series \(\sum_{n=1}^\infty\dfrac1n\) diverges.</p>
+</div>
+<div class="pad" id="ex-11-2-10-pad"></div>
+<details class="sol" id="ex-11-2-10-sol">
+  <summary>Solution</summary>
+  <p>Group terms in blocks of lengths \(1,2,4,8,\dots\) and bound each block below by its smallest term:
+  \begin{align*}
+    s_4&amp;=1+\tfrac12+\left(\tfrac13+\tfrac14\right)&gt;1+\tfrac12+\left(\tfrac14+\tfrac14\right)=1+\tfrac22,\\
+    s_8&amp;&gt;s_4+\left(\tfrac18+\tfrac18+\tfrac18+\tfrac18\right)=1+\tfrac32,
+  \end{align*}
+  and in general \(s_{2^n}&gt;1+\frac n2\). Thus \(s_{2^n}\to\infty\), so \(\{s_n\}\) is unbounded and diverges.</p>
+</details>
+<div class="box" id="st-11-2-11">
+  <p><span class="name">Theorem 11.2.11</span><span class="title">(Necessary condition)</span> If \(\sum_{n=1}^\infty a_n\) converges, then \(\lim_{n\to\infty}a_n=0\).</p>
+</div>
+<div class="remark" id="r6">
+  <p><span class="label">Remark.</span> The proof: \(a_n=s_n-s_{n-1}\to s-s=0\). The <b>converse is false</b>: the harmonic series has \(1/n\to0\) yet diverges.</p>
+</div>
+<div class="box" id="st-11-2-12">
+  <p><span class="name">Theorem 11.2.12</span><span class="title">(Test for Divergence)</span> If \(\lim_{n\to\infty}a_n\) does not exist or is not \(0\), then \(\sum_{n=1}^\infty a_n\) diverges.</p>
+</div>
+<div class="remark" id="r7">
+  <p><span class="label">Remark.</span> If \(\lim a_n=0\) the test says nothing: the series may converge or diverge.</p>
+</div>
+<div class="statement" id="ex-11-2-13">
+  <p><span class="label">Example 11.2.13</span> Show that \(\sum_{n=1}^\infty\dfrac{n^2}{5n^2+4}\) diverges.</p>
+</div>
+<div class="pad" id="ex-11-2-13-pad"></div>
+<details class="sol" id="ex-11-2-13-sol">
+  <summary>Solution</summary>
+  <p>\(\lim\dfrac{n^2}{5n^2+4}=\lim\dfrac{1}{5+4/n^2}=\dfrac15\neq0\), so the series diverges by the Test for Divergence.</p>
+</details>
+<div class="box" id="st-11-2-14">
+  <p><span class="name">Theorem 11.2.14</span><span class="title">(Linear combinations of series)</span> If \(\sum a_n\) and \(\sum b_n\) converge and \(c\) is a constant, then \(\sum ca_n\), \(\sum(a_n+b_n)\), \(\sum(a_n-b_n)\) converge and
+  \[\sum ca_n=c\sum a_n,\qquad \sum(a_n\pm b_n)=\sum a_n\pm\sum b_n.\]</p>
+</div>
+<div class="remark" id="r8">
+  <p><span class="label">Remark.</span> Changing finitely many terms does not affect convergence (only the value of the sum): \(\sum_{n=1}^\infty a_n\) converges if and only if \(\sum_{n=N+1}^\infty a_n\) does, and then \(\sum_{n=1}^\infty a_n=\sum_{n=1}^Na_n+\sum_{n=N+1}^\infty a_n\).
+  Also, if \(\sum a_n\) converges and \(\sum b_n\) diverges, then \(\sum(a_n+b_n)\) diverges.</p>
+</div>
+<div class="statement" id="ex-11-2-15">
+  <p><span class="label">Example 11.2.15</span> Find the sum of \(\sum_{n=1}^\infty\left(\dfrac{3}{n(n+1)}+\dfrac1{2^n}\right)\).</p>
+</div>
+<div class="pad" id="ex-11-2-15-pad"></div>
+<details class="sol" id="ex-11-2-15-sol">
+  <summary>Solution</summary>
+  <p>The series \(\sum\frac1{2^n}\) is geometric with \(a=\frac12\), \(r=\frac12\), so its sum is \(\frac{1/2}{1-1/2}=1\). The telescoping example gave \(\sum\frac1{n(n+1)}=1\). Both converge, so
+  \[\sum\left(\frac3{n(n+1)}+\frac1{2^n}\right)=3\cdot1+1=4.\]</p>
+</details>
+
+</body>
+</html>

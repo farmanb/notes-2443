@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math 2443 Notes, Day 01</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="ink.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="ink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\begin{align*}', right: '\\end{align*}', display: true }
+        ],
+        // The macros from style.sty and the day's preamble.
+        macros: {
+          "\\dif": "\\mathop{}\\!{d}"
+        },
+        ignoredClasses: ['sage', 'sagecell']
+      });
+    });
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>Math 2443 Notes, Day 01</h1>
+  <p class="lede">December 3, 2026.</p>
+</header>
+<nav>
+  <a href="#h1">14.3 Partial Derivatives</a>
+  <a href="#h2" class="sub">Partial derivatives of functions of two variables</a>
+  <a href="#h3" class="sub">Interpretations of partial derivatives</a>
+  <a href="#h4" class="sub">Implicit differentiation</a>
+  <a href="#h5" class="sub">Functions of three or more variables</a>
+  <a href="#h6" class="sub">Higher derivatives</a>
+  <a href="#h7">14.4 Tangent Planes and Linear Approximations</a>
+  <a href="#h8" class="sub">Tangent planes</a>
+  <a href="#h9" class="sub">Linear approximations</a>
+  <a href="#h10" class="sub">Differentials</a>
+  <a href="#h11" class="sub">Functions of three or more variables</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="h1">14.3 Partial Derivatives</h2>
+<h3 id="h2">Partial derivatives of functions of two variables</h3>
+<div class="box" id="st-14-3-1">
+  <p><span class="name">Definition 14.3.1</span><span class="title">(Partial derivative at a point)</span> Let \(f\) be a function of two variables and let \((a,b)\) be a point in its domain (with the domain containing a disk around \((a,b)\)).
+  The <em>partial derivative of \(f\) with respect to \(x\) at \((a,b)\)</em> is the ordinary derivative at \(a\) of the one-variable function \(g(x)=f(x,b)\):
+  \[f_x(a,b) = g'(a) = \lim_{h\to 0}\frac{f(a+h,b)-f(a,b)}{h}.\]
+  The <em>partial derivative of \(f\) with respect to \(y\) at \((a,b)\)</em> is the derivative at \(b\) of \(G(y)=f(a,y)\):
+  \[f_y(a,b) = G'(b) = \lim_{h\to 0}\frac{f(a,b+h)-f(a,b)}{h}.\]</p>
+</div>
+<div class="box" id="st-14-3-2">
+  <p><span class="name">Definition 14.3.2</span><span class="title">(Partial derivative functions)</span> If \(f\) is a function of two variables, its <em>partial derivatives</em> are the functions
+  \[f_x(x,y)=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}{h},\qquad f_y(x,y)=\lim_{h\to 0}\frac{f(x,y+h)-f(x,y)}{h}\]
+  defined at every point where the limits exist.</p>
+</div>
+<div class="remark" id="r1">
+  <p><span class="label">Remark (Notation).</span> If \(z=f(x,y)\), the following all mean the same thing:
+  \[f_x(x,y)=f_x=\frac{\partial f}{\partial x}=\frac{\partial}{\partial x}f(x,y)=\frac{\partial z}{\partial x}=f_1=D_1f=D_xf,\]
+  \[f_y(x,y)=f_y=\frac{\partial f}{\partial y}=\frac{\partial}{\partial y}f(x,y)=\frac{\partial z}{\partial y}=f_2=D_2f=D_yf.\]
+  The symbol \(\partial f/\partial x\) is a single symbol; it is not a quotient of differentials.</p>
+</div>
+<div class="box" id="st-14-3-3">
+  <p><span class="name">Proposition 14.3.3</span><span class="title">(Rule for computing partial derivatives of \(z=f(x,y)\))</span></p>
+  <ol><li>To find \(f_x\), regard \(y\) as a constant and differentiate \(f(x,y)\) with respect to \(x\).</li><li>To find \(f_y\), regard \(x\) as a constant and differentiate \(f(x,y)\) with respect to \(y\).</li></ol>
+  <p>All the usual one-variable rules (sum, product, quotient, chain) apply with the frozen variable treated as a constant.</p>
+</div>
+<div class="statement" id="ex-14-3-4">
+  <p><span class="label">Example 14.3.4</span> Use the limit definition to find \(f_x\) and \(f_y\) for \(f(x,y)=xy^2-x^3y\).</p>
+</div>
+<div class="pad" id="ex-14-3-4-pad"></div>
+<details class="sol" id="ex-14-3-4-sol">
+  <summary>Solution</summary>
+  <p>For \(f_x\),
+  \begin{align*}
+    f_x(x,y)&amp;=\lim_{h\to 0}\frac{f(x+h,y)-f(x,y)}{h}\\
+    &amp;=\lim_{h\to 0}\frac{(x+h)y^2-(x+h)^3y-xy^2+x^3y}{h}\\
+    &amp;=\lim_{h\to 0}\frac{hy^2-y(3x^2h+3xh^2+h^3)}{h}\\
+    &amp;=\lim_{h\to 0}\bigl(y^2-y(3x^2+3xh+h^2)\bigr)\\
+    &amp;= y^2-3x^2y.
+  \end{align*}
+  For \(f_y\),
+  \begin{align*}
+    f_y(x,y)&amp;=\lim_{h\to 0}\frac{f(x,y+h)-f(x,y)}{h}\\
+    &amp;=\lim_{h\to 0}\frac{x(y+h)^2-x^3(y+h)-xy^2+x^3y}{h}\\
+    &amp;=\lim_{h\to 0}\frac{x(2yh+h^2)-x^3h}{h}\\
+    &amp;=\lim_{h\to 0}\bigl(2xy+xh-x^3\bigr)\\
+    &amp;=2xy-x^3.
+  \end{align*}
+  So \(f_x=y^2-3x^2y\) and \(f_y=2xy-x^3\), exactly what the rule gives.</p>
+</details>
+<div class="statement" id="ex-14-3-5">
+  <p><span class="label">Example 14.3.5</span> If \(f(x,y)=x^3+x^2y^3-2y^2\), find \(f_x(2,1)\) and \(f_y(2,1)\).</p>
+</div>
+<div class="pad" id="ex-14-3-5-pad"></div>
+<details class="sol" id="ex-14-3-5-sol">
+  <summary>Solution</summary>
+  <p>Holding \(y\) constant, \(f_x(x,y)=3x^2+2xy^3\), so \(f_x(2,1)=3\cdot 4+2\cdot 2\cdot 1=16\).
+  Holding \(x\) constant, \(f_y(x,y)=3x^2y^2-4y\), so \(f_y(2,1)=3\cdot 4\cdot 1-4=8\).</p>
+</details>
+<div class="statement" id="ex-14-3-6">
+  <p><span class="label">Example 14.3.6</span> If \(f(x,y)=\sin\!\left(\dfrac{x}{1+y}\right)\), find \(\dfrac{\partial f}{\partial x}\) and \(\dfrac{\partial f}{\partial y}\).</p>
+</div>
+<div class="pad" id="ex-14-3-6-pad"></div>
+<details class="sol" id="ex-14-3-6-sol">
+  <summary>Solution</summary>
+  <p>Use the one-variable chain rule. Treating \(y\) as constant,
+  \[\frac{\partial f}{\partial x}=\cos\!\left(\frac{x}{1+y}\right)\cdot\frac{1}{1+y}.\]
+  Treating \(x\) as constant, \(\dfrac{\partial}{\partial y}\dfrac{x}{1+y}=-\dfrac{x}{(1+y)^2}\), so
+  \[\frac{\partial f}{\partial y}=-\cos\!\left(\frac{x}{1+y}\right)\cdot\frac{x}{(1+y)^2}.\]</p>
+</details>
+<h3 id="h3">Interpretations of partial derivatives</h3>
+<div class="box" id="st-14-3-7">
+  <p><span class="name">Proposition 14.3.7</span><span class="title">(Geometric meaning)</span> Let \(S\) be the graph \(z=f(x,y)\) and let \(P=(a,b,c)\) with \(c=f(a,b)\).
+  The plane \(y=b\) cuts \(S\) in a curve \(C_1\) (the graph of \(g(x)=f(x,b)\)), and the plane \(x=a\) cuts \(S\) in a curve \(C_2\) (the graph of \(G(y)=f(a,y)\)).
+  Then \(f_x(a,b)\) is the slope of the tangent line \(T_1\) to \(C_1\) at \(P\) (measured in the \(x\)-direction), and \(f_y(a,b)\) is the slope of the tangent line \(T_2\) to \(C_2\) at \(P\) (measured in the \(y\)-direction).</p>
+</div>
+<div class="box" id="st-14-3-8">
+  <p><span class="name">Proposition 14.3.8</span><span class="title">(Rates of change)</span> If \(z=f(x,y)\), then \(\partial z/\partial x\) is the rate of change of \(z\) with respect to \(x\) when \(y\) is held fixed, and \(\partial z/\partial y\) is the rate of change of \(z\) with respect to \(y\) when \(x\) is held fixed.</p>
+</div>
+<div class="statement" id="ex-14-3-9">
+  <p><span class="label">Example 14.3.9</span> If \(f(x,y)=4-x^2-2y^2\), find \(f_x(1,1)\) and \(f_y(1,1)\) and interpret them as slopes.</p>
+</div>
+<div class="pad" id="ex-14-3-9-pad"></div>
+<details class="sol" id="ex-14-3-9-sol">
+  <summary>Solution</summary>
+  <p>\(f_x=-2x\) and \(f_y=-4y\), so \(f_x(1,1)=-2\) and \(f_y(1,1)=-4\).
+  The plane \(y=1\) meets the paraboloid in the parabola \(z=2-x^2\), \(y=1\); its tangent line at \((1,1,1)\) has slope \(-2\) (it slopes downward in the positive \(x\)-direction).
+  The plane \(x=1\) meets it in the parabola \(z=3-2y^2\), \(x=1\), whose tangent line at \((1,1,1)\) has slope \(-4\).
+  See Figure&nbsp;1.</p>
+</details>
+<div class="fig" id="fig-1">
+  <div class="fig-row"><img src="fig/day01/tikz-3f26b4cdbf.svg" alt="The paraboloid z=4-x^2-2y^2 with the traces C_1 (plane y=1) and C_2 (plane x=1) through P=(1,1,1), and their tangent lines of slopes f_x(1,1)=-2 and f_y(1,1)=-4." style="width: 38%">
+    <img src="fig/day01/tikz-b439ba003b.svg" alt="The paraboloid z=4-x^2-2y^2 with the traces C_1 (plane y=1) and C_2 (plane x=1) through P=(1,1,1), and their tangent lines of slopes f_x(1,1)=-2 and f_y(1,1)=-4." style="width: 38%"></div>
+  <p class="figcap"><b>Figure 1.</b> The paraboloid \(z=4-x^2-2y^2\) with the traces \(C_1\) (plane \(y=1\)) and \(C_2\) (plane \(x=1\)) through \(P=(1,1,1)\), and their tangent lines of slopes \(f_x(1,1)=-2\) and \(f_y(1,1)=-4\).</p>
+</div>
+<h3 id="h4">Implicit differentiation</h3>
+<div class="box" id="st-14-3-10">
+  <p><span class="name">Proposition 14.3.10</span><span class="title">(Partial derivatives of an implicitly defined function)</span> If \(z\) is defined implicitly as a function of \(x\) and \(y\) by an equation \(F(x,y,z)=0\), find \(\partial z/\partial x\) by differentiating the equation with respect to \(x\), treating \(y\) as a constant and \(z\) as a function of \((x,y)\), and then solving for \(\partial z/\partial x\). Likewise for \(\partial z/\partial y\).</p>
+</div>
+<div class="statement" id="ex-14-3-11">
+  <p><span class="label">Example 14.3.11</span> Find \(\partial z/\partial x\) and \(\partial z/\partial y\) if \(x^3+y^3+z^3+6xyz+4=0\), and evaluate them at \((-1,1,2)\).</p>
+</div>
+<div class="pad" id="ex-14-3-11-pad"></div>
+<details class="sol" id="ex-14-3-11-sol">
+  <summary>Solution</summary>
+  <p>Differentiating with respect to \(x\):
+  \[3x^2+3z^2\frac{\partial z}{\partial x}+6yz+6xy\frac{\partial z}{\partial x}=0
+  \implies \frac{\partial z}{\partial x}=-\frac{x^2+2yz}{z^2+2xy}.\]
+  Differentiating with respect to \(y\):
+  \[3y^2+3z^2\frac{\partial z}{\partial y}+6xz+6xy\frac{\partial z}{\partial y}=0
+  \implies \frac{\partial z}{\partial y}=-\frac{y^2+2xz}{z^2+2xy}.\]
+  The point \((-1,1,2)\) satisfies the equation (\(-1+1+8-12+4=0\)). There
+  \[\frac{\partial z}{\partial x}=-\frac{1+4}{4-2}=-\frac52,\qquad \frac{\partial z}{\partial y}=-\frac{1-4}{4-2}=\frac32.\]</p>
+</details>
+<h3 id="h5">Functions of three or more variables</h3>
+<div class="box" id="st-14-3-12">
+  <p><span class="name">Definition 14.3.12</span><span class="title">(Partial derivatives in \(n\) variables)</span> If \(u=f(x_1,\dots,x_n)\), the partial derivative with respect to the \(i\)th variable is
+  \[\frac{\partial u}{\partial x_i} = \lim_{h \to 0} \frac{f(x_1, \ldots, x_{i-1}, x_i+h, x_{i+1}, \ldots, x_n) - f(x_1, \ldots, x_n)}{h}\]
+  also written \(f_{x_i}=f_i=D_if\). For \(f(x,y,z)\) this gives, for instance,
+  \[f_x(x,y,z)=\lim_{h\to0}\frac{f(x+h,y,z)-f(x,y,z)}{h}.\]
+  To compute it, treat all variables except \(x_i\) as constants.
+  For \(w=f(x,y,z)\), \(f_x=\partial w/\partial x\) is the rate of change of \(w\) with respect to \(x\) when \(y\) and \(z\) are held fixed; there is no graph to picture, since it would lie in four-dimensional space.</p>
+</div>
+<div class="statement" id="ex-14-3-13">
+  <p><span class="label">Example 14.3.13</span> Find \(f_x\), \(f_y\), \(f_z\) if \(f(x,y,z)=e^{xy}\ln z\).</p>
+</div>
+<div class="pad" id="ex-14-3-13-pad"></div>
+<details class="sol" id="ex-14-3-13-sol">
+  <summary>Solution</summary>
+  <p>\(f_x=y\,e^{xy}\ln z\), \(f_y=x\,e^{xy}\ln z\), \(f_z=\dfrac{e^{xy}}{z}\).</p>
+</details>
+<h3 id="h6">Higher derivatives</h3>
+<div class="box" id="st-14-3-14">
+  <p><span class="name">Definition 14.3.14</span><span class="title">(Second partial derivatives)</span> For \(z=f(x,y)\), the <em>second partial derivatives</em> are
+  \begin{align*}
+    (f_x)_x&amp;=f_{xx}=f_{11}=\frac{\partial^2f}{\partial x^2}, &amp;
+    (f_x)_y&amp;=f_{xy}=f_{12}=\frac{\partial^2f}{\partial y\,\partial x},\\
+    (f_y)_x&amp;=f_{yx}=f_{21}=\frac{\partial^2f}{\partial x\,\partial y}, &amp;
+    (f_y)_y&amp;=f_{yy}=f_{22}=\frac{\partial^2f}{\partial y^2}.
+  \end{align*}
+  In \(f_{xy}\) one differentiates first with respect to \(x\), then \(y\); the Leibniz notation \(\partial^2 f/\partial y\,\partial x\) lists the variables in the opposite order. Third and higher order derivatives are defined the same way, e.g. \(f_{xyy}=(f_{xy})_y=\dfrac{\partial^3f}{\partial y^2\,\partial x}\).</p>
+</div>
+<div class="box" id="st-14-3-15">
+  <p><span class="name">Theorem 14.3.15</span><span class="title">(Clairaut's Theorem)</span> Suppose \(f\) is defined on a disk \(D\) containing the point \((a,b)\). If \(f_{xy}\) and \(f_{yx}\) are both continuous on \(D\), then \(f_{xy}(a,b)=f_{yx}(a,b)\).</p>
+</div>
+<div class="remark" id="r2">
+  <p><span class="label">Remark.</span> Consequently, for continuous higher-order partial derivatives the order of differentiation does not matter; for example \(f_{xyy}=f_{yxy}=f_{yyx}\). This lets you choose the easiest order.</p>
+</div>
+<div class="statement" id="ex-14-3-16">
+  <p><span class="label">Example 14.3.16</span> Find all second partial derivatives of \(f(x,y)=x^3+x^2y^3-2y^2\).</p>
+</div>
+<div class="pad" id="ex-14-3-16-pad"></div>
+<details class="sol" id="ex-14-3-16-sol">
+  <summary>Solution</summary>
+  <p>\(f_x=3x^2+2xy^3\) and \(f_y=3x^2y^2-4y\). Then
+  \begin{align*}
+    f_{xx}&amp;=6x+2y^3, &amp; f_{xy}&amp;=6xy^2,\\
+    f_{yx}&amp;=6xy^2, &amp; f_{yy}&amp;=6x^2y-4.
+  \end{align*}
+  Note \(f_{xy}=f_{yx}\), as Clairaut's Theorem predicts.</p>
+</details>
+<div class="statement" id="ex-14-3-17">
+  <p><span class="label">Example 14.3.17</span> Calculate \(f_{xxyz}\) if \(f(x,y,z)=\sin(3x+yz)\).</p>
+</div>
+<div class="pad" id="ex-14-3-17-pad"></div>
+<details class="sol" id="ex-14-3-17-sol">
+  <summary>Solution</summary>
+  <p>Differentiate in the order \(x,x,y,z\):
+  \begin{align*}
+    f_x&amp;=3\cos(3x+yz),\\
+    f_{xx}&amp;=-9\sin(3x+yz),\\
+    f_{xxy}&amp;=-9z\cos(3x+yz),\\
+    f_{xxyz}&amp;=-9\cos(3x+yz)+9yz\sin(3x+yz),
+  \end{align*}
+  where the last step uses the product rule in \(z\).</p>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="h7">14.4 Tangent Planes and Linear Approximations</h2>
+<h3 id="h8">Tangent planes</h3>
+<div class="box" id="st-14-4-1">
+  <p><span class="name">Definition 14.4.1</span><span class="title">(Tangent plane)</span> Let \(S\) be the surface \(z=f(x,y)\), where \(f\) has continuous first partial derivatives, and let \(P(x_0,y_0,z_0)\) be on \(S\). Let \(T_1\) and \(T_2\) be the tangent lines at \(P\) to the traces of \(S\) in the planes \(y=y_0\) and \(x=x_0\). The <em>tangent plane</em> to \(S\) at \(P\) is the plane containing \(T_1\) and \(T_2\). (In Section 14.6 one shows it also contains the tangent line at \(P\) to every curve on \(S\) through \(P\); it is the plane that best approximates \(S\) near \(P\).)</p>
+</div>
+<div class="box" id="st-14-4-2">
+  <p><span class="name">Theorem 14.4.2</span><span class="title">(Equation of the tangent plane)</span> If \(f\) has continuous partial derivatives, the tangent plane to \(z=f(x,y)\) at \(P(x_0,y_0,z_0)\) is
+  \[z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0).\]</p>
+</div>
+<div class="remark" id="r3">
+  <p><span class="label">Remark.</span> Compare with the tangent line \(y-y_0=f'(x_0)(x-x_0)\). Setting \(y=y_0\) in the plane gives the line \(T_1\) of slope \(f_x\); setting \(x=x_0\) gives \(T_2\) of slope \(f_y\).</p>
+</div>
+<div class="statement" id="ex-14-4-3">
+  <p><span class="label">Example 14.4.3</span> Find the tangent plane to the elliptic paraboloid \(z=2x^2+y^2\) at \((1,1,3)\).</p>
+</div>
+<div class="pad" id="ex-14-4-3-pad"></div>
+<details class="sol" id="ex-14-4-3-sol">
+  <summary>Solution</summary>
+  <p>\(f_x=4x\), \(f_y=2y\), so \(f_x(1,1)=4\), \(f_y(1,1)=2\). Then
+  \[z-3=4(x-1)+2(y-1),\qquad\text{i.e.}\qquad z=4x+2y-3.\]</p>
+</details>
+<div class="statement" id="ex-14-4-4">
+  <p><span class="label">Example 14.4.4</span> Find the tangent plane to \(z=x\sin(x+y)\) at \((-1,1,0)\).</p>
+</div>
+<div class="pad" id="ex-14-4-4-pad"></div>
+<details class="sol" id="ex-14-4-4-sol">
+  <summary>Solution</summary>
+  <p>Check: \(z=-1\cdot\sin 0=0\). Next \(f_x=\sin(x+y)+x\cos(x+y)\) and \(f_y=x\cos(x+y)\), so \(f_x(-1,1)=0+(-1)(1)=-1\) and \(f_y(-1,1)=-1\). The plane is
+  \[z-0=-(x+1)-(y-1),\qquad\text{i.e.}\qquad z=-x-y.\]</p>
+</details>
+<h3 id="h9">Linear approximations</h3>
+<div class="box" id="st-14-4-5">
+  <p><span class="name">Definition 14.4.5</span><span class="title">(Linearization)</span> The <em>linearization</em> of \(f\) at \((a,b)\) is the linear function
+  \[L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b),\]
+  whose graph is the tangent plane at \((a,b,f(a,b))\). The approximation
+  \[f(x,y)\approx f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\]
+  is the <em>linear approximation</em> (or <em>tangent plane approximation</em>) of \(f\) at \((a,b)\); it is good for \((x,y)\) near \((a,b)\).</p>
+</div>
+<div class="statement" id="ex-14-4-6">
+  <p><span class="label">Example 14.4.6</span> For \(f(x,y)=2x^2+y^2\) at \((1,1)\), the linearization is \(L(x,y)=4x+2y-3\). Compare \(L\) and \(f\) at \((1.1,0.95)\) and at \((2,3)\).</p>
+</div>
+<div class="pad" id="ex-14-4-6-pad"></div>
+<details class="sol" id="ex-14-4-6-sol">
+  <summary>Solution</summary>
+  <p>\(L(1.1,0.95)=4.4+1.9-3=3.3\), while \(f(1.1,0.95)=2(1.21)+0.9025=3.3225\): very close.
+  \(L(2,3)=8+6-3=11\), but \(f(2,3)=8+9=17\): a poor approximation, since \((2,3)\) is far from \((1,1)\).</p>
+</details>
+<div class="box" id="st-14-4-7">
+  <p><span class="name">Definition 14.4.7</span><span class="title">(Increment)</span> For \(z=f(x,y)\), the <em>increment</em> of \(z\) when \(x\) changes from \(a\) to \(a+\Delta x\) and \(y\) from \(b\) to \(b+\Delta y\) is
+  \[\Delta z=f(a+\Delta x,b+\Delta y)-f(a,b).\]</p>
+</div>
+<div class="remark" id="r4">
+  <p><span class="label">Remark.</span> For \(y=f(x)\) differentiable at \(a\), the increment is \(\Delta y=f(a+\Delta x)-f(a)=f'(a)\Delta x+\varepsilon\Delta x\) with \(\varepsilon\to0\) as \(\Delta x\to0\); the next definition is the two-variable analogue.</p>
+</div>
+<div class="box" id="st-14-4-8">
+  <p><span class="name">Definition 14.4.8</span><span class="title">(Differentiable function)</span> A function \(z=f(x,y)\) is <em>differentiable at \((a,b)\)</em> if
+  \[\Delta z=f_x(a,b)\,\Delta x+f_y(a,b)\,\Delta y+\varepsilon_1\Delta x+\varepsilon_2\Delta y,\]
+  where \(\varepsilon_1,\varepsilon_2\) are functions of \((\Delta x,\Delta y)\) with \(\varepsilon_1,\varepsilon_2\to0\) as \((\Delta x,\Delta y)\to(0,0)\).</p>
+</div>
+<div class="remark" id="r5">
+  <p><span class="label">Remark.</span> Differentiability says exactly that the linear approximation is good near \((a,b)\).
+  Existence of \(f_x\) and \(f_y\) alone is not enough: for \(f(x,y)=\dfrac{xy}{x^2+y^2}\) with \(f(0,0)=0\), both \(f_x(0,0)\) and \(f_y(0,0)\) exist and equal \(0\), but \(f=\tfrac12\) along the line \(y=x\) (\(x\ne 0\)), so the approximation \(f\approx0\) fails near the origin. (Here \(f_x\) and \(f_y\) are not continuous at \((0,0)\), so the theorem below does not apply.)</p>
+</div>
+<div class="box" id="st-14-4-9">
+  <p><span class="name">Theorem 14.4.9</span><span class="title">(Sufficient condition for differentiability)</span> If the partial derivatives \(f_x\) and \(f_y\) exist near \((a,b)\) and are continuous at \((a,b)\), then \(f\) is differentiable at \((a,b)\).</p>
+</div>
+<div class="statement" id="ex-14-4-10">
+  <p><span class="label">Example 14.4.10</span> Show that \(f(x,y)=xe^{xy}\) is differentiable at \((1,0)\), find its linearization there, and use it to approximate \(f(1.1,-0.1)\).</p>
+</div>
+<div class="pad" id="ex-14-4-10-pad"></div>
+<details class="sol" id="ex-14-4-10-sol">
+  <summary>Solution</summary>
+  <p>\(f_x=e^{xy}+xye^{xy}\) and \(f_y=x^2e^{xy}\); both are continuous everywhere, so \(f\) is differentiable at \((1,0)\) by the theorem. Here \(f(1,0)=1\), \(f_x(1,0)=1\), \(f_y(1,0)=1\), so
+  \[L(x,y)=1+1\cdot(x-1)+1\cdot(y-0)=x+y.\]
+  Then \(f(1.1,-0.1)\approx 1.1-0.1=1\). (The true value is \(1.1e^{-0.11}\approx0.98542\).)</p>
+</details>
+<h3 id="h10">Differentials</h3>
+<div class="box" id="st-14-4-11">
+  <p><span class="name">Definition 14.4.11</span><span class="title">(Differential)</span> For a differentiable function of one variable, \(dx\) is an independent variable and \(\dif y=f'(x)\dif x\).
+  For a differentiable function \(z=f(x,y)\), the differentials \(\dif x\) and \(\dif y\) are independent variables (they may take any values), and the <em>differential</em> (or <em>total differential</em>) of \(z\) is
+  \[\dif z=f_x(x,y)\dif x+f_y(x,y)\dif y=\frac{\partial z}{\partial x}\dif x+\frac{\partial z}{\partial y}\dif y.\]
+  (Sometimes written \(\dif f\).) Taking \(\dif x=\Delta x=x-a\) and \(\dif y=\Delta y=y-b\) gives \(\dif z=f_x(a,b)(x-a)+f_y(a,b)(y-b)\), so the linear approximation reads \(f(x,y)\approx f(a,b)+\dif z\), i.e. \(\Delta z\approx\dif z\).</p>
+</div>
+<div class="remark" id="r6">
+  <p><span class="label">Remark.</span> Geometrically, \(\dif z\) is the change in height of the tangent plane, while \(\Delta z\) is the change in height of the surface, when \((x,y)\) moves from \((a,b)\) to \((a+\Delta x,b+\Delta y)\). The one-variable picture is in Figure&nbsp;2: \(\Delta y=\dif y+(\Delta y-\dif y)\), where the second term is the error of the tangent line approximation.</p>
+</div>
+<div class="fig" id="fig-2">
+  <div class="fig-row"><img src="fig/day01/differential-1d.svg" alt="One variable: along the tangent line (red) at a the height changes by \dif y; along the curve it changes by \Delta y, which is \dif y plus the small gap \Delta y-\dif y (purple). For a function of two variables, \dif z and \Delta z play the same roles with the tangent plane in place of the tangent line." style="width: 50%"></div>
+  <p class="figcap"><b>Figure 2.</b> One variable: along the tangent line (red) at \(a\) the height changes by \(\dif y\); along the curve it changes by \(\Delta y\), which is \(\dif y\) plus the small gap \(\Delta y-\dif y\) (purple). For a function of two variables, \(\dif z\) and \(\Delta z\) play the same roles with the tangent plane in place of the tangent line.</p>
+</div>
+<div class="statement" id="ex-14-4-12">
+  <p><span class="label">Example 14.4.12</span> (a) Find the differential \(\dif z\) if \(z=f(x,y)=x^2+3xy-y^2\).
+  (b) If \(x\) changes from 2 to 2.05 and \(y\) from 3 to 2.96, compare \(\Delta z\) and \(\dif z\).</p>
+</div>
+<div class="pad" id="ex-14-4-12-pad"></div>
+<details class="sol" id="ex-14-4-12-sol">
+  <summary>Solution</summary>
+  <p>(a) \(\dif z=(2x+3y)\dif x+(3x-2y)\dif y\).</p>
+  <p>(b) Take \(x=2\), \(\dif x=\Delta x=0.05\), \(y=3\), \(\dif y=\Delta y=-0.04\):
+  \[\dif z=(4+9)(0.05)+(6-6)(-0.04)=0.65.\]
+  The actual increment is
+  \[\Delta z=f(2.05,2.96)-f(2,3)=(4.2025+18.204-8.7616)-13=0.6449.\]
+  So \(\Delta z\approx\dif z\), and \(\dif z\) was much easier to compute.</p>
+</details>
+<h3 id="h11">Functions of three or more variables</h3>
+<div class="box" id="st-14-4-13">
+  <p><span class="name">Definition 14.4.13</span><span class="title">(Linearization and differential in three variables)</span> A function \(w=f(x,y,z)\) is differentiable at \((a,b,c)\) if \(\Delta w\) can be written as \(f_x\Delta x+f_y\Delta y+f_z\Delta z+\varepsilon_1\Delta x+\varepsilon_2\Delta y+\varepsilon_3\Delta z\) with all \(\varepsilon_i\to0\) as \((\Delta x,\Delta y,\Delta z)\to\mathbf 0\). For such a function, the linearization at \((a,b,c)\) is
+  \[L(x,y,z)=f(a,b,c)+f_x(a,b,c)(x-a)+f_y(a,b,c)(y-b)+f_z(a,b,c)(z-c),\]
+  and \(f\approx L\) near \((a,b,c)\). The increment is
+  \(\Delta w=f(x+\Delta x,y+\Delta y,z+\Delta z)-f(x,y,z)\), and the differential is
+  \[\dif w=\frac{\partial w}{\partial x}\dif x+\frac{\partial w}{\partial y}\dif y+\frac{\partial w}{\partial z}\dif z.\]</p>
+</div>
+<div class="statement" id="ex-14-4-14">
+  <p><span class="label">Example 14.4.14</span> Find the linearization of \(f(x,y,z)=\sqrt{x^2+y^2+z^2}\) at \((3,2,6)\) and use it to approximate \(\sqrt{(3.02)^2+(1.97)^2+(5.99)^2}\).</p>
+</div>
+<div class="pad" id="ex-14-4-14-pad"></div>
+<details class="sol" id="ex-14-4-14-sol">
+  <summary>Solution</summary>
+  <p>\(f(3,2,6)=\sqrt{9+4+36}=7\). The partials are \(f_x=x/f\), \(f_y=y/f\), \(f_z=z/f\), so \(f_x=3/7\), \(f_y=2/7\), \(f_z=6/7\) at the point. Hence
+  \[L(x,y,z)=7+\tfrac37(x-3)+\tfrac27(y-2)+\tfrac67(z-6).\]
+  With \((x,y,z)=(3.02,1.97,5.99)\):
+  \[L=7+\tfrac37(0.02)+\tfrac27(-0.03)+\tfrac67(-0.01)=7+\frac{0.06-0.06-0.06}{7}\approx6.9914.\]
+  (The true value is \(\approx6.9915\).)</p>
+</details>
+
+</body>
+</html>
