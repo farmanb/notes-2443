@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math 2443 Notes, Day 03</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="ink.css">
+  <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
+  <script>
+    sagecell.makeSagecell({
+      inputLocation: '.sage',
+      evalButtonText: 'Evaluate',
+      linked: true,
+      hide: ['permalink']
+    });
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="ink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\begin{align*}', right: '\\end{align*}', display: true }
+        ],
+        // The macros from style.sty and the day's preamble.
+        macros: {
+          "\\R": "\\mathbb{R}",
+          "\\abs": "\\left|#1\\right|",
+          "\\zero": "\\mathbf{0}"
+        },
+        ignoredClasses: ['sage', 'sagecell']
+      });
+    });
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>Math 2443 Notes, Day 03</h1>
+  <p class="lede">December 10, 2026. Every Sage cell can be edited: press Evaluate (or Shift+Enter) to run it, and reload the page to restore the original code.</p>
+</header>
+<nav>
+  <a href="#h1">14.7 Maximum and Minimum Values</a>
+  <a href="#h2" class="sub">Absolute maximum and minimum values</a>
+  <a href="#h3">14.8 Lagrange Multipliers</a>
+  <a href="#h4" class="sub">Two constraints</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="h1">14.7 Maximum and Minimum Values</h2>
+<div class="box" id="st-14-7-1">
+  <p><span class="name">Definition 14.7.1</span><span class="title">(Local extrema)</span> Let \(f\) be a function of two variables.</p>
+  <ul><li>\(f\) has a <em>local maximum</em> at \((a,b)\) if \(f(x,y)\le f(a,b)\) for all \((x,y)\) in some disk centered at \((a,b)\); the number \(f(a,b)\) is a <em>local maximum value</em>.</li><li>\(f\) has a <em>local minimum</em> at \((a,b)\) if \(f(x,y)\ge f(a,b)\) for all \((x,y)\) in some disk centered at \((a,b)\); the number \(f(a,b)\) is a <em>local minimum value</em>.</li></ul>
+</div>
+<div class="box" id="st-14-7-2">
+  <p><span class="name">Theorem 14.7.2</span><span class="title">(Fermat's Theorem, two variables)</span> If \(f\) has a local maximum or local minimum at \((a,b)\), and the first-order partial derivatives of \(f\) exist at \((a,b)\), then
+  \[f_x(a,b)=0 \quad\text{and}\quad f_y(a,b)=0,\]
+  that is, \(\nabla f(a,b)=\zero\).</p>
+</div>
+<div class="remark" id="r1">
+  <p><span class="label">Remark.</span> Geometrically: at a local extremum the tangent plane, if it exists, is horizontal. The theorem is the reason we look for extrema only at critical points.</p>
+</div>
+<div class="box" id="st-14-7-3">
+  <p><span class="name">Definition 14.7.3</span><span class="title">(Critical point)</span> A point \((a,b)\) in the domain of \(f\) is a <em>critical point</em> (or <em>stationary point</em>) of \(f\) if either \(f_x(a,b)=0\) and \(f_y(a,b)=0\), or at least one of these partial derivatives does not exist at \((a,b)\).</p>
+</div>
+<div class="para" id="p1">
+  <p>Thus every local extremum occurs at a critical point, but not every critical point is an extremum. A critical point that is neither a local maximum nor a local minimum is a <em>saddle point</em>: near it, \(f\) takes values both larger and smaller than \(f(a,b)\).</p>
+</div>
+<div class="statement" id="ex-14-7-4">
+  <p><span class="label">Example 14.7.4</span> Find the extreme values of \(f(x,y)=x^2+y^2-2x-6y+14\).</p>
+</div>
+<div class="cell" id="ex-14-7-4-c1">
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x^2 + y^2 - 2*x - 6*y + 14
+a, b = 1, 3                        # the critical point
+c = f(x=a, y=b)
+
+S = plot3d(f, (x, a-2, a+2), (y, b-2, b+2), color='lightblue', opacity=0.85)
+T = plot3d(c, (x, a-2, a+2), (y, b-2, b+2), color='orange', opacity=0.4)   # tangent plane
+P = point3d((a, b, c), size=25, color='red')
+show(S + T + P)
+</script></div>
+</div>
+<div class="pad" id="ex-14-7-4-pad"></div>
+<details class="sol" id="ex-14-7-4-sol">
+  <summary>Solution</summary>
+  <p>We have \(f_x=2x-2\) and \(f_y=2y-6\), which vanish only at \((1,3)\), the only critical point. Completing the square,
+  \[f(x,y)=4+(x-1)^2+(y-3)^2\ge 4,\]
+  with equality only at \((1,3)\). So \(f(1,3)=4\) is a local minimum value, and in fact the absolute minimum. There is no maximum. (The graph is a paraboloid with vertex \((1,3,4)\).)</p>
+</details>
+<div class="statement" id="ex-14-7-5">
+  <p><span class="label">Example 14.7.5</span> Find the extreme values of \(f(x,y)=y^2-x^2\).</p>
+</div>
+<div class="cell" id="ex-14-7-5-c1">
+<div class="sage"><script type="text/x-sage">
+x, y, t = var('x y t')
+f = y^2 - x^2
+
+S = plot3d(f, (x, -2, 2), (y, -2, 2), color='lightblue', opacity=0.85)
+T = plot3d(0, (x, -2, 2), (y, -2, 2), color='orange', opacity=0.4)         # tangent plane
+P = point3d((0, 0, 0), size=25, color='red')
+# the traces over the x-axis and over the y-axis
+Cx = parametric_plot3d((t, 0, f(x=t, y=0)), (t, -2, 2), color='blue', thickness=6)
+Cy = parametric_plot3d((0, t, f(x=0, y=t)), (t, -2, 2), color='green', thickness=6)
+show(S + T + P + Cx + Cy)
+</script></div>
+</div>
+<div class="pad" id="ex-14-7-5-pad"></div>
+<details class="sol" id="ex-14-7-5-sol">
+  <summary>Solution</summary>
+  <p>Here \(f_x=-2x\) and \(f_y=2y\), so the only critical point is \((0,0)\), where \(f=0\). On the \(x\)-axis (\(y=0\), \(x\neq0\)) we have \(f=-x^2&lt;0\), while on the \(y\)-axis (\(x=0\), \(y\ne0\)) we have \(f=y^2&gt;0\). Every disk about the origin contains points where \(f\) is positive and points where it is negative, so \(f(0,0)=0\) is not an extreme value. The origin is a saddle point and \(f\) has no extreme values.</p>
+</details>
+<div class="box" id="st-14-7-6">
+  <p><span class="name">Theorem 14.7.6</span><span class="title">(Second Derivatives Test)</span> Suppose the second-order partial derivatives of \(f\) are continuous on a disk centered at \((a,b)\), and \(f_x(a,b)=f_y(a,b)=0\). Put
+  \[D=D(a,b)=f_{xx}(a,b)\,f_{yy}(a,b)-\bigl[f_{xy}(a,b)\bigr]^2=\begin{vmatrix} f_{xx}&amp;f_{xy}\\ f_{yx}&amp;f_{yy}\end{vmatrix}.\]</p>
+  <ol type="a"><li>If \(D&gt;0\) and \(f_{xx}(a,b)&gt;0\), then \(f(a,b)\) is a local minimum.</li><li>If \(D&gt;0\) and \(f_{xx}(a,b)&lt;0\), then \(f(a,b)\) is a local maximum.</li><li>If \(D&lt;0\), then \((a,b)\) is a saddle point.</li></ol>
+</div>
+<div class="remark" id="r2">
+  <p><span class="label">Remark.</span> If \(D=0\) the test gives no information. For instance \(x^4+y^4\), \(-x^4-y^4\) and \(x^4-y^4\) all have \(D(0,0)=0\), and the origin is a minimum, a maximum and a saddle point respectively. When \(D&gt;0\), \(f_{xx}\) and \(f_{yy}\) have the same sign, so either may be used in (a) and (b).</p>
+</div>
+<div class="para" id="p2">
+  <p><b>Procedure.</b> (1) Compute \(f_x,f_y\) and solve \(f_x=f_y=0\) (also note points where a derivative fails to exist). (2) Compute \(f_{xx},f_{xy},f_{yy}\) and \(D\). (3) Evaluate \(D\) and \(f_{xx}\) at each critical point and apply the test.</p>
+</div>
+<div class="statement" id="ex-14-7-7">
+  <p><span class="label">Example 14.7.7</span> Find the local maximum and minimum values and saddle points of \(f(x,y)=x^4+y^4-4xy+1\).</p>
+</div>
+<div class="cell" id="ex-14-7-7-c1">
+  <p class="cap">The graph, with the critical points in red.</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x^4 + y^4 - 4*x*y + 1
+crit = [(0, 0), (1, 1), (-1, -1)]
+
+# the graph is cut off at height 5 so that the critical points stay visible
+S = plot3d(min_symbolic(f, 5), (x, -1.6, 1.6), (y, -1.6, 1.6), color='lightblue',
+           opacity=0.85, plot_points=80, aspect_ratio=(1, 1, 0.5))
+P = sum(point3d((a, b, f(x=a, y=b)), size=25, color='red') for a, b in crit)
+show(S + P)
+</script></div>
+</div>
+<div class="pad" id="ex-14-7-7-pad"></div>
+<details class="sol" id="ex-14-7-7-sol">
+  <summary>Solution</summary>
+  <p>First derivatives: \(f_x=4x^3-4y\), \(f_y=4y^3-4x\). Setting both to zero gives \(y=x^3\) and \(x=y^3\). Substituting \(y=x^3\) into the second,
+  \[x=x^9\ \Longrightarrow\ x(x^8-1)=0\ \Longrightarrow\ x(x^4+1)(x^2-1)=0\ \Longrightarrow\ x=0,\,1,\,-1.\]
+  The critical points are \((0,0)\), \((1,1)\), \((-1,-1)\).</p>
+  <p>Second derivatives: \(f_{xx}=12x^2\), \(f_{xy}=-4\), \(f_{yy}=12y^2\), so
+  \[D(x,y)=144x^2y^2-16.\]</p>
+  <ul><li>At \((0,0)\): \(D=-16&lt;0\), a saddle point (and \(f(0,0)=1\)).</li><li>At \((1,1)\): \(D=128&gt;0\) and \(f_{xx}=12&gt;0\): local minimum, \(f(1,1)=-1\).</li><li>At \((-1,-1)\): \(D=128&gt;0\) and \(f_{xx}=12&gt;0\): local minimum, \(f(-1,-1)=-1\).</li></ul>
+</details>
+<div class="cell" id="ex-14-7-7-c2">
+  <p class="cap">The level curves. The curve \(f=1\) through the saddle point is drawn in red.</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x^4 + y^4 - 4*x*y + 1
+crit = [(0, 0), (1, 1), (-1, -1)]
+R = ((x, -1.6, 1.6), (y, -1.6, 1.6))
+
+C = contour_plot(f, *R, contours=[-0.5, 0, 0.5, 1.5, 3, 6], fill=False,
+                 labels=True, label_inline=True, label_fontsize=12,
+                 cmap='winter', plot_points=200)
+C1 = implicit_plot(f == 1, *R, color='red', linewidth=2, plot_points=300)
+P = points(crit, color='red', size=50, zorder=5)
+show(C + C1 + P, aspect_ratio=1, figsize=7)
+</script></div>
+</div>
+<div class="cell" id="ex-14-7-7-c3">
+  <p class="cap">The test at each critical point.</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x^4 + y^4 - 4*x*y + 1
+crit = [(0, 0), (1, 1), (-1, -1)]
+
+fxx, fxy, fyy = f.diff(x, x), f.diff(x, y), f.diff(y, y)
+D = (fxx*fyy - fxy^2).expand()
+print("D(x,y) =", D)
+rows = [["point", "f", "f_xx", "D"]]
+for a, b in crit:
+    rows.append([(a, b), f(x=a, y=b), fxx(x=a, y=b), D(x=a, y=b)])
+show(table(rows, header_row=True, frame=True))
+</script></div>
+</div>
+<div class="statement" id="ex-14-7-8">
+  <p><span class="label">Example 14.7.8</span> Find and classify the critical points of \(f(x,y)=10x^2y-5x^2-4y^2-x^4-2y^4\). Also find the highest point on the graph.</p>
+</div>
+<div class="pad" id="ex-14-7-8-pad"></div>
+<details class="sol" id="ex-14-7-8-sol">
+  <summary>Solution</summary>
+  <p>\(f_x=20xy-10x-4x^3=2x(10y-5-2x^2)\) and \(f_y=10x^2-8y-8y^3\). Setting \(f_x=0\) gives \(x=0\) or \(x^2=5y-2.5\).</p>
+  <p><em>Case \(x=0\).</em> Then \(f_y=-8y(1+y^2)=0\) gives \(y=0\): the point \((0,0)\).</p>
+  <p><em>Case \(x^2=5y-\tfrac52\).</em> Substituting in \(f_y=0\) gives \(50y-25-8y-8y^3=0\), i.e.
+  \[4y^3-21y+12.5=0.\]
+  This cubic has no nice roots; numerically \(y\approx-2.5452,\ 0.6468,\ 1.8984\). The first gives \(x^2&lt;0\), so it is rejected. The other two give \(x=\pm0.8567\) and \(x=\pm2.6442\).</p>
+  <p>So there are five critical points. With \(f_{xx}=20y-10-12x^2\), \(f_{yy}=-8-24y^2\), \(f_{xy}=20x\):</p>
+  <table><tr><th>point</th><th>\(f\)</th><th>\(f_{xx}\)</th><th>\(D\)</th><th>conclusion</th></tr><tr><td>\((0,0)\)</td><td>\(0\)</td><td>\(-10\)</td><td>\(80\)</td><td>local maximum</td></tr><tr><td>\((\pm2.64,\,1.90)\)</td><td>\(8.50\)</td><td>\(-55.94\)</td><td>\(2488.7\)</td><td>local maximum</td></tr><tr><td>\((\pm0.86,\,0.65)\)</td><td>\(-1.48\)</td><td>\(-5.87\)</td><td>\(-187.6\)</td><td>saddle point</td></tr></table>
+  <p>Since \(f\to-\infty\) as \(\abs{x}\) or \(\abs{y}\) grows (the dominant terms are \(-x^4-2y^4\)), the absolute maximum is the larger local maximum value: the highest points are \((\pm2.64,\,1.90,\,8.50)\).</p>
+</details>
+<div class="cell" id="ex-14-7-8-c1">
+  <p class="cap">The critical points are found numerically, and then the test is applied.</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = 10*x^2*y - 5*x^2 - 4*y^2 - x^4 - 2*y^4
+
+# x = 0 forces y = 0.  Otherwise x^2 = 5y - 5/2, where 4y^3 - 21y + 12.5 = 0.
+crit = [(0, 0)]
+for yr, mult in (4*y^3 - 21*y + 12.5).roots(ring=RR):
+    if 5*yr - 2.5 > 0:
+        xr = sqrt(5*yr - 2.5)
+        crit += [(xr, yr), (-xr, yr)]
+
+fxx, fxy, fyy = f.diff(x, x), f.diff(x, y), f.diff(y, y)
+D = fxx*fyy - fxy^2
+rows = [["point", "f", "f_xx", "D"]]
+for a, b in crit:
+    rows.append([(round(a, 4), round(b, 4)), round(f(x=a, y=b), 2),
+                 round(fxx(x=a, y=b), 2), round(D(x=a, y=b), 1)])
+show(table(rows, header_row=True, frame=True))
+</script></div>
+</div>
+<div class="cell" id="ex-14-7-8-c2">
+  <p class="cap">The graph and the level curves, with the critical points in red.</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = 10*x^2*y - 5*x^2 - 4*y^2 - x^4 - 2*y^4
+crit = [(0, 0), (2.6442, 1.8984), (-2.6442, 1.8984), (0.8567, 0.6468), (-0.8567, 0.6468)]
+R = ((x, -3.2, 3.2), (y, -1, 2.6))
+
+# the graph is cut off at height -12 so that the critical points stay visible
+S = plot3d(max_symbolic(f, -12), *R, color='lightblue', opacity=0.85, plot_points=100,
+           aspect_ratio=(1, 1, 0.2))
+P = sum(point3d((a, b, f(x=a, y=b)), size=25, color='red') for a, b in crit)
+show(S + P)
+
+C = contour_plot(f, *R, contours=[-30, -20, -10, -5, -3, -1.48, -1, -0.5, 0.5, 2, 4, 6, 8],
+                 fill=False, cmap='winter', plot_points=250)
+show(C + points(crit, color='red', size=50, zorder=5), aspect_ratio=1, figsize=8)
+</script></div>
+</div>
+<div class="statement" id="ex-14-7-9">
+  <p><span class="label">Example 14.7.9</span> Find the shortest distance from the point \((1,0,-2)\) to the plane \(x+2y+z=4\).</p>
+</div>
+<div class="pad" id="ex-14-7-9-pad"></div>
+<details class="sol" id="ex-14-7-9-sol">
+  <summary>Solution</summary>
+  <p>On the plane, \(z=4-x-2y\), so the squared distance is a function of two variables:
+  \[d^2=f(x,y)=(x-1)^2+y^2+(6-x-2y)^2.\]
+  Then \(f_x=4x+4y-14\) and \(f_y=4x+10y-24\). Setting both to \(0\) and subtracting gives \(6y=10\), so \(y=\tfrac53\) and \(x=\tfrac{11}{6}\). Also \(f_{xx}=4\), \(f_{xy}=4\), \(f_{yy}=10\), so \(D=24&gt;0\) and \(f_{xx}&gt;0\): a local minimum. It is the absolute minimum, since a closest point on the plane exists. There
+  \[d^2=\left(\tfrac56\right)^2+\left(\tfrac53\right)^2+\left(\tfrac56\right)^2=\tfrac{25+100+25}{36}=\tfrac{150}{36},\]
+  so the shortest distance is \(\tfrac{5}{6}\sqrt6\).</p>
+</details>
+<div class="statement" id="ex-14-7-10">
+  <p><span class="label">Example 14.7.10</span> A rectangular box without a lid is made from \(12\ \mathrm{m}^2\) of cardboard. Find its maximum volume.</p>
+</div>
+<div class="pad" id="ex-14-7-10-pad"></div>
+<details class="sol" id="ex-14-7-10-sol">
+  <summary>Solution</summary>
+  <p>Let the base be \(x\) by \(y\) and the height \(z\) (meters, all positive). Then \(V=xyz\) with \(2xz+2yz+xy=12\), so \(z=\dfrac{12-xy}{2(x+y)}\) and
+  \[V=\frac{12xy-x^2y^2}{2(x+y)}.\]
+  Differentiating,
+  \[V_x=\frac{y^2(12-2xy-x^2)}{2(x+y)^2},\qquad V_y=\frac{x^2(12-2xy-y^2)}{2(x+y)^2}.\]
+  Since \(x,y&gt;0\), \(V_x=V_y=0\) requires \(12-2xy-x^2=0=12-2xy-y^2\). Subtracting, \(x^2=y^2\), so \(x=y\) (both positive). Then \(12-3x^2=0\) gives \(x=y=2\), and \(z=\tfrac{12-4}{8}=1\). Physically a maximum must exist and occur at a critical point, so the maximum volume is \(V=2\cdot2\cdot1=4\ \mathrm{m}^3\).</p>
+</details>
+<h3 id="h2">Absolute maximum and minimum values</h3>
+<div class="box" id="st-14-7-11">
+  <p><span class="name">Definition 14.7.11</span><span class="title">(Absolute extrema)</span> Let \(f\) be defined on a set \(D\subseteq\R^2\) and let \((a,b)\in D\). Then \(f(a,b)\) is the <em>absolute maximum value</em> of \(f\) on \(D\) if \(f(a,b)\ge f(x,y)\) for all \((x,y)\) in \(D\), and the <em>absolute minimum value</em> if \(f(a,b)\le f(x,y)\) for all \((x,y)\) in \(D\).</p>
+</div>
+<div class="box" id="st-14-7-12">
+  <p><span class="name">Definition 14.7.12</span><span class="title">(Closed and bounded sets)</span> A <em>boundary point</em> of \(D\subseteq\R^2\) is a point \((a,b)\) such that every disk centered at \((a,b)\) contains both points of \(D\) and points not in \(D\). The set \(D\) is <em>closed</em> if it contains all of its boundary points, and <em>bounded</em> if it is contained in some disk. For example, \(\{x^2+y^2\le1\}\) is closed and bounded, while \(\{x^2+y^2&lt;1\}\) is bounded but not closed.</p>
+</div>
+<div class="box" id="st-14-7-13">
+  <p><span class="name">Theorem 14.7.13</span><span class="title">(Extreme Value Theorem)</span> If \(f\) is continuous on a closed, bounded set \(D\subseteq\R^2\), then \(f\) attains an absolute maximum value \(f(x_1,y_1)\) and an absolute minimum value \(f(x_2,y_2)\) at some points \((x_1,y_1)\) and \((x_2,y_2)\) in \(D\).</p>
+</div>
+<div class="box" id="st-14-7-14">
+  <p><span class="name">Proposition 14.7.14</span><span class="title">(Procedure for absolute extrema on a closed, bounded set)</span> Let \(f\) be continuous on a closed, bounded set \(D\).</p>
+  <ol><li>Find the values of \(f\) at the critical points of \(f\) in \(D\).</li><li>Find the extreme values of \(f\) on the boundary of \(D\).</li><li>The largest value from steps 1 and 2 is the absolute maximum; the smallest is the absolute minimum.</li></ol>
+</div>
+<div class="statement" id="ex-14-7-15">
+  <p><span class="label">Example 14.7.15</span> Find the absolute extrema of \(f(x,y)=x^2-2xy+2y\) on the rectangle \(D=\{(x,y)\mid 0\le x\le3,\ 0\le y\le2\}\).</p>
+</div>
+<div class="fig" id="fig-3">
+  <div class="fig-row"><img src="fig/day03/rectangle.svg" alt="The rectangle D with sides L_1,\dots,L_4 and the critical point (1,1)." style="width: 40%"></div>
+  <p class="figcap"><b>Figure 1.</b> The rectangle \(D\) with sides \(L_1,\dots,L_4\) and the critical point \((1,1)\).</p>
+</div>
+<div class="pad" id="ex-14-7-15-pad"></div>
+<details class="sol" id="ex-14-7-15-sol">
+  <summary>Solution</summary>
+  <p>\(f\) is a polynomial and \(D\) is closed and bounded, so both extrema exist.</p>
+  <p><em>Critical points.</em> \(f_x=2x-2y=0\) and \(f_y=-2x+2=0\) give \((1,1)\), which is in \(D\); \(f(1,1)=1\).</p>
+  <p><em>Boundary.</em> Use the four sides in Figure&nbsp;1.</p>
+  <ul><li>\(L_1\) (\(y=0\)): \(f=x^2\), \(0\le x\le3\); ranges from \(0\) at \((0,0)\) to \(9\) at \((3,0)\).</li><li>\(L_2\) (\(x=3\)): \(f=9-4y\), \(0\le y\le2\); decreases from \(9\) at \((3,0)\) to \(1\) at \((3,2)\).</li><li>\(L_3\) (\(y=2\)): \(f=x^2-4x+4=(x-2)^2\), \(0\le x\le3\); minimum \(0\) at \((2,2)\), maximum \(4\) at \((0,2)\).</li><li>\(L_4\) (\(x=0\)): \(f=2y\), \(0\le y\le2\); ranges from \(0\) to \(4\).</li></ul>
+  <p><em>Compare.</em> The values found are \(1,0,9,1,0,4\). The absolute maximum is \(f(3,0)=9\); the absolute minimum is \(f(0,0)=f(2,2)=0\).</p>
+</details>
+<div class="cell" id="ex-14-7-15-c1">
+  <p class="cap">The graph over the rectangle, with the graph over each side of the boundary drawn as a thick curve.</p>
+<div class="sage"><script type="text/x-sage">
+x, y, t = var('x y t')
+f = x^2 - 2*x*y + 2*y
+
+def lift(xt, yt, t0, t1, color):
+    """The curve on the graph of f lying over the plane curve (xt, yt)."""
+    return parametric_plot3d((xt, yt, f(x=xt, y=yt)), (t, t0, t1), color=color, thickness=7)
+
+S = plot3d(f, (x, 0, 3), (y, 0, 2), color='lightblue', opacity=0.8,
+           aspect_ratio=(1, 1, 0.3))
+B = (lift(t, 0, 0, 3, 'blue')        # L1: y = 0
+     + lift(3, t, 0, 2, 'green')     # L2: x = 3
+     + lift(t, 2, 0, 3, 'purple')    # L3: y = 2
+     + lift(0, t, 0, 2, 'orange'))   # L4: x = 0
+crit = point3d((1, 1, f(x=1, y=1)), size=25, color='black')
+hi = point3d((3, 0, 9), size=30, color='red')
+lo = point3d([(0, 0, 0), (2, 2, 0)], size=30, color='red')
+show(S + B + crit + hi + lo)
+</script></div>
+</div>
+<div class="statement" id="ex-14-7-16">
+  <p><span class="label">Example 14.7.16</span> Find the absolute extrema of \(f(x,y)=x^2+y^2-2x\) on the closed triangular region with vertices \((2,0)\), \((0,2)\), \((0,-2)\).</p>
+</div>
+<div class="fig" id="fig-4">
+  <div class="fig-row"><img src="fig/day03/triangle.svg" alt="The triangular region; the interior critical point is red, the two maxima blue." style="width: 40%"></div>
+  <p class="figcap"><b>Figure 2.</b> The triangular region; the interior critical point is red, the two maxima blue.</p>
+</div>
+<div class="pad" id="ex-14-7-16-pad"></div>
+<details class="sol" id="ex-14-7-16-sol">
+  <summary>Solution</summary>
+  <p><em>Critical points.</em> \(f_x=2x-2\), \(f_y=2y\) give \((1,0)\), which lies in the triangle (it is described by \(x\ge0,\ x+\abs{y}\le2\)). \(f(1,0)=-1\).</p>
+  <p><em>Boundary.</em> Three sides (Figure&nbsp;2).</p>
+  <ul><li>Left side \(x=0\), \(-2\le y\le2\): \(f=y^2\), ranging from \(0\) (at \((0,0)\)) to \(4\) (at \((0,\pm2)\)).</li><li>Upper side \(y=2-x\), \(0\le x\le2\): \(f=x^2+(2-x)^2-2x=2x^2-6x+4\). Its vertex is at \(x=\tfrac32\) with value \(2\cdot\tfrac94-9+4=-\tfrac12\); the endpoint values are \(f(0,2)=4\) and \(f(2,0)=0\).</li><li>Lower side \(y=x-2\): by the symmetry \(y\mapsto-y\) the values are the same: minimum \(-\tfrac12\) at \((\tfrac32,-\tfrac12)\), endpoint values \(4\) and \(0\).</li></ul>
+  <p><em>Compare.</em> Candidates: \(-1,\ 0,\ 4,\ -\tfrac12,\ 0\). The absolute maximum is \(4\), attained at \((0,\pm2)\); the absolute minimum is \(-1\), attained at \((1,0)\).</p>
+</details>
+<div class="cell" id="ex-14-7-16-c1">
+  <p class="cap">The graph over the triangle, with the graph over each side drawn as a thick curve.</p>
+<div class="sage"><script type="text/x-sage">
+x, y, t, s = var('x y t s')
+f = x^2 + y^2 - 2*x
+
+def lift(xt, yt, t0, t1, color):
+    return parametric_plot3d((xt, yt, f(x=xt, y=yt)), (t, t0, t1), color=color, thickness=7)
+
+# the triangle is 0 <= x <= 2, |y| <= 2 - x.  Parametrize it by x = s, y = t(2 - s).
+S = parametric_plot3d((s, t*(2 - s), f(x=s, y=t*(2 - s))), (s, 0, 2), (t, -1, 1),
+                      color='lightblue', opacity=0.8)
+B = (lift(0, t, -2, 2, 'blue')          # left side x = 0
+     + lift(t, 2 - t, 0, 2, 'green')    # upper side y = 2 - x
+     + lift(t, t - 2, 0, 2, 'purple'))  # lower side y = x - 2
+lo = point3d((1, 0, -1), size=30, color='red')
+hi = point3d([(0, 2, 4), (0, -2, 4)], size=30, color='red')
+side = point3d([(3/2, 1/2, -1/2), (3/2, -1/2, -1/2), (0, 0, 0)], size=25, color='black')
+show(S + B + lo + hi + side)
+</script></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="h3">14.8 Lagrange Multipliers</h2>
+<div class="para" id="p3">
+  <p>We now maximize or minimize a function \(f\) subject to a <em>constraint</em> (side condition) \(g=k\).</p>
+</div>
+<div class="box" id="st-14-8-1">
+  <p><span class="name">Theorem 14.8.1</span><span class="title">(Lagrange's condition, one constraint)</span> Let \(f\) and \(g\) be differentiable, and suppose \(f\) restricted to the level curve (or surface) \(g=k\) has an extreme value at a point \(P\), where \(\nabla g(P)\neq\zero\). Then there is a number \(\lambda\), the <em>Lagrange multiplier</em>, with
+  \[\nabla f(P)=\lambda\,\nabla g(P).\]</p>
+</div>
+<div class="remark" id="r3">
+  <p><span class="label">Remark.</span> Why: along any curve in \(g=k\) through \(P\), \(f\) has an extremum at \(P\), so \(\nabla f(P)\) is perpendicular to every tangent vector of the constraint; but \(\nabla g(P)\) is also perpendicular to them, hence the two gradients are parallel. Picture: the level curve of \(f\) with the extreme value just touches the constraint curve.</p>
+</div>
+<div class="box" id="st-14-8-2">
+  <p><span class="name">Proposition 14.8.2</span><span class="title">(Method of Lagrange multipliers)</span> To find the maximum and minimum values of \(f(x,y,z)\) subject to \(g(x,y,z)=k\) (assuming these exist and \(\nabla g\ne\zero\) on the constraint):</p>
+  <ol><li>Find all \(x,y,z,\lambda\) such that \(\nabla f(x,y,z)=\lambda\nabla g(x,y,z)\) and \(g(x,y,z)=k\). In components,
+    \[f_x=\lambda g_x,\quad f_y=\lambda g_y,\quad f_z=\lambda g_z,\quad g(x,y,z)=k.\]</li><li>Evaluate \(f\) at every point \((x,y,z)\) found in step 1. The largest value is the maximum and the smallest is the minimum.</li></ol>
+  <p>For two variables the system is \(f_x=\lambda g_x\), \(f_y=\lambda g_y\), \(g(x,y)=k\): three equations in \(x,y,\lambda\).</p>
+</div>
+<div class="remark" id="r4">
+  <p><span class="label">Remark.</span> We must find <em>all</em> solutions, including those with \(\lambda=0\) (these are critical points of \(f\) lying on the constraint). The value of \(\lambda\) itself is not needed. There is no universal recipe for solving the system; useful tricks are to solve each equation for \(\lambda\) (or for a variable in terms of \(\lambda\)) and equate, or to multiply equations by \(x,y,z\) to make left-hand sides match. Always check cases where a factor could be zero.</p>
+</div>
+<div class="statement" id="ex-14-8-3">
+  <p><span class="label">Example 14.8.3</span> Find the extreme values of \(f(x,y)=x^2+2y^2\) on the circle \(x^2+y^2=1\).</p>
+</div>
+<div class="cell" id="ex-14-8-3-c1">
+  <p class="cap">Move the level \(c\). The level curve \(f=c\) (blue) meets the constraint (red) for \(c\) between the minimum and the maximum, and it is tangent to the constraint at the extreme values.</p>
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x^2 + 2*y^2
+g = x^2 + y^2
+k = 1
+R = ((x, -1.8, 1.8), (y, -1.8, 1.8))
+
+@interact
+def _(c=slider(0.25, 3, 0.05, default=0.5, label='c')):
+    bg = contour_plot(f, *R, contours=[0.5, 1, 1.5, 2, 2.5, 3], fill=False,
+                      cmap='Greys_r', linestyles='dotted')
+    con = implicit_plot(g == k, *R, color='red', linewidth=2.5)
+    lev = implicit_plot(f == c, *R, color='blue', linewidth=2.5, plot_points=200)
+    show(bg + con + lev, aspect_ratio=1, figsize=7, title="f = %.2f" % c)
+</script></div>
+</div>
+<div class="pad" id="ex-14-8-3-pad"></div>
+<details class="sol" id="ex-14-8-3-sol">
+  <summary>Solution</summary>
+  <p>With \(g=x^2+y^2\), \(\nabla f=\lambda\nabla g\) reads
+  \[2x=2x\lambda,\qquad 4y=2y\lambda,\qquad x^2+y^2=1.\]
+  The first gives \(2x(1-\lambda)=0\): either \(x=0\) or \(\lambda=1\). If \(x=0\), the constraint gives \(y=\pm1\). If \(\lambda=1\), the second equation gives \(4y=2y\), so \(y=0\) and then \(x=\pm1\). Candidates: \((0,\pm1)\), \((\pm1,0)\). Then
+  \[f(0,\pm1)=2,\qquad f(\pm1,0)=1.\]
+  The maximum is \(2\) at \((0,\pm1)\) and the minimum is \(1\) at \((\pm1,0)\). In the plots these are the points where the level curves of \(f\) are tangent to the circle, and \(\nabla f\) is parallel to \(\nabla g\).</p>
+</details>
+<div class="cell" id="ex-14-8-3-c2">
+  <p class="cap">Move a point around the constraint. The arrows show the directions of \(\nabla f\) (blue) and \(\nabla g\) (red), and the blue curve is the level curve of \(f\) through the point. The gradients are parallel exactly where the level curve is tangent to the constraint.</p>
+<div class="sage"><script type="text/x-sage">
+x, y, t = var('x y t')
+f = x^2 + 2*y^2
+g = x^2 + y^2
+k = 1
+r = (cos(t), sin(t))               # a parametrization of g = k
+R = ((x, -2.2, 2.2), (y, -2.2, 2.2))
+
+gradf, gradg = f.gradient([x, y]), g.gradient([x, y])
+
+@interact
+def _(deg=slider(0, 360, 5, default=40, label='angle (degrees)')):
+    a, b = [N(w(t=deg*pi/180)) for w in r]
+    p = vector([a, b])
+    vf = vector([N(w(x=a, y=b)) for w in gradf])
+    vg = vector([N(w(x=a, y=b)) for w in gradg])
+    c = N(f(x=a, y=b))
+    con = implicit_plot(g == k, *R, color='red', linewidth=2)
+    lev = implicit_plot(f == c, *R, color='blue', linewidth=1.5, plot_points=200)
+    # only the directions are shown: grad f has length 1 and grad g has length 0.6
+    arrows = (arrow(p, p + vf/vf.norm(), color='blue', width=3)
+              + arrow(p, p + 0.6*vg/vg.norm(), color='red', width=3))
+    pt = point(p, color='black', size=60, zorder=5)
+    show(con + lev + arrows + pt, aspect_ratio=1, figsize=7,
+         title="f = %.3f at (%.3f, %.3f)" % (c, a, b))
+</script></div>
+</div>
+<div class="cell" id="ex-14-8-3-c3">
+  <p class="cap">The same problem in three dimensions. The red curve is the part of the graph of \(f\) that lies over the circle, and the constrained extrema are its highest and lowest points. The lowest point of the whole surface over the disk is at the origin.</p>
+<div class="sage"><script type="text/x-sage">
+x, y, t, s = var('x y t s')
+f = x^2 + 2*y^2
+r = (cos(t), sin(t))               # the constraint curve
+
+# the graph over the disk, in polar coordinates
+S = parametric_plot3d((s*cos(t), s*sin(t), f(x=s*cos(t), y=s*sin(t))),
+                      (s, 0, 1.3), (t, 0, 2*pi), color='lightblue', opacity=0.6)
+base = parametric_plot3d((r[0], r[1], 0), (t, 0, 2*pi), color='grey', thickness=4)
+curve = parametric_plot3d((r[0], r[1], f(x=r[0], y=r[1])), (t, 0, 2*pi),
+                          color='red', thickness=7)
+hi = point3d([(0, 1, 2), (0, -1, 2)], size=30, color='black')
+lo = point3d([(1, 0, 1), (-1, 0, 1)], size=30, color='green')
+show(S + base + curve + hi + lo)
+</script></div>
+</div>
+<div class="cell" id="ex-14-8-3-c4">
+  <p class="cap">The height of the red curve as a function of the angle.</p>
+<div class="sage"><script type="text/x-sage">
+x, y, t = var('x y t')
+f = x^2 + 2*y^2
+r = (cos(t), sin(t))
+show(plot(f(x=r[0], y=r[1]), (t, 0, 2*pi), thickness=2, color='red',
+          axes_labels=['$t$', '$f$'], ymin=0, figsize=(8, 4)))
+</script></div>
+</div>
+<div class="statement" id="ex-14-8-4">
+  <p><span class="label">Example 14.8.4</span> Find the extreme values of \(f(x,y)=xy\) on the ellipse \(4x^2+y^2=8\).</p>
+</div>
+<div class="cell" id="ex-14-8-4-c1">
+<div class="sage"><script type="text/x-sage">
+x, y = var('x y')
+f = x*y
+g = 4*x^2 + y^2
+k = 8
+R = ((x, -3.5, 3.5), (y, -3.5, 3.5))
+
+@interact
+def _(c=slider(-3, 3, 0.1, default=0.5, label='c')):
+    bg = contour_plot(f, *R, contours=[-3, -2, -1, 0, 1, 2, 3], fill=False,
+                      cmap='Greys_r', linestyles='dotted')
+    con = implicit_plot(g == k, *R, color='red', linewidth=2.5)
+    lev = implicit_plot(f == c, *R, color='blue', linewidth=2.5, plot_points=200)
+    show(bg + con + lev, aspect_ratio=1, figsize=7, title="f = %.2f" % c)
+</script></div>
+</div>
+<div class="pad" id="ex-14-8-4-pad"></div>
+<details class="sol" id="ex-14-8-4-sol">
+  <summary>Solution</summary>
+  <p>With \(g=4x^2+y^2\): \(y=8x\lambda\), \(x=2y\lambda\), \(4x^2+y^2=8\). Substituting the second into the first, \(y=16\lambda^2y\). If \(y=0\), then \(x=0\) from the second equation, which violates the constraint. So \(y\ne0\) and \(\lambda^2=\tfrac1{16}\).</p>
+  <ul><li>\(\lambda=\tfrac14\): \(y=2x\), so \(8x^2=8\), \(x=\pm1\): points \((1,2),(-1,-2)\), where \(f=2\).</li><li>\(\lambda=-\tfrac14\): \(y=-2x\), again \(x=\pm1\): points \((1,-2),(-1,2)\), where \(f=-2\).</li></ul>
+  <p>The maximum is \(2\) and the minimum is \(-2\).</p>
+</details>
+<div class="cell" id="ex-14-8-4-c2">
+<div class="sage"><script type="text/x-sage">
+x, y, t = var('x y t')
+f = x*y
+g = 4*x^2 + y^2
+k = 8
+r = (sqrt(2)*cos(t), sqrt(8)*sin(t))   # a parametrization of g = k
+R = ((x, -4, 4), (y, -4, 4))
+
+gradf, gradg = f.gradient([x, y]), g.gradient([x, y])
+
+@interact
+def _(deg=slider(0, 360, 5, default=20, label='angle (degrees)')):
+    a, b = [N(w(t=deg*pi/180)) for w in r]
+    p = vector([a, b])
+    vf = vector([N(w(x=a, y=b)) for w in gradf])
+    vg = vector([N(w(x=a, y=b)) for w in gradg])
+    c = N(f(x=a, y=b))
+    con = implicit_plot(g == k, *R, color='red', linewidth=2)
+    lev = implicit_plot(f == c, *R, color='blue', linewidth=1.5, plot_points=200)
+    # only the directions are shown: grad f has length 1 and grad g has length 0.6
+    arrows = (arrow(p, p + vf/vf.norm(), color='blue', width=3)
+              + arrow(p, p + 0.6*vg/vg.norm(), color='red', width=3))
+    pt = point(p, color='black', size=60, zorder=5)
+    show(con + lev + arrows + pt, aspect_ratio=1, figsize=7,
+         title="f = %.3f at (%.3f, %.3f)" % (c, a, b))
+</script></div>
+</div>
+<div class="statement" id="ex-14-8-5">
+  <p><span class="label">Example 14.8.5</span> A rectangular box without a lid is to be made from \(12\ \mathrm{m}^2\) of cardboard. Find the maximum volume.</p>
+</div>
+<div class="pad" id="ex-14-8-5-pad"></div>
+<details class="sol" id="ex-14-8-5-sol">
+  <summary>Solution</summary>
+  <p>Maximize \(V=xyz\) subject to \(g=2xz+2yz+xy=12\). The equations \(\nabla V=\lambda\nabla g\) are
+  \[yz=\lambda(2z+y),\quad xz=\lambda(2z+x),\quad xy=\lambda(2x+2y),\quad 2xz+2yz+xy=12.\]
+  Multiply the first by \(x\), the second by \(y\), the third by \(z\):
+  \[xyz=\lambda(2xz+xy)=\lambda(2yz+xy)=\lambda(2xz+2yz).\]
+  Here \(\lambda\ne0\), for otherwise \(yz=xz=xy=0\), contradicting the constraint. Equating the first two, \(2xz=2yz\); as \(z\ne0\), \(x=y\). Equating the second and third, \(xy=2xz\); as \(x\ne0\), \(y=2z\). So \(x=y=2z\), and the constraint gives \(12z^2=12\), \(z=1\), \(x=y=2\). The only candidate is \((2,2,1)\); since a maximum exists, \(V_{\max}=4\ \mathrm{m}^3\), agreeing with the earlier solution.</p>
+</details>
+<div class="statement" id="ex-14-8-6">
+  <p><span class="label">Example 14.8.6</span> Find the points on the sphere \(x^2+y^2+z^2=4\) closest to and farthest from \((3,1,-1)\).</p>
+</div>
+<div class="pad" id="ex-14-8-6-pad"></div>
+<details class="sol" id="ex-14-8-6-sol">
+  <summary>Solution</summary>
+  <p>Extremize the squared distance \(f=(x-3)^2+(y-1)^2+(z+1)^2\) subject to \(g=x^2+y^2+z^2=4\):
+  \[2(x-3)=2x\lambda,\quad 2(y-1)=2y\lambda,\quad 2(z+1)=2z\lambda,\quad x^2+y^2+z^2=4.\]
+  These say \(x(1-\lambda)=3\), \(y(1-\lambda)=1\), \(z(1-\lambda)=-1\); here \(\lambda\neq1\), so
+  \[x=\frac{3}{1-\lambda},\quad y=\frac1{1-\lambda},\quad z=-\frac1{1-\lambda}.\]
+  The constraint becomes \(\dfrac{9+1+1}{(1-\lambda)^2}=4\), so \((1-\lambda)^2=\tfrac{11}4\) and \(1-\lambda=\pm\tfrac{\sqrt{11}}2\). The two points are
+  \[P_\pm=\pm\left(\frac6{\sqrt{11}},\ \frac2{\sqrt{11}},\ -\frac2{\sqrt{11}}\right).\]
+  Since \(f(P_+)=(\sqrt{11}-2)^2=15-4\sqrt{11}\) and \(f(P_-)=(\sqrt{11}+2)^2=15+4\sqrt{11}\), the closest point is \(P_+=\bigl(\tfrac6{\sqrt{11}},\tfrac2{\sqrt{11}},-\tfrac2{\sqrt{11}}\bigr)\) and the farthest is \(P_-=-P_+\).</p>
+</details>
+<div class="cell" id="ex-14-8-6-c1">
+  <p class="cap">Move the squared distance \(d^2\). The level surface of \(f\) is a sphere centered at \((3,1,-1)\), and it is tangent to the constraint sphere at the closest point (\(d^2\approx 1.73\)) and at the farthest point (\(d^2\approx 28.27\)).</p>
+<div class="sage"><script type="text/x-sage">
+Q = vector([3, 1, -1])
+Pplus = 2*Q/Q.norm()               # closest point
+Pminus = -Pplus                    # farthest point
+
+@interact
+def _(d2=slider(0.5, 30, 0.5, default=6, label='d^2')):
+    con = sphere((0, 0, 0), 2, color='red', opacity=0.5)
+    lev = sphere(tuple(Q), sqrt(d2), color='lightblue', opacity=0.3)
+    pts = (point3d(tuple(Q), size=25, color='black')
+           + point3d(tuple(Pplus), size=30, color='green')
+           + point3d(tuple(Pminus), size=30, color='blue'))
+    axis = line3d([tuple(Q), tuple(Pminus)], color='black', thickness=3)
+    show(con + lev + pts + axis, frame=False)
+</script></div>
+</div>
+<div class="statement" id="ex-14-8-7">
+  <p><span class="label">Example 14.8.7</span> Find the extreme values of \(f(x,y)=x^2+2y^2\) on the disk \(x^2+y^2\le1\).</p>
+</div>
+<div class="pad" id="ex-14-8-7-pad"></div>
+<details class="sol" id="ex-14-8-7-sol">
+  <summary>Solution</summary>
+  <p>Use the procedure for absolute extrema. Interior critical points: \(f_x=2x=0\), \(f_y=4y=0\) gives \((0,0)\), with \(f=0\). On the boundary circle the values were found above by Lagrange multipliers: \(f(0,\pm1)=2\) and \(f(\pm1,0)=1\). Comparing, the maximum is \(2\) at \((0,\pm1)\) and the minimum is \(0\) at \((0,0)\).</p>
+</details>
+<h3 id="h4">Two constraints</h3>
+<div class="box" id="st-14-8-8">
+  <p><span class="name">Theorem 14.8.8</span><span class="title">(Lagrange's condition, two constraints)</span> Suppose \(f(x,y,z)\) restricted to the curve of intersection of the surfaces \(g(x,y,z)=k\) and \(h(x,y,z)=c\) has an extreme value at \(P\), where \(\nabla g(P)\) and \(\nabla h(P)\) are nonzero and not parallel. Then there are numbers \(\lambda,\mu\) (Lagrange multipliers) with
+  \[\nabla f(P)=\lambda\nabla g(P)+\mu\nabla h(P).\]</p>
+</div>
+<div class="remark" id="r5">
+  <p><span class="label">Remark.</span> Why: \(\nabla f\) is perpendicular to the curve of intersection, as are \(\nabla g\) and \(\nabla h\); the vectors perpendicular to a curve in space form a plane spanned by \(\nabla g,\nabla h\).</p>
+</div>
+<div class="box" id="st-14-8-9">
+  <p><span class="name">Proposition 14.8.9</span><span class="title">(Method, two constraints)</span> Solve the five equations in \(x,y,z,\lambda,\mu\)
+  \[f_x=\lambda g_x+\mu h_x,\quad f_y=\lambda g_y+\mu h_y,\quad f_z=\lambda g_z+\mu h_z,\quad g=k,\quad h=c,\]
+  and compare the values of \(f\) at the solutions.</p>
+</div>
+<div class="statement" id="ex-14-8-10">
+  <p><span class="label">Example 14.8.10</span> Find the maximum value of \(f(x,y,z)=x+2y+3z\) on the curve of intersection of the plane \(x-y+z=1\) and the cylinder \(x^2+y^2=1\).</p>
+</div>
+<div class="pad" id="ex-14-8-10-pad"></div>
+<details class="sol" id="ex-14-8-10-sol">
+  <summary>Solution</summary>
+  <p>Take \(g=x-y+z\), \(h=x^2+y^2\). The system is
+  \[1=\lambda+2x\mu,\quad 2=-\lambda+2y\mu,\quad 3=\lambda,\quad x-y+z=1,\quad x^2+y^2=1.\]
+  The third equation gives \(\lambda=3\). Then \(2x\mu=-2\) and \(2y\mu=5\), so \(x=-\tfrac1\mu\) and \(y=\tfrac5{2\mu}\) (note \(\mu\neq0\)). Substituting in \(x^2+y^2=1\):
+  \[\frac1{\mu^2}+\frac{25}{4\mu^2}=1\ \Longrightarrow\ \mu^2=\frac{29}4,\quad \mu=\pm\frac{\sqrt{29}}2.\]
+  Hence \(x=\mp\tfrac2{\sqrt{29}}\), \(y=\pm\tfrac5{\sqrt{29}}\), and from the plane, \(z=1-x+y=1\pm\tfrac7{\sqrt{29}}\). The values of \(f\) are
+  \[\mp\frac2{\sqrt{29}}+2\left(\pm\frac5{\sqrt{29}}\right)+3\left(1\pm\frac7{\sqrt{29}}\right)=3\pm\frac{29}{\sqrt{29}}=3\pm\sqrt{29}.\]
+  The maximum value is \(3+\sqrt{29}\) (and the minimum is \(3-\sqrt{29}\)).</p>
+</details>
+<div class="cell" id="ex-14-8-10-c1">
+  <p class="cap">The level surfaces of \(f\) are parallel planes. Move the level \(c\) until the plane \(f=c\) (blue) just touches the curve of intersection (black).</p>
+<div class="sage"><script type="text/x-sage">
+x, y, u, v, t = var('x y u v t')
+
+cyl = parametric_plot3d((cos(u), sin(u), v), (u, 0, 2*pi), (v, -1.5, 3.5),
+                        color='red', opacity=0.3)
+pl = plot3d(1 - x + y, (x, -1.6, 1.6), (y, -1.6, 1.6), color='orange', opacity=0.3)
+curve = parametric_plot3d((cos(t), sin(t), 1 - cos(t) + sin(t)), (t, 0, 2*pi),
+                          color='black', thickness=7)
+s = sqrt(29.0)
+hi = point3d((-2/s, 5/s, 1 + 7/s), size=30, color='green')
+lo = point3d((2/s, -5/s, 1 - 7/s), size=30, color='purple')
+
+@interact
+def _(c=slider(-4, 10, 0.25, default=3, label='c')):
+    lev = plot3d((c - x - 2*y)/3, (x, -1.6, 1.6), (y, -1.6, 1.6),
+                 color='blue', opacity=0.4)
+    show(cyl + pl + curve + hi + lo + lev, aspect_ratio=1)
+</script></div>
+</div>
+<div class="cell" id="ex-14-8-10-c2">
+  <p class="cap">The value of \(f\) along the curve of intersection, as a function of the angle around the cylinder.</p>
+<div class="sage"><script type="text/x-sage">
+t = var('t')
+X, Y, Z = cos(t), sin(t), 1 - cos(t) + sin(t)
+h = X + 2*Y + 3*Z
+show(plot(h, (t, 0, 2*pi), thickness=2, axes_labels=['$t$', '$f$'], figsize=(8, 4))
+     + line([(0, 3 + sqrt(29.0)), (2*pi, 3 + sqrt(29.0))], color='green', linestyle='--')
+     + line([(0, 3 - sqrt(29.0)), (2*pi, 3 - sqrt(29.0))], color='purple', linestyle='--'))
+</script></div>
+</div>
+
+</body>
+</html>
