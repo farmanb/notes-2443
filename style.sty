@@ -1,109 +1,23 @@
-%Packages
-%% \usepackage{cite}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{enumerate}
 \usepackage{amsaddr}
 \usepackage{graphicx}
-\usepackage{multicol}
-\usepackage{tikz-cd}
-%% \usepackage{commath}
-
-%Formatting
-
-
-%Theorems
-\newtheorem{thm}{Theorem}
-\newtheorem{lemma}[thm]{Lemma}
-\newtheorem{prop}[thm]{Proposition}
-%% \newtheorem*{prop*}{Proposition}
-\newtheorem{cor}[thm]{Corollary}
-
-
-\theoremstyle{definition}
-\newtheorem{defn}[thm]{Definition}
-\newtheorem{ex}[thm]{Exercise}
-\newtheorem{example}[thm]{Example}
-%% \newtheorem*{examples}{Examples}
-\newtheorem*{rmk}{Remark}
-\newtheorem*{convention}{Convention}
-
-%Graphics
-\graphicspath{{../prefig/output/}}
-
-\newcommand{\Span}[1]{\operatorname{Span}\left\{#1\right\}}
-
-%graphing
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-%\usepgfplotslibrary{polar}
-%\usepgflibrary{shapes.geometric}
-%% \usetikzlibrary{calc}
-%% \pgfplotsset{my style/.append style={axis x line = middle,axis y line = middle,xlabel={$x$},ylabel={$y$}}}
 
-%Names
-%% \newcommand{\rad}[1]{\operatorname{rad}\left(#1\right)}
-%% \newcommand{\Spec}[1]{\operatorname{Spec}\left(#1\right)}
-%% \newcommand{\p}{\mathfrak{p}}
-%% \newcommand{\q}{\mathfrak{q}}
-%% \newcommand{\m}{\mathfrak{m}}
-%% \newcommand{\OX}{\mathcal{O}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{example}[thm]{Example}
+\newtheorem*{rmk}{Remark}
 
-%% Arrows
-\newcommand\mapsfrom{\mathrel{\reflectbox{\ensuremath{\mapsto}}}}
+\graphicspath{{../prefig/output/}}
 
-%% Fields and Rings
-\newcommand{\N}{\mathbb{N}}
-\newcommand{\Z}{\mathbb{Z}}
-\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\CC}{\mathbb{C}}
-\newcommand{\F}{\mathbb{F}}
-
-%% Operators
-\newcommand{\id}{\operatorname{id}}
 \newcommand{\dif}{\mathop{}\!{d}}
 \newcommand{\abs}[1]{\left|#1\right|}
-%% \newcommand{\im}[1]{\operatorname{im}\left(#1\right)}
-%% \newcommand{\colim}{\operatorname{colim}}
-%% \newcommand{\Frob}{\operatorname{Frob}}
-%% \newcommand{\op}{\operatorname{op}}
-%% \newcommand{\nil}{\operatorname{nil}}
-%% \newcommand{\Aut}[1]{\operatorname{Aut}\left(#1\right)}
-%% \newcommand{\Inn}[1]{\operatorname{Inn}\left(#1\right)}
-%% \newcommand{\GL}[2]{\operatorname{GL}_{#1}\left(#2\right)}
-%% \newcommand{\SL}[2]{\operatorname{SL}_{#1}\left(#2\right)}
-%% \newcommand{\MN}[2]{\operatorname{M}_{#1}\left(#2\right)}
-%% \newcommand{\Syl}[2]{\operatorname{Syl}_{#1}\left(#2\right)}
-
-%Vectors
-\newcommand{\e}{\mathbf{e}}
-\newcommand{\uu}{\mathbf{u}}
-\newcommand{\vv}{\mathbf{v}}
-\newcommand{\w}{\mathbf{w}}
 \newcommand{\zero}{\mathbf{0}}
-
-%Categories
-%% \newcommand{\Cat}[1]{\mathcal{#1}}
-%% \newcommand{\CatName}[1]{\mathbf{\underline{#1}}}
-%% \newcommand{\Set}{\CatName{Set}}
-%% \newcommand{\CRings}{\CatName{CRings}}
-%% \newcommand{\Top}{\CatName{Top}}
-%% \newcommand{\Schemes}{\CatName{Sch}}
-%% \newcommand{\Aff}{\CatName{Aff}}
-%% \mathchardef\mhyphen="2D
-%% \newcommand{\Alg}[1]{R\mhyphen\CatName{Alg}}
-%% \newcommand{\Ab}{\CatName{Ab}}
-%% \newcommand{\Grp}{\CatName{Grp}}
-%% \newcommand{\Hom}[3]{\operatorname{Hom}_{#1}\left(#2, #3\right)}
-
-%Schemes
-%% \newcommand{\A}{\mathbb{A}}
-%% \newcommand{\PP}{\mathbb{P}}
-
-%% Colors
-\usepackage{xcolor}
-\definecolor{darkgreen}{rgb}{0.0, 0.5, 0.0}
-\definecolor{arylideyellow}{rgb}{0.91, 0.84, 0.42}
