@@ -1,0 +1,13 @@
+# Built by 'make html' and published by 'make deploy'.
+html/
+
+.DS_Store
+*~
+*.aux
+*.fls
+*.log
+*.out
+*.fdb_latexmk
+*.toc
+*.synctex.gz
+pdf/

@@ -3,7 +3,7 @@
 
 usage: python3 tex2html.py DAYDIR [DAYDIR ...]        (run from the notes directory)
 
-The page carries the ink layer (html/ink.js, html/ink.css): every example is
+The page carries the ink layer (web/ink.js, web/ink.css, copied into html/ by 'make html'): every example is
 followed by a blank writing pad, then any 'before' Sage cells, and its
 solution is collapsed until opened.
 
@@ -33,7 +33,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'html')
-STYLE = os.path.join(HERE, '..', 'style.sty')
+STYLE = os.path.join(HERE, 'style.sty')
 TEXTWIDTH_PT = 469.75          # amsart, 12pt, 1in margins
 
 NAMES = {'defn': 'Definition', 'thm': 'Theorem', 'prop': 'Proposition', 'cor': 'Corollary',
