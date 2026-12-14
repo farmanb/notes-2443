@@ -18,6 +18,9 @@ A day may have a DAYDIR/web.py that places Sage cells and adjusts figures:
     FIGS = {1: 'skip'}                  # figures (in order) to leave out
     REPLACE = [('old tex', 'new tex')]  # edits applied to the tex before converting
 
+html/index.html, the landing page, is rebuilt on every run from the day pages
+in html/: it lists each day with its date and its sections.
+
 PreFigure diagrams are copied from DAYDIR/prefig/output; TikZ pictures are
 compiled to SVG with pdflatex and pdftocairo.
 """
@@ -508,7 +511,7 @@ class Day:
         page = PAGE.replace('@@TITLE@@', title).replace('@@LEDE@@', lede.strip())
         page = page.replace('@@SAGE@@', SAGE_HEAD if self.cells else '')
         page = page.replace('@@MACROS@@', json.dumps(used, indent=10, sort_keys=True).replace('\n}', '\n        }'))
-        page = page.replace('@@NAV@@', '\n'.join(
+        page = page.replace('@@NAV@@', '  <a href="index.html" class="up">All days</a>\n' + '\n'.join(
             '  <a href="#%s"%s>%s</a>' % (s, ' class="sub"' if tag == 'h3' else '', t) for s, t, tag in nav))
         page = page.replace('@@BODY@@', body)
         os.makedirs(OUT, exist_ok=True)
@@ -523,8 +526,61 @@ class Day:
             print('   warning: ' + w)
 
 
+INDEX = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math 2443 Notes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="ink.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [{ left: '\\(', right: '\\)', display: false }]
+      });
+    });
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>Math 2443 Notes</h1>
+  <p class="lede">Lecture notes for Math 2443 at Louisiana Tech University, one page for each day of class.</p>
+</header>
+<ol class="days">
+@@DAYS@@
+</ol>
+
+</body>
+</html>
+'''
+
+
+def build_index():
+    """Write html/index.html from the day pages that are in html/."""
+    days = []
+    for f in sorted(os.listdir(OUT)):
+        m = re.fullmatch(r'day(\d+)\.html', f)
+        if not m:
+            continue
+        src = open(os.path.join(OUT, f)).read()
+        date = re.search(r'<p class="lede">([A-Z][a-z]+ \d+, \d{4})\.', src)
+        nav = re.search(r'<nav>\n(.*?)</nav>', src, re.S).group(1)
+        sections = re.findall(r'<a href="#[^"]*">(.*?)</a>', nav)
+        days.append('  <li>\n    <a class="day" href="%s">Day %s</a>%s\n%s  </li>' % (
+            f, m.group(1),
+            '\n    <span class="date">%s</span>' % date.group(1) if date else '',
+            ''.join('    <span class="topic">%s</span>\n' % t for t in sections)))
+    open(os.path.join(OUT, 'index.html'), 'w').write(INDEX.replace('@@DAYS@@', '\n'.join(days)))
+    print('index: %d days' % len(days))
+
+
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     for d in sys.argv[1:]:
         Day(d).build()
+    build_index()

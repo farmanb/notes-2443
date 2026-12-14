@@ -15,6 +15,22 @@ h3 { font-size: 21px; margin-top: 36px; }
 nav a { margin-right: 18px; display: inline-block; }
 nav a.sub { font-size: 17px; }
 .lede { color: #444; font-size: 17px; margin-top: 0; }
+nav a.up { font-size: 17px; }
+nav a.up::before { content: "\2190\00a0"; }
+
+/* Landing page: one row per day */
+.days { list-style: none; padding: 0; margin: 32px 0 0; border-top: 1px solid #999; }
+.days li {
+  display: grid; grid-template-columns: 10em 1fr; column-gap: 18px;
+  padding: 14px 0; border-bottom: 1px solid #ddd;
+}
+.days .day { grid-column: 1; grid-row: 1; font-weight: bold; }
+.days .date { grid-column: 1; grid-row: 2; color: #444; font-size: 15px; white-space: nowrap; }
+.days .topic { grid-column: 2; }
+@media (max-width: 520px) {
+  .days li { grid-template-columns: 1fr; }
+  .days .day, .days .date, .days .topic { grid-column: 1; grid-row: auto; }
+}
 
 /* Boxed statements from the textbook */
 .box {
