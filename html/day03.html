@@ -73,6 +73,7 @@
 <div class="statement" id="ex-14-7-4">
   <p><span class="label">Example 14.7.4</span> Find the extreme values of \(f(x,y)=x^2+y^2-2x-6y+14\).</p>
 </div>
+<div class="pad" id="ex-14-7-4-pad"></div>
 <div class="cell" id="ex-14-7-4-c1">
 <div class="sage"><script type="text/x-sage">
 x, y = var('x y')
@@ -86,7 +87,6 @@ P = point3d((a, b, c), size=25, color='red')
 show(S + T + P)
 </script></div>
 </div>
-<div class="pad" id="ex-14-7-4-pad"></div>
 <details class="sol" id="ex-14-7-4-sol">
   <summary>Solution</summary>
   <p>We have \(f_x=2x-2\) and \(f_y=2y-6\), which vanish only at \((1,3)\), the only critical point. Completing the square,
@@ -96,6 +96,7 @@ show(S + T + P)
 <div class="statement" id="ex-14-7-5">
   <p><span class="label">Example 14.7.5</span> Find the extreme values of \(f(x,y)=y^2-x^2\).</p>
 </div>
+<div class="pad" id="ex-14-7-5-pad"></div>
 <div class="cell" id="ex-14-7-5-c1">
 <div class="sage"><script type="text/x-sage">
 x, y, t = var('x y t')
@@ -110,7 +111,6 @@ Cy = parametric_plot3d((0, t, f(x=0, y=t)), (t, -2, 2), color='green', thickness
 show(S + T + P + Cx + Cy)
 </script></div>
 </div>
-<div class="pad" id="ex-14-7-5-pad"></div>
 <details class="sol" id="ex-14-7-5-sol">
   <summary>Solution</summary>
   <p>Here \(f_x=-2x\) and \(f_y=2y\), so the only critical point is \((0,0)\), where \(f=0\). On the \(x\)-axis (\(y=0\), \(x\neq0\)) we have \(f=-x^2&lt;0\), while on the \(y\)-axis (\(x=0\), \(y\ne0\)) we have \(f=y^2&gt;0\). Every disk about the origin contains points where \(f\) is positive and points where it is negative, so \(f(0,0)=0\) is not an extreme value. The origin is a saddle point and \(f\) has no extreme values.</p>
@@ -129,6 +129,7 @@ show(S + T + P + Cx + Cy)
 <div class="statement" id="ex-14-7-7">
   <p><span class="label">Example 14.7.7</span> Find the local maximum and minimum values and saddle points of \(f(x,y)=x^4+y^4-4xy+1\).</p>
 </div>
+<div class="pad" id="ex-14-7-7-pad"></div>
 <div class="cell" id="ex-14-7-7-c1">
   <p class="cap">The graph, with the critical points in red.</p>
 <div class="sage"><script type="text/x-sage">
@@ -143,7 +144,6 @@ P = sum(point3d((a, b, f(x=a, y=b)), size=25, color='red') for a, b in crit)
 show(S + P)
 </script></div>
 </div>
-<div class="pad" id="ex-14-7-7-pad"></div>
 <details class="sol" id="ex-14-7-7-sol">
   <summary>Solution</summary>
   <p>First derivatives: \(f_x=4x^3-4y\), \(f_y=4y^3-4x\). Setting both to zero gives \(y=x^3\) and \(x=y^3\). Substituting \(y=x^3\) into the second,
@@ -378,6 +378,7 @@ show(S + B + lo + hi + side)
 <div class="statement" id="ex-14-8-3">
   <p><span class="label">Example 14.8.3</span> Find the extreme values of \(f(x,y)=x^2+2y^2\) on the circle \(x^2+y^2=1\).</p>
 </div>
+<div class="pad" id="ex-14-8-3-pad"></div>
 <div class="cell" id="ex-14-8-3-c1">
   <p class="cap">Move the level \(c\). The level curve \(f=c\) (blue) meets the constraint (red) for \(c\) between the minimum and the maximum, and it is tangent to the constraint at the extreme values.</p>
 <div class="sage"><script type="text/x-sage">
@@ -396,7 +397,6 @@ def _(c=slider(0.25, 3, 0.05, default=0.5, label='c')):
     show(bg + con + lev, aspect_ratio=1, figsize=7, title="f = %.2f" % c)
 </script></div>
 </div>
-<div class="pad" id="ex-14-8-3-pad"></div>
 <details class="sol" id="ex-14-8-3-sol">
   <summary>Solution</summary>
   <p>With \(g=x^2+y^2\), \(\nabla f=\lambda\nabla g\) reads
@@ -465,6 +465,7 @@ show(plot(f(x=r[0], y=r[1]), (t, 0, 2*pi), thickness=2, color='red',
 <div class="statement" id="ex-14-8-4">
   <p><span class="label">Example 14.8.4</span> Find the extreme values of \(f(x,y)=xy\) on the ellipse \(4x^2+y^2=8\).</p>
 </div>
+<div class="pad" id="ex-14-8-4-pad"></div>
 <div class="cell" id="ex-14-8-4-c1">
 <div class="sage"><script type="text/x-sage">
 x, y = var('x y')
@@ -482,7 +483,6 @@ def _(c=slider(-3, 3, 0.1, default=0.5, label='c')):
     show(bg + con + lev, aspect_ratio=1, figsize=7, title="f = %.2f" % c)
 </script></div>
 </div>
-<div class="pad" id="ex-14-8-4-pad"></div>
 <details class="sol" id="ex-14-8-4-sol">
   <summary>Solution</summary>
   <p>With \(g=4x^2+y^2\): \(y=8x\lambda\), \(x=2y\lambda\), \(4x^2+y^2=8\). Substituting the second into the first, \(y=16\lambda^2y\). If \(y=0\), then \(x=0\) from the second equation, which violates the constraint. So \(y\ne0\) and \(\lambda^2=\tfrac1{16}\).</p>

@@ -4,14 +4,15 @@
 usage: python3 tex2html.py DAYDIR [DAYDIR ...]        (run from the notes directory)
 
 The page carries the ink layer (html/ink.js, html/ink.css): every example is
-followed by a blank writing pad, and its solution is collapsed until opened.
+followed by a blank writing pad, then any 'before' Sage cells, and its
+solution is collapsed until opened.
 
 A day may have a DAYDIR/web.py that places Sage cells and adjusts figures:
 
     SAGE_PAGE = 'sage/day03.html'       # page whose cells are reused, in order
     EXAMPLES = {                        # example number, in order of appearance
         3: {'fig': 4,                   # move the 4th figure under the statement
-            'before': [(3, 'caption')], # cells shown above the writing pad
+            'before': [(3, 'caption')], # cells shown below the writing pad
             'after': [(4, '')]},        # cells shown below the solution
     }
     FIGS = {1: 'skip'}                  # figures (in order) to leave out
@@ -477,10 +478,10 @@ class Day:
                     eid, self.lead(self.paras(inner), '<span class="label">%s</span>%s' % (name, title))))
                 if 'fig' in plan:
                     out.append(self.figure_html(self.figs[plan['fig'] - 1]))
+                out.append('<div class="pad" id="%s-pad"></div>' % eid)
                 before = plan.get('before', [])
                 for k, (c, cap) in enumerate(before, 1):
                     out.append(self.cell('%s-c%d' % (eid, k), c, cap))
-                out.append('<div class="pad" id="%s-pad"></div>' % eid)
                 after = [self.cell('%s-c%d' % (eid, k), c, cap)
                          for k, (c, cap) in enumerate(plan.get('after', []), len(before) + 1)]
                 pending[0] = {'id': eid, 'after': '\n'.join(after)}
