@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math 2443 Notes, Day 02</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="ink.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="ink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\begin{align*}', right: '\\end{align*}', display: true }
+        ],
+        // The macros from style.sty and the day's preamble.
+        macros: {
+          "\\abs": "\\left|#1\\right|",
+          "\\dif": "\\mathop{}\\!{d}"
+        },
+        ignoredClasses: ['sage', 'sagecell']
+      });
+    });
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>Math 2443 Notes, Day 02</h1>
+  <p class="lede">December 8, 2026.</p>
+</header>
+<nav>
+  <a href="index.html" class="up">All days</a>
+  <a href="#h1">14.5 The Chain Rule</a>
+  <a href="#h2">14.6 Directional Derivatives and the Gradient Vector</a>
+  <a href="#h3" class="sub">Tangent planes to level surfaces</a>
+  <a href="#h4" class="sub">Significance of the gradient</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="h1">14.5 The Chain Rule</h2>
+<div class="box" id="st-14-5-1">
+  <p><span class="name">Theorem 14.5.1</span><span class="title">(Chain Rule, Case 1: one independent variable)</span> Let \(z = f(x,y)\) be differentiable, and let \(x = g(t)\) and \(y = h(t)\) be differentiable functions of \(t\). Then \(z\) is a differentiable function of \(t\), and
+  \[
+    \frac{\dif z}{\dif t} = \frac{\partial z}{\partial x}\frac{\dif x}{\dif t} + \frac{\partial z}{\partial y}\frac{\dif y}{\dif t}
+    = \frac{\partial f}{\partial x}\frac{\dif x}{\dif t} + \frac{\partial f}{\partial y}\frac{\dif y}{\dif t}.
+  \]</p>
+</div>
+<div class="remark" id="r1">
+  <p><span class="label">Remark.</span> Compare with \(\dif z = \frac{\partial z}{\partial x}\dif x + \frac{\partial z}{\partial y}\dif y\): “divide by \(\dif t\).” It is not necessary to substitute \(x(t)\), \(y(t)\) into \(f\) first; we may evaluate the partials and the derivatives at the point of interest.</p>
+</div>
+<div class="statement" id="ex-14-5-2">
+  <p><span class="label">Example 14.5.2</span> If \(z = x^2y + 3xy^4\), where \(x = \sin 2t\) and \(y = \cos t\), find \(\dif z/\dif t\) when \(t = 0\).</p>
+</div>
+<div class="pad" id="ex-14-5-2-pad"></div>
+<details class="sol" id="ex-14-5-2-sol">
+  <summary>Solution</summary>
+  <p>Compute
+  \begin{align*}
+    x(0) &amp;= \sin(0) = 0\\
+    x^\prime(0) &amp;= 2\cos(0) = 2\\
+    y(0) &amp;= \cos(0) = 1\\
+    y^\prime(0) &amp;= \sin(0) = 0
+  \end{align*}
+  By the Chain Rule,
+  \[z^\prime = 2xx^\prime y + x^2y^\prime + 3x^\prime y^4 + 12xy^3 y^\prime = (2xy + 3y^4)x^\prime + (x^2 + 12xy^3)y^\prime\]
+  Therefore
+  \[z^\prime(0) =(2x(0)y(0) + 3y(0)^4)x^\prime(0) + (x(0)^2 + 12x(0)y(0)^3)y^\prime(0) = 3(2) = 6\]</p>
+</details>
+<div class="remark" id="r2">
+  <p><span class="label">Remark.</span> This is the rate of change of \(z\) along the curve \(x = \sin 2t\), \(y = \cos t\) at the point \((0,1)\).</p>
+</div>
+<div class="statement" id="ex-14-5-3">
+  <p><span class="label">Example 14.5.3</span> Suppose \(f\) is differentiable and \(p(t) = f(g(t), h(t))\), where \(g(1) = 3\), \(g'(1) = 2\), \(h(1) = -1\), \(h'(1) = 4\), \(f_x(3,-1) = 5\), \(f_y(3,-1) = -2\). Find \(p'(1)\).</p>
+</div>
+<div class="pad" id="ex-14-5-3-pad"></div>
+<details class="sol" id="ex-14-5-3-sol">
+  <summary>Solution</summary>
+  <p>By the Chain Rule,
+  \[p^\prime(t) = f_x(g(t), h(t))g^\prime(t) + f_y(g(t), h(t))h^\prime(t)\]
+  At \(t = 1\),
+  \begin{align*}
+    p^\prime(1) &amp;= f_x(g(1), h(1))g^\prime(1) + f_y(g(1),h(1))h^\prime(1)\\
+                &amp;= 2f_x(3,-1) + 4f_y(3,-1)\\
+                &amp;= 2(5) + 4(-2)\\
+                &amp;= 10 - 8\\
+                &amp;= 2
+  \end{align*}</p>
+</details>
+<div class="box" id="st-14-5-4">
+  <p><span class="name">Theorem 14.5.4</span><span class="title">(Chain Rule, Case 2: two independent variables)</span> Let \(z = f(x,y)\) be differentiable, and let \(x = g(s,t)\), \(y = h(s,t)\) be differentiable functions of \(s\) and \(t\). Then
+  \[
+    \frac{\partial z}{\partial s} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial s} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial s},
+    \qquad
+    \frac{\partial z}{\partial t} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial t} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial t}.
+  \]</p>
+</div>
+<div class="remark" id="r3">
+  <p><span class="label">Remark.</span> Here \(s,t\) are the <em>independent</em> variables, \(x,y\) the <em>intermediate</em> variables, and \(z\) the <em>dependent</em> variable. Holding \(s\) (or \(t\)) fixed reduces Case 2 to Case 1. The <em>tree diagram</em> in Figure&nbsp;1 organizes the bookkeeping: draw a branch from each variable to the variables it depends on, label it with the partial derivative, multiply along each path from \(z\) down to the variable of interest, and add the paths.</p>
+</div>
+<div class="fig" id="fig-1">
+  <div class="fig-row"><img src="fig/day02/tikz-51d2bb7826.svg" alt="Tree diagram for Case 2. The two paths from z to s give the two terms of \partial z/\partial s." style="width: 33%"></div>
+  <p class="figcap"><b>Figure 1.</b> Tree diagram for Case 2. The two paths from \(z\) to \(s\) give the two terms of \(\partial z/\partial s\).</p>
+</div>
+<div class="statement" id="ex-14-5-5">
+  <p><span class="label">Example 14.5.5</span> If \(z = e^x \sin y\), where \(x = st^2\) and \(y = s^2t\), find \(\partial z/\partial s\) and \(\partial z/\partial t\).</p>
+</div>
+<div class="pad" id="ex-14-5-5-pad"></div>
+<details class="sol" id="ex-14-5-5-sol">
+  <summary>Solution</summary>
+  <p>By the Chain Rule,
+  \begin{align*}
+    z_s &amp;= z_x x_s + z_y y_s\\
+        &amp;= (e^x \sin(y))t^2 + (e^x \cos(y))(2st)\\
+        &amp;= e^x(t^2\sin(y) + 2st\cos(y))\\
+        &amp;= e^{st^2}(t^2\sin(s^2t) + 2st\cos(s^2t))
+  \end{align*}
+  and
+  \begin{align*}
+    z_t &amp;= z_x x_t + z_y y_t\\
+        &amp;= (e^x \sin(y))(2st) + (e^x\cos(y))(s^2)\\
+        &amp;= e^x(2st\sin(y) + s^2\cos(y))\\
+        &amp;= e^{st^2}(2st\sin(s^2t) + s^2\cos(s^2t))
+  \end{align*}</p>
+</details>
+<div class="box" id="st-14-5-6">
+  <p><span class="name">Theorem 14.5.6</span><span class="title">(Chain Rule, general version)</span> Let \(u\) be a differentiable function of the \(n\) variables \(x_1,\dots,x_n\), where each \(x_j\) is a differentiable function of the \(m\) variables \(t_1,\dots,t_m\). Then for each \(i = 1,\dots,m\),
+  \[
+    \frac{\partial u}{\partial t_i} = \frac{\partial u}{\partial x_1}\frac{\partial x_1}{\partial t_i} + \frac{\partial u}{\partial x_2}\frac{\partial x_2}{\partial t_i} + \cdots + \frac{\partial u}{\partial x_n}\frac{\partial x_n}{\partial t_i}.
+  \]
+  There is one term for each intermediate variable.</p>
+</div>
+<div class="statement" id="ex-14-5-7">
+  <p><span class="label">Example 14.5.7</span> Write out the Chain Rule for \(w = f(x,y,z,t)\) with \(x = x(u,v)\), \(y = y(u,v)\), \(z = z(u,v)\), \(t = t(u,v)\).</p>
+</div>
+<div class="pad" id="ex-14-5-7-pad"></div>
+<details class="sol" id="ex-14-5-7-sol">
+  <summary>Solution</summary>
+  <p>Here \(n = 4\) and \(m = 2\); the tree has four middle nodes and each leads to \(u\) and \(v\):
+  \begin{align*}
+    w_u &amp;= f_x(x,y,z,t)x_u(u,v) + f_y(x,y,z,t)y_u(u,v) + f_z(x,y,z,t)z_u(u,v) + f_t(x,y,z,t)t_u(u,v)\\
+    w_v &amp;= f_x(x,y,z,t)x_v(u,v) + f_y(x,y,z,t)y_v(u,v) + f_z(x,y,z,t)z_v(u,v) + f_t(x,y,z,t)t_v(u,v)
+  \end{align*}</p>
+</details>
+<div class="statement" id="ex-14-5-8">
+  <p><span class="label">Example 14.5.8</span> If \(u = x^4y + y^2z^3\), where \(x = rse^t\), \(y = rs^2e^{-t}\), \(z = r^2s\sin t\), find \(\partial u/\partial s\) when \(r = 2\), \(s = 1\), \(t = 0\).</p>
+</div>
+<div class="pad" id="ex-14-5-8-pad"></div>
+<details class="sol" id="ex-14-5-8-sol">
+  <summary>Solution</summary>
+  <p>First compute
+  \begin{align*}
+    x(2,1,0) &amp;= 2\\
+    x_s(2,1,0) &amp;= 2e^0 = 2\\
+    y(2,1,0) &amp;= 2\\
+    y_s(2,1,0) &amp;= 2(2)(1)e^{-0} = 4\\
+    z(2,1,0) &amp;= 0\\
+    z_s(2,1,0) &amp;= (2)^2\sin(0) = 0\\
+    u_x(2,1,0) &amp;= 4x(2,1,0)^3 y(2,1,0) = 4(8)(2) = 64\\
+    u_y(2,1,0) &amp;= x(2,1,0)^4 + 2y(2,1,0)z(2,1,0)^3 = 2^4 = 16\\
+    u_z(2,1,0) &amp;= 3y(2,1,0)^2z(2,1,0)^2 = 0
+  \end{align*}
+  \begin{align*}
+    u_s(2,1,0) &amp;= u_x(2,1,0) x_s(2,1,0) + u_y(2,1,0) y_s(2,1,0) + u_z(2,1,0) z_s(2,1,0)\\
+               &amp;= 64(2) + 16(4) + 0\\
+               &amp;= 128 + 64\\
+               &amp;= 192
+  \end{align*}</p>
+</details>
+<div class="statement" id="ex-14-5-9">
+  <p><span class="label">Example 14.5.9</span> If \(g(s,t) = f(s^2 - t^2,\, t^2 - s^2)\) and \(f\) is differentiable, show that \(t\,g_s + s\,g_t = 0\).</p>
+</div>
+<div class="pad" id="ex-14-5-9-pad"></div>
+<details class="sol" id="ex-14-5-9-sol">
+  <summary>Solution</summary>
+  <p>Write \(x = s^2 - t^2\) and \(y = t^2 - s^2\) so that
+  \begin{align*}
+    x_s &amp;= 2s &amp;  x_t &amp;=  -2t\\
+    y_s &amp;= -2s &amp; y_t &amp;= 2t 
+  \end{align*}
+  and then 
+  \begin{align*}
+    t g_s + s g_t &amp;= t(f_x x_s + f_y y_s) + s(f_x x_t + f_y y_t)\\
+                  &amp;= t(2sf_x - 2sf_y) + s(-2tf_x + 2tf_y)\\
+                  &amp;= 2stf_x - 2stf_y - 2stf_x + 2stf_y\\
+                  &amp;= 0
+  \end{align*}</p>
+</details>
+<div class="statement" id="ex-14-5-10">
+  <p><span class="label">Example 14.5.10</span> Let \(z = f(x,y)\) have continuous second-order partial derivatives, with \(x = r^2 + s^2\) and \(y = 2rs\). Find (a) \(\partial z/\partial r\) and (b) \(\partial^2 z/\partial r^2\).</p>
+</div>
+<div class="pad" id="ex-14-5-10-pad"></div>
+<details class="sol" id="ex-14-5-10-sol">
+  <summary>Solution</summary>
+  <ol type="a"><li>Use the Chain Rule:
+    \begin{align*}
+      z_r &amp;= z_x x_r + z_y y_r\\
+          &amp;= 2rz_x + 2sz_y
+    \end{align*}</li><li>Recall Theorem 8 from Section&nbsp;14.4: If \(z_x\) and \(z_y\) are continuous at \((a,b)\), then \(z\) is differentiable at \((a,b)\).
+    Since \(z_{xx}\), \(z_{xy}\), \(z_{yx}\), \(z_{yy}\) are all continuous, we know that \(z_x\) and \(z_y\) are differentiable.
+    This allows us to apply the Chain Rule to each!     Apply \(\partial / \partial r\) to \(z_r\) and use the Chain Rule together with Clairaut's Theorem to obtain
+    \begin{align*}
+      z_{rr} &amp;= 2z_x + 2r(z_x)_r + 2s(z_y)_r\\
+             &amp;= 2z_x + 2r(z_{xx}x_r + z_{xy}y_r) + 2s(z_{yx}x_r + z_{yy} y_r)\\
+             &amp;= 2z_x + 2r(2rz_{xx} + 2sz_{xy}) + 2s(2rz_{xy} + 2sz_{yy})\\
+             &amp;= 2z_x + 4r^2z_{xx} + 4rsz_{xy} + 4rsz_{xy} + 4s^2z_{yy}\\
+             &amp;= 2z_x + 4r^2z_{xx} + 8rsz_{xy} + 4s^2z_{yy}
+    \end{align*}</li></ol>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="h2">14.6 Directional Derivatives and the Gradient Vector</h2>
+<div class="box" id="st-14-6-1">
+  <p><span class="name">Definition 14.6.1</span><span class="title">(Directional derivative)</span> Let \(\mathbf{u} = \langle a,b\rangle\) be a unit vector. The <em>directional derivative</em> of \(f\) at \((x_0,y_0)\) in the direction of \(\mathbf{u}\) is
+  \[
+    D_{\mathbf{u}} f(x_0,y_0) = \lim_{h\to 0}\frac{f(x_0 + ha,\, y_0 + hb) - f(x_0,y_0)}{h}
+  \]
+  if this limit exists. For three variables and \(\mathbf{u} = \langle a,b,c\rangle\),
+  \[
+    D_{\mathbf{u}} f(x_0,y_0,z_0) = \lim_{h\to 0}\frac{f(x_0 + ha,\, y_0 + hb,\, z_0 + hc) - f(x_0,y_0,z_0)}{h}.
+  \]
+  In vector form, for both cases, \(D_{\mathbf{u}} f(\mathbf{x}_0) = \lim_{h\to 0}\bigl(f(\mathbf{x}_0 + h\mathbf{u}) - f(\mathbf{x}_0)\bigr)/h\).</p>
+</div>
+<div class="remark" id="r4">
+  <p><span class="label">Remark.</span> \(D_{\mathbf{u}}f\) is the rate of change of \(f\) per unit distance as we move along the line \(\mathbf{x}_0 + h\mathbf{u}\); geometrically it is the slope of the graph in the vertical plane through the point in the direction \(\mathbf{u}\). Also \(D_{\mathbf{i}}f = f_x\) and \(D_{\mathbf{j}}f = f_y\). The direction must be given by a <em>unit</em> vector. When only an approximation is available (say from a contour map), estimate \(D_{\mathbf{u}}f\) by a difference quotient \(\Delta f/\Delta s\) along a line in direction \(\mathbf{u}\), where \(\Delta s\) is the distance between two level curves.</p>
+</div>
+<div class="box" id="st-14-6-2">
+  <p><span class="name">Theorem 14.6.2</span><span class="title">(Computing directional derivatives)</span> If \(f\) is a differentiable function of \(x\) and \(y\), then \(f\) has a directional derivative in the direction of every unit vector \(\mathbf{u} = \langle a,b\rangle\), and
+  \[D_{\mathbf{u}} f(x,y) = f_x(x,y)\,a + f_y(x,y)\,b = \langle f_x(x,y), f_y(x,y) \rangle \cdot \mathbf{u} = \abs{\langle f_x(x,y), f_y(x,y) \rangle} \cos(\theta),\]
+  where \(\theta\) is the angle between the two vectors.</p>
+</div>
+<div class="statement" id="ex-14-6-3">
+  <p><span class="label">Example 14.6.3</span> Let \(f(x,y) = x^3 - 3xy + 4y^2\) and let \(\mathbf{u}\) be the unit vector at angle \(\theta = \pi/6\). Find \(D_{\mathbf{u}}f(x,y)\) and \(D_{\mathbf{u}}f(1,2)\).</p>
+</div>
+<div class="pad" id="ex-14-6-3-pad"></div>
+<details class="sol" id="ex-14-6-3-sol">
+  <summary>Solution</summary>
+  <p>\(f_x = 3x^2 - 3y\) and \(f_y = -3x + 8y\), so
+  \[
+    D_{\mathbf{u}}f(x,y) = (3x^2 - 3y)\frac{\sqrt3}{2} + (-3x + 8y)\frac12 .
+  \]
+  At \((1,2)\): \(f_x = -3\), \(f_y = 13\), hence
+  \[
+    D_{\mathbf{u}}f(1,2) = (-3)\frac{\sqrt3}{2} + 13\cdot\frac12 = \frac{13 - 3\sqrt3}{2}\approx 3.90.
+  \]</p>
+</details>
+<div class="box" id="st-14-6-4">
+  <p><span class="name">Definition 14.6.4</span><span class="title">(Gradient)</span> The <em>gradient</em> of a function \(f\) of two variables is the vector function
+  \[
+    \nabla f(x,y) = \langle f_x(x,y), f_y(x,y)\rangle = \frac{\partial f}{\partial x}\mathbf{i} + \frac{\partial f}{\partial y}\mathbf{j}.
+  \]
+  For a function of three variables,
+  \[
+    \nabla f(x,y,z) = \langle f_x, f_y, f_z\rangle = \frac{\partial f}{\partial x}\mathbf{i} + \frac{\partial f}{\partial y}\mathbf{j} + \frac{\partial f}{\partial z}\mathbf{k}.
+  \]
+  (Also written \(\operatorname{grad} f\); read “del \(f\)”.)</p>
+</div>
+<div class="box" id="st-14-6-5">
+  <p><span class="name">Theorem 14.6.5</span><span class="title">(Directional derivative via the gradient)</span> If \(f\) is differentiable (of two or three variables) and \(\mathbf{u}\) is a unit vector, then
+  \[
+    D_{\mathbf{u}} f = \nabla f \cdot \mathbf{u}.
+  \]
+  That is, \(D_{\mathbf{u}}f\) is the scalar projection of \(\nabla f\) onto \(\mathbf{u}\). In three variables, \(D_{\mathbf{u}}f = f_x a + f_y b + f_z c\) for \(\mathbf{u} = \langle a,b,c\rangle\).</p>
+</div>
+<div class="remark" id="r5">
+  <p><span class="label">Remark.</span> If the direction is given by a nonzero vector \(\mathbf{v}\) that is not a unit vector, first normalize: use \(\mathbf{u} = \mathbf{v}/\abs{\mathbf{v}}\).</p>
+</div>
+<div class="statement" id="ex-14-6-6">
+  <p><span class="label">Example 14.6.6</span> If \(f(x,y) = \sin x + e^{xy}\), find \(\nabla f(x,y)\) and \(\nabla f(0,1)\).</p>
+</div>
+<div class="pad" id="ex-14-6-6-pad"></div>
+<details class="sol" id="ex-14-6-6-sol">
+  <summary>Solution</summary>
+  <p>\(\nabla f = \langle \cos x + ye^{xy},\; xe^{xy}\rangle\), so \(\nabla f(0,1) = \langle 1 + 1, 0\rangle = \langle 2, 0\rangle\).</p>
+</details>
+<div class="statement" id="ex-14-6-7">
+  <p><span class="label">Example 14.6.7</span> Find the directional derivative of \(f(x,y) = x^2y^3 - 4y\) at \((2,-1)\) in the direction of \(\mathbf{v} = 2\mathbf{i} + 5\mathbf{j}\).</p>
+</div>
+<div class="pad" id="ex-14-6-7-pad"></div>
+<details class="sol" id="ex-14-6-7-sol">
+  <summary>Solution</summary>
+  <p>\(\nabla f = \langle 2xy^3,\; 3x^2y^2 - 4\rangle\), so \(\nabla f(2,-1) = \langle -4, 8\rangle\). Since \(\abs{\mathbf{v}} = \sqrt{29}\), the unit vector is \(\mathbf{u} = \langle 2,5\rangle/\sqrt{29}\). Then
+  \[
+    D_{\mathbf{u}}f(2,-1) = \langle -4, 8\rangle\cdot\frac{\langle 2,5\rangle}{\sqrt{29}} = \frac{-8 + 40}{\sqrt{29}} = \frac{32}{\sqrt{29}}.
+  \]</p>
+</details>
+<div class="statement" id="ex-14-6-8">
+  <p><span class="label">Example 14.6.8</span> Let \(f(x,y,z) = x\sin yz\). (a) Find \(\nabla f\). (b) Find the directional derivative of \(f\) at \((1,3,0)\) in the direction of \(\mathbf{v} = \mathbf{i} + 2\mathbf{j} - \mathbf{k}\).</p>
+</div>
+<div class="pad" id="ex-14-6-8-pad"></div>
+<details class="sol" id="ex-14-6-8-sol">
+  <summary>Solution</summary>
+  <p>(a) \(\nabla f = \langle \sin yz,\; xz\cos yz,\; xy\cos yz\rangle\).</p>
+  <p>(b) \(\nabla f(1,3,0) = \langle 0,0,3\rangle\). Since \(\abs{\mathbf{v}} = \sqrt6\), \(\mathbf{u} = \langle 1,2,-1\rangle/\sqrt6\), and
+  \[
+    D_{\mathbf{u}}f(1,3,0) = \langle 0,0,3\rangle\cdot\frac{\langle 1,2,-1\rangle}{\sqrt6} = -\frac{3}{\sqrt6} = -\sqrt{\tfrac32}.
+  \]</p>
+</details>
+<div class="box" id="st-14-6-9">
+  <p><span class="name">Theorem 14.6.9</span><span class="title">(Maximizing the directional derivative)</span> Let \(f\) be a differentiable function of two or three variables. The maximum value of \(D_{\mathbf{u}}f(\mathbf{x})\) over all unit vectors \(\mathbf{u}\) is \(\abs{\nabla f(\mathbf{x})}\), and it occurs when \(\mathbf{u}\) points in the direction of \(\nabla f(\mathbf{x})\).</p>
+</div>
+<div class="remark" id="r6">
+  <p><span class="label">Remark.</span> The reason: \(D_{\mathbf{u}}f = \abs{\nabla f}\cos\varphi\), where \(\varphi\) is the angle between \(\nabla f\) and \(\mathbf{u}\). Likewise the minimum is \(-\abs{\nabla f}\), attained for \(\mathbf{u} = -\nabla f/\abs{\nabla f}\) (direction of steepest descent), and \(D_{\mathbf{u}}f = 0\) for \(\mathbf{u}\perp\nabla f\).</p>
+</div>
+<div class="statement" id="ex-14-6-10">
+  <p><span class="label">Example 14.6.10</span> Let \(f(x,y) = xe^y\). (a) Find the rate of change of \(f\) at \(P(2,0)\) in the direction from \(P\) to \(Q(\tfrac12, 2)\). (b) In what direction does \(f\) change fastest at \(P\), and what is the maximum rate?</p>
+</div>
+<div class="pad" id="ex-14-6-10-pad"></div>
+<details class="sol" id="ex-14-6-10-sol">
+  <summary>Solution</summary>
+  <p>\(\nabla f = \langle e^y, xe^y\rangle\), so \(\nabla f(2,0) = \langle 1,2\rangle\).</p>
+  <p>(a) \(\overrightarrow{PQ} = \langle -\tfrac32, 2\rangle\) has length \(\tfrac52\), so \(\mathbf{u} = \langle -\tfrac35,\tfrac45\rangle\). Then \(D_{\mathbf{u}}f(2,0) = \langle 1,2\rangle\cdot\langle -\tfrac35,\tfrac45\rangle = 1\).</p>
+  <p>(b) \(f\) increases fastest in the direction of \(\nabla f(2,0) = \langle 1,2\rangle\), at rate \(\abs{\langle 1,2\rangle} = \sqrt5\).</p>
+</details>
+<h3 id="h3">Tangent planes to level surfaces</h3>
+<div class="box" id="st-14-6-11">
+  <p><span class="name">Theorem 14.6.11</span><span class="title">(Gradient is normal to level surfaces)</span> Let \(F\) be differentiable and let \(P(x_0,y_0,z_0)\) lie on the level surface \(S\colon F(x,y,z) = k\). If \(C\) is any differentiable curve \(\mathbf{r}(t)\) on \(S\) through \(P\) with \(\mathbf{r}(t_0) = \langle x_0,y_0,z_0\rangle\), then \(\nabla F(x_0,y_0,z_0)\cdot\mathbf{r}'(t_0) = 0\).</p>
+</div>
+<div class="remark" id="r7">
+  <p><span class="label">Remark.</span> Differentiate \(F(x(t),y(t),z(t)) = k\) with the Chain Rule: \(F_x x' + F_y y' + F_z z' = 0\), i.e. \(\nabla F\cdot\mathbf{r}' = 0\).</p>
+</div>
+<div class="box" id="st-14-6-12">
+  <p><span class="name">Definition 14.6.12</span><span class="title">(Tangent plane and normal line to a level surface)</span> If \(\nabla F(x_0,y_0,z_0)\neq\mathbf{0}\), the <em>tangent plane</em> to \(F(x,y,z) = k\) at \(P(x_0,y_0,z_0)\) is the plane through \(P\) with normal vector \(\nabla F(x_0,y_0,z_0)\):
+  \[
+    F_x(x_0,y_0,z_0)(x - x_0) + F_y(x_0,y_0,z_0)(y - y_0) + F_z(x_0,y_0,z_0)(z - z_0) = 0.
+  \]
+  The <em>normal line</em> to \(S\) at \(P\) is the line through \(P\) in the direction \(\nabla F(x_0,y_0,z_0)\), with symmetric equations
+  \[
+    \frac{x - x_0}{F_x(x_0,y_0,z_0)} = \frac{y - y_0}{F_y(x_0,y_0,z_0)} = \frac{z - z_0}{F_z(x_0,y_0,z_0)}.
+  \]</p>
+</div>
+<div class="remark" id="r8">
+  <p><span class="label">Remark.</span> We can just as well give the parametric form of the normal line
+  \[\nabla F t + \langle x_0, y_0, z_0 \rangle = \langle F_x(x_0,y_0,z_0)t + x_0, F_y(x_0,y_0,z_0)t + y_0, F_z(x_0,y_0,z_0)t + z_0\rangle\]</p>
+</div>
+<div class="remark" id="r9">
+  <p><span class="label">Remark.</span> For a graph \(z = f(x,y)\), take \(F(x,y,z) = f(x,y) - z\) and \(k = 0\); then \(F_x = f_x\), \(F_y = f_y\), \(F_z = -1\), and the tangent plane becomes \(f_x(x_0,y_0)(x-x_0) + f_y(x_0,y_0)(y-y_0) - (z - z_0) = 0\), the tangent plane formula from Section 14.4.</p>
+</div>
+<div class="statement" id="ex-14-6-13">
+  <p><span class="label">Example 14.6.13</span> Find the tangent plane and normal line to the ellipsoid \(\dfrac{x^2}{4} + y^2 + \dfrac{z^2}{9} = 3\) at \((-2,1,-3)\).</p>
+</div>
+<div class="pad" id="ex-14-6-13-pad"></div>
+<details class="sol" id="ex-14-6-13-sol">
+  <summary>Solution</summary>
+  <p>Let \(F = \frac{x^2}{4} + y^2 + \frac{z^2}{9}\). Then \(F_x = \frac x2\), \(F_y = 2y\), \(F_z = \frac{2z}{9}\), so \(\nabla F(-2,1,-3) = \langle -1, 2, -\tfrac23\rangle\).
+  Replace the gradient with the parallel vector \(3\nabla F(-2,1,-3) = \langle -3, 6, -2\rangle\) and we obtain the equation of the tangent plane
+  \[-3(x + 2) + 6(y - 1) -2(z + 3) = 0\]
+  which simplifies to \(3x - 6y + 2z + 18 = 0\).
+  The normal line is given by the parameterization
+  \[\langle -3t - 2, 6t + 1, -2t - 3 \rangle\]</p>
+</details>
+<div class="statement" id="ex-14-6-14">
+  <p><span class="label">Example 14.6.14</span> Find the tangent plane to \(z = 2x^2 + y^2\) at \((1,1,3)\).</p>
+</div>
+<div class="pad" id="ex-14-6-14-pad"></div>
+<details class="sol" id="ex-14-6-14-sol">
+  <summary>Solution</summary>
+  <p>Let \(F = 2x^2 + y^2 - z\), so \(\nabla F = \langle 4x, 2y, -1\rangle\) and \(\nabla F(1,1,3) = \langle 4,2,-1\rangle\). The plane is \(4(x-1) + 2(y-1) - (z-3) = 0\), i.e. \(z = 4x + 2y - 3\).</p>
+</details>
+<h3 id="h4">Significance of the gradient</h3>
+<div class="box" id="st-14-6-15">
+  <p><span class="name">Proposition 14.6.15</span><span class="title">(Properties of the gradient)</span> Let \(f\) be differentiable of two or three variables and suppose \(\nabla f(\mathbf{x})\neq\mathbf{0}\).</p>
+  <ol type="i"><li>\(D_{\mathbf{u}}f(\mathbf{x}) = \nabla f(\mathbf{x})\cdot\mathbf{u}\) for every unit vector \(\mathbf{u}\).</li><li>\(\nabla f(\mathbf{x})\) points in the direction of maximum rate of increase of \(f\) at \(\mathbf{x}\), and that maximum rate is \(\abs{\nabla f(\mathbf{x})}\).</li><li>\(\nabla f(\mathbf{x})\) is perpendicular to the level curve (two variables) or level surface (three variables) of \(f\) through \(\mathbf{x}\).</li></ol>
+</div>
+<div class="remark" id="r10">
+  <p><span class="label">Remark.</span> Property (iii) is why a curve of steepest ascent on a topographic map crosses every contour line at a right angle. For two variables, the tangent line to the level curve \(f(x,y) = k\) at \((x_0,y_0)\) is \(f_x(x_0,y_0)(x-x_0) + f_y(x_0,y_0)(y-y_0) = 0\).</p>
+</div>
+<div class="statement" id="ex-14-6-16">
+  <p><span class="label">Example 14.6.16</span> Let \(f(x,y) = xy\). Find the tangent line to the level curve \(f(x,y) = 6\) at \((3,2)\).</p>
+</div>
+<div class="pad" id="ex-14-6-16-pad"></div>
+<details class="sol" id="ex-14-6-16-sol">
+  <summary>Solution</summary>
+  <p>\(\nabla f = \langle y, x\rangle\), so \(\nabla f(3,2) = \langle 2,3\rangle\), which is normal to the level curve. The tangent line is \(2(x-3) + 3(y-2) = 0\), i.e. \(2x + 3y = 12\).</p>
+</details>
+
+</body>
+</html>

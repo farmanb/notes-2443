@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="geom-sums-figure" width="310" height="310" viewBox="0 0 310 310">
+  <defs>
+    <clipPath id="geom-sums-__clipPath-0">
+      <rect x="5.0" y="5.0" width="300.0" height="300.0"/>
+    </clipPath>
+    <clipPath id="geom-sums-__clipPath-1">
+      <rect x="5.0" y="5.0" width="300.0" height="300.0"/>
+    </clipPath>
+  </defs>
+  <g id="geom-sums-grid-axes">
+    <g id="geom-sums-grid" stroke="#ccc" stroke-width="1">
+      <line x1="18.6" y1="305.0" x2="18.6" y2="5.0"/>
+      <line x1="52.7" y1="305.0" x2="52.7" y2="5.0"/>
+      <line x1="86.8" y1="305.0" x2="86.8" y2="5.0"/>
+      <line x1="120.9" y1="305.0" x2="120.9" y2="5.0"/>
+      <line x1="155.0" y1="305.0" x2="155.0" y2="5.0"/>
+      <line x1="189.1" y1="305.0" x2="189.1" y2="5.0"/>
+      <line x1="223.2" y1="305.0" x2="223.2" y2="5.0"/>
+      <line x1="257.3" y1="305.0" x2="257.3" y2="5.0"/>
+      <line x1="291.4" y1="305.0" x2="291.4" y2="5.0"/>
+      <line x1="5.0" y1="280.0" x2="305.0" y2="280.0"/>
+      <line x1="5.0" y1="230.0" x2="305.0" y2="230.0"/>
+      <line x1="5.0" y1="180.0" x2="305.0" y2="180.0"/>
+      <line x1="5.0" y1="130.0" x2="305.0" y2="130.0"/>
+      <line x1="5.0" y1="80.0" x2="305.0" y2="80.0"/>
+      <line x1="5.0" y1="30.0" x2="305.0" y2="30.0"/>
+    </g>
+    <g id="geom-sums-axes" stroke="black" stroke-width="2">
+      <line id="geom-sums-__line-15" x1="5.0" y1="280.0" x2="305.0" y2="280.0" stroke="black" stroke-width="2"/>
+      <g>
+        <line id="geom-sums-__line-16" x1="86.8" y1="283.0" x2="86.8" y2="277.0"/>
+        <line id="geom-sums-__line-17" x1="155.0" y1="283.0" x2="155.0" y2="277.0"/>
+        <line id="geom-sums-__line-18" x1="223.2" y1="283.0" x2="223.2" y2="277.0"/>
+        <line id="geom-sums-__line-19" x1="291.4" y1="283.0" x2="291.4" y2="277.0"/>
+      </g>
+      <line id="geom-sums-__line-20" x1="18.6" y1="305.0" x2="18.6" y2="5.0" stroke="black" stroke-width="2"/>
+      <g>
+        <line id="geom-sums-__line-21" x1="15.6" y1="180.0" x2="21.6" y2="180.0"/>
+        <line id="geom-sums-__line-22" x1="15.6" y1="80.0" x2="21.6" y2="80.0"/>
+      </g>
+    </g>
+    <g id="geom-sums-__label-0" transform="translate(301.0,276.0) translate(-10.9,-8.2)">
+      <g id="geom-sums-__g-0">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -0.200px" width="10.856px" height="8.200px" role="img" focusable="false" viewBox="0 -442 600 453" x="0.0" y="0.0">
+          <defs>
+            <path id="geom-sums-MJX-1-NCM-I-1D45B" d="M537 137C514 58 481 18 440 18C427 18 420 28 420 47C420 61 426 84 438 115C478 224 498 296 498 333C498 403 451 442 381 442C322 442 271 416 230 363C222 407 187 442 136 442C80 442 58 390 44 345C34 313 29 294 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C151 413 160 399 160 371C160 358 155 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 111-11C130-11 144-1 151 19C153 24 159 49 170 92L191 181L221 295C232 318 249 341 270 365C299 397 335 413 378 413C411 413 427 391 427 348C427 310 406 234 363 120C356 102 353 87 353 74C353 25 390-11 438-11C482-11 517 14 542 64C561 104 571 131 571 144C571 153 566 158 555 158C552 158 537 149 537 137Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:n" data-semantic-speech="n">
+                <use data-c="1D45B" xlink:href="#geom-sums-MJX-1-NCM-I-1D45B"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="geom-sums-__label-1" transform="translate(86.8,291.0) translate(-4.5,-0.0)">
+      <g id="geom-sums-__g-1">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -0.400px" width="9.048px" height="12.456px" role="img" focusable="false" viewBox="0 -666 500 688" x="0.0" y="0.0">
+          <defs>
+            <path id="geom-sums-MJX-2-NCM-N-35" d="M118 315C123 315 129 319 134 326C164 371 205 393 257 393C292 393 319 373 337 332C348 305 354 264 354 209C354 146 346 102 331 76C306 35 272 14 229 14C162 14 109 62 91 114C94 113 96 114 100 114C130 114 155 137 155 167C155 198 130 219 100 219C65 219 50 200 50 163C50 63 131-22 231-22C292-22 344 0 386 44C428 88 449 141 449 202C449 260 432 310 398 353C361 400 315 423 259 423C212 423 171 408 138 378L138 556C165 548 191 544 218 544C264 544 304 555 338 578C369 597 390 616 402 634C408 642 411 648 411 651C411 661 406 666 396 666C341 645 294 634 256 634C211 634 168 643 127 662C122 664 118 665 114 665C105 665 100 656 100 637L100 345C100 324 100 315 118 315Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mtext" data-semantic-type="number" data-semantic-role="integer" data-semantic-font="normal" data-semantic-annotation="general:text;clearspeak:simple;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:\text{5}" data-semantic-speech="5">
+                <use data-c="35" xlink:href="#geom-sums-MJX-2-NCM-N-35"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="geom-sums-__label-2" transform="translate(155.0,291.0) translate(-9.0,-0.0)">
+      <g id="geom-sums-__g-2">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -0.400px" width="18.096px" height="12.456px" role="img" focusable="false" viewBox="0 -666 1000 688" x="0.0" y="0.0">
+          <defs>
+            <path id="geom-sums-MJX-3-NCM-N-31" d="M269 666C228 624 168 603 89 603L89 564C141 564 184 572 217 588L217 82C217 64 213 52 204 47C195 42 170 39 130 39L95 39L95 0C120 2 174 3 257 3C340 3 394 2 419 0L419 39L384 39C343 39 318 42 310 47C302 52 297 64 297 82L297 636C297 660 295 666 269 666Z"/>
+            <path id="geom-sums-MJX-3-NCM-N-30" d="M249-22C390-22 460 92 460 320C460 473 428 575 365 625C330 652 291 666 250 666C109 666 39 551 39 320C39 136 88-22 249-22M361 524C368 489 371 425 371 332C371 240 367 172 360 128C347 48 310 8 249 8C226 8 203 17 182 34C155 57 139 104 132 176C129 201 128 253 128 332C128 419 131 480 136 513C145 568 163 603 191 618C213 630 232 636 249 636C314 636 350 583 361 524Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mtext" data-semantic-type="text" data-semantic-role="unknown" data-semantic-font="normal" data-semantic-annotation="clearspeak:unit;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:\text{10}" data-semantic-speech="10">
+                <use data-c="31" xlink:href="#geom-sums-MJX-3-NCM-N-31"/>
+                <use data-c="30" xlink:href="#geom-sums-MJX-3-NCM-N-30" transform="translate(500,0)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="geom-sums-__label-3" transform="translate(223.2,291.0) translate(-9.0,-0.0)">
+      <g id="geom-sums-__g-3">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -0.400px" width="18.096px" height="12.456px" role="img" focusable="false" viewBox="0 -666 1000 688" x="0.0" y="0.0">
+          <defs>
+            <path id="geom-sums-MJX-4-NCM-N-31" d="M269 666C228 624 168 603 89 603L89 564C141 564 184 572 217 588L217 82C217 64 213 52 204 47C195 42 170 39 130 39L95 39L95 0C120 2 174 3 257 3C340 3 394 2 419 0L419 39L384 39C343 39 318 42 310 47C302 52 297 64 297 82L297 636C297 660 295 666 269 666Z"/>
+            <path id="geom-sums-MJX-4-NCM-N-35" d="M118 315C123 315 129 319 134 326C164 371 205 393 257 393C292 393 319 373 337 332C348 305 354 264 354 209C354 146 346 102 331 76C306 35 272 14 229 14C162 14 109 62 91 114C94 113 96 114 100 114C130 114 155 137 155 167C155 198 130 219 100 219C65 219 50 200 50 163C50 63 131-22 231-22C292-22 344 0 386 44C428 88 449 141 449 202C449 260 432 310 398 353C361 400 315 423 259 423C212 423 171 408 138 378L138 556C165 548 191 544 218 544C264 544 304 555 338 578C369 597 390 616 402 634C408 642 411 648 411 651C411 661 406 666 396 666C341 645 294 634 256 634C211 634 168 643 127 662C122 664 118 665 114 665C105 665 100 656 100 637L100 345C100 324 100 315 118 315Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mtext" data-semantic-type="text" data-semantic-role="unknown" data-semantic-font="normal" data-semantic-annotation="clearspeak:unit;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:\text{15}" data-semantic-speech="15">
+                <use data-c="31" xlink:href="#geom-sums-MJX-4-NCM-N-31"/>
+                <use data-c="35" xlink:href="#geom-sums-MJX-4-NCM-N-35" transform="translate(500,0)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="geom-sums-__label-4" transform="translate(291.4,291.0) translate(-9.0,-0.0)">
+      <g id="geom-sums-__g-4">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -0.400px" width="18.096px" height="12.456px" role="img" focusable="false" viewBox="0 -666 1000 688" x="0.0" y="0.0">
+          <defs>
+            <path id="geom-sums-MJX-5-NCM-N-32" d="M237 666C186 666 143 648 106 612C69 576 50 534 50 483C50 449 75 424 106 424C136 424 161 450 161 480C161 513 137 536 105 536C102 536 100 536 98 535C117 584 161 627 224 627C306 627 352 556 352 470C352 403 318 331 250 255L62 43C49 28 50 29 50 0L421 0L450 180L417 180C409 129 402 100 396 91C391 86 361 84 306 84L139 84L236 179C304 243 390 312 419 365C439 400 449 435 449 470C449 588 357 666 237 666Z"/>
+            <path id="geom-sums-MJX-5-NCM-N-30" d="M249-22C390-22 460 92 460 320C460 473 428 575 365 625C330 652 291 666 250 666C109 666 39 551 39 320C39 136 88-22 249-22M361 524C368 489 371 425 371 332C371 240 367 172 360 128C347 48 310 8 249 8C226 8 203 17 182 34C155 57 139 104 132 176C129 201 128 253 128 332C128 419 131 480 136 513C145 568 163 603 191 618C213 630 232 636 249 636C314 636 350 583 361 524Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mtext" data-semantic-type="text" data-semantic-role="unknown" data-semantic-font="normal" data-semantic-annotation="clearspeak:unit;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:\text{20}" data-semantic-speech="20">
+                <use data-c="32" xlink:href="#geom-sums-MJX-5-NCM-N-32"/>
+                <use data-c="30" xlink:href="#geom-sums-MJX-5-NCM-N-30" transform="translate(500,0)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="geom-sums-__label-5" transform="translate(7.6,180.0) translate(-9.0,-6.0)">
+      <g id="geom-sums-__g-5">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: 0.000px" width="9.048px" height="12.056px" role="img" focusable="false" viewBox="0 -666 500 666" x="0.0" y="0.0">
+          <defs>
+            <path id="geom-sums-MJX-6-NCM-N-32" d="M237 666C186 666 143 648 106 612C69 576 50 534 50 483C50 449 75 424 106 424C136 424 161 450 161 480C161 513 137 536 105 536C102 536 100 536 98 535C117 584 161 627 224 627C306 627 352 556 352 470C352 403 318 331 250 255L62 43C49 28 50 29 50 0L421 0L450 180L417 180C409 129 402 100 396 91C391 86 361 84 306 84L139 84L236 179C304 243 390 312 419 365C439 400 449 435 449 470C449 588 357 666 237 666Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mtext" data-semantic-type="number" data-semantic-role="integer" data-semantic-font="normal" data-semantic-annotation="general:text;clearspeak:simple;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:\text{2}" data-semantic-speech="2">
+                <use data-c="32" xlink:href="#geom-sums-MJX-6-NCM-N-32"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g id="geom-sums-__label-6" transform="translate(7.6,80.0) translate(-9.0,-6.1)">
+      <g id="geom-sums-__g-6">
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: 0.000px" width="9.048px" height="12.256px" role="img" focusable="false" viewBox="0 -677 500 677" x="0.0" y="0.0">
+          <defs>
+            <path id="geom-sums-MJX-7-NCM-N-34" d="M353 677C344 677 336 672 330 663L28 199L28 163L289 163L289 81C289 63 285 51 278 46C271 41 252 39 219 39L194 39L194 0C223 2 269 3 331 3C393 3 439 2 468 0L468 39L443 39C410 39 391 41 384 46C377 51 373 63 373 81L373 163L471 163L471 202L373 202L373 660C373 670 366 677 353 677M295 553L295 202L67 202Z"/>
+          </defs>
+          <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+            <g data-mml-node="math">
+              <g data-mml-node="mtext" data-semantic-type="number" data-semantic-role="integer" data-semantic-font="normal" data-semantic-annotation="general:text;clearspeak:simple;nemeth:number;depth:1" data-semantic-id="0" data-semantic-attributes="latex:\text{4}" data-semantic-speech="4">
+                <use data-c="34" xlink:href="#geom-sums-MJX-7-NCM-N-34"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+  </g>
+  <line id="geom-sums-__line-23" x1="18.6" y1="130.0" x2="305.0" y2="130.0" stroke="blue" stroke-width="2" fill="none"/>
+  <g id="geom-sums-__group-0">
+    <circle id="geom-sums-__circle-0-k_1" cx="32.3" cy="30.0" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-1-k_2" cx="45.9" cy="196.7" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-2-k_3" cx="59.5" cy="85.6" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-3-k_4" cx="73.2" cy="159.6" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-4-k_5" cx="86.8" cy="110.2" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-5-k_6" cx="100.5" cy="143.2" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-6-k_7" cx="114.1" cy="121.2" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-7-k_8" cx="127.7" cy="135.9" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-8-k_9" cx="141.4" cy="126.1" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-9-k_10" cx="155.0" cy="132.6" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-10-k_11" cx="168.6" cy="128.3" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-11-k_12" cx="182.3" cy="131.2" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-12-k_13" cx="195.9" cy="129.2" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-13-k_14" cx="209.5" cy="130.5" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-14-k_15" cx="223.2" cy="129.7" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-15-k_16" cx="236.8" cy="130.2" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-16-k_17" cx="250.5" cy="129.8" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-17-k_18" cx="264.1" cy="130.1" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-18-k_19" cx="277.7" cy="129.9" r="3" stroke="red" stroke-width="2" fill="red"/>
+    <circle id="geom-sums-__circle-19-k_20" cx="291.4" cy="130.0" r="3" stroke="red" stroke-width="2" fill="red"/>
+  </g>
+  <g id="geom-sums-__label-7" transform="translate(294.2,116.0) translate(-41.7,-12.5)">
+    <g id="geom-sums-__g-7">
+      <svg xmlns:xlink="http://www.w3.org/1999/xlink" style="vertical-align: -0.400px" width="41.672px" height="12.456px" role="img" focusable="false" viewBox="0 -666 2302.6 688" x="0.0" y="0.0">
+        <defs>
+          <path id="geom-sums-MJX-8-NCM-I-1D460" d="M420 354C420 411 362 442 300 442C237 442 192 423 165 385C142 352 130 322 130 295C130 242 165 208 234 193C263 188 285 181 302 173C323 164 333 147 333 123C333 105 325 85 308 62C287 33 250 18 197 18C143 18 108 33 92 62C124 61 151 87 151 119C151 144 138 157 111 157C75 157 52 124 52 88C52 22 124-11 196-11C271-11 325 11 357 56C384 93 397 126 397 156C397 199 376 231 335 252C304 263 280 270 265 273C230 282 194 285 194 328C194 381 244 413 300 413C342 413 369 400 382 375C360 371 337 352 337 327C337 306 348 295 371 295C402 295 420 323 420 354Z"/>
+          <path id="geom-sums-MJX-8-NCM-N-3D" d="M698 367L80 367C64 367 56 359 56 344C56 329 64 321 80 321L698 321C714 321 722 329 722 344C722 356 711 367 698 367M698 179L80 179C64 179 56 171 56 156C56 141 64 133 80 133L698 133C714 133 722 141 722 156C722 169 711 179 698 179Z"/>
+          <path id="geom-sums-MJX-8-NCM-N-33" d="M303 353C369 378 431 441 431 526C431 569 410 604 369 631C333 654 292 666 246 666C201 666 162 654 127 631C88 605 68 571 68 528C68 495 90 472 122 472C154 472 176 495 176 527C176 560 157 578 119 580C145 615 186 633 242 633C302 633 332 598 332 527C332 485 324 450 309 421C282 373 245 364 183 364C171 362 165 357 165 348C165 333 172 333 192 333L235 333C310 333 348 280 348 173C348 88 317 14 241 14C176 14 128 36 99 80C134 79 160 105 160 139C160 173 135 198 101 198C62 198 42 178 42 137C42 88 64 49 108 18C147-9 193-22 244-22C301-22 350-3 393 34C436 71 457 117 457 173C457 267 383 332 303 353Z"/>
+        </defs>
+        <g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)">
+          <g data-mml-node="math" data-semantic-type="relseq" data-semantic-role="equality" data-semantic-annotation="depth:1" data-semantic-id="3" data-semantic-children="0,2" data-semantic-content="1" data-semantic-attributes="latex:s=3" data-semantic-speech="s equals 3">
+            <g data-mml-node="mi" data-semantic-type="identifier" data-semantic-role="latinletter" data-semantic-font="italic" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:2" data-semantic-id="0" data-semantic-parent="3" data-semantic-attributes="latex:s" data-semantic-speech="s">
+              <use data-c="1D460" xlink:href="#geom-sums-MJX-8-NCM-I-1D460"/>
+            </g>
+            <g data-mml-node="mo" data-semantic-type="relation" data-semantic-role="equality" data-semantic-annotation="nemeth:number;depth:2" data-semantic-id="1" data-semantic-parent="3" data-semantic-attributes="latex:=" data-semantic-operator="relseq,=" data-semantic-speech="equals" transform="translate(746.8,0)">
+              <use data-c="3D" xlink:href="#geom-sums-MJX-8-NCM-N-3D"/>
+            </g>
+            <g data-mml-node="mn" data-semantic-type="number" data-semantic-role="integer" data-semantic-font="normal" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:2" data-semantic-id="2" data-semantic-parent="3" data-semantic-attributes="latex:3" data-semantic-speech="3" transform="translate(1802.6,0)">
+              <use data-c="33" xlink:href="#geom-sums-MJX-8-NCM-N-33"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </g>
+  </g>
+</svg>

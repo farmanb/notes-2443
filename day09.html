@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math 2443 Notes, Day 09</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="ink.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="ink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\begin{align*}', right: '\\end{align*}', display: true }
+        ],
+        // The macros from style.sty and the day's preamble.
+        macros: {
+          "\\R": "\\mathbb{R}",
+          "\\abs": "\\left|#1\\right|",
+          "\\dif": "\\mathop{}\\!{d}"
+        },
+        ignoredClasses: ['sage', 'sagecell']
+      });
+    });
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>Math 2443 Notes, Day 09</h1>
+  <p class="lede">January 19, 2027.</p>
+</header>
+<nav>
+  <a href="index.html" class="up">All days</a>
+  <a href="#h1">16.6 Parametric Surfaces and Their Areas</a>
+  <a href="#h2" class="sub">Recap: parametric surfaces</a>
+  <a href="#h3" class="sub">Tangent vectors, normal vector, tangent plane</a>
+  <a href="#h4" class="sub">Surface area</a>
+  <a href="#h5">16.7 Surface Integrals</a>
+  <a href="#h6" class="sub">Surface integrals of scalar functions</a>
+  <a href="#h7" class="sub">Surface integrals over graphs</a>
+  <a href="#h8" class="sub">Piecewise-smooth surfaces</a>
+  <a href="#h9" class="sub">Applications: mass and center of mass</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="h1">16.6 Parametric Surfaces and Their Areas</h2>
+<h3 id="h2">Recap: parametric surfaces</h3>
+<div class="box" id="st-16-6-1">
+  <p><span class="name">Definition 16.6.1</span><span class="title">(Parametric surface)</span> Let \(D\subseteq\R^2\) be a region in the \(uv\)-plane and let
+  \[\mathbf{r}(u,v) = x(u,v)\,\mathbf{i} + y(u,v)\,\mathbf{j} + z(u,v)\,\mathbf{k},\qquad (u,v)\in D.\]
+  The set \(S\) of all points \((x,y,z)=(x(u,v),y(u,v),z(u,v))\) as \((u,v)\) ranges over \(D\) is a <em>parametric surface</em>; \(D\) is its <em>parameter domain</em>.
+  Holding \(u=u_0\) fixed (resp. \(v=v_0\)) gives a curve \(\mathbf{r}(u_0,v)\) (resp. \(\mathbf{r}(u,v_0)\)) on \(S\); these are the <em>grid curves</em>.</p>
+</div>
+<div class="fig" id="fig-1">
+  <div class="fig-row"><img src="fig/day09/param-domain.svg" alt="A parameter domain D with the lines u=u_0 and v=v_0. Under \mathbfr these become the two grid curves on S through the point \mathbfr(u_0,v_0)." style="width: 40%"></div>
+  <p class="figcap"><b>Figure 1.</b> A parameter domain \(D\) with the lines \(u=u_0\) and \(v=v_0\). Under \(\mathbf{r}\) these become the two grid curves on \(S\) through the point \(\mathbf{r}(u_0,v_0)\).</p>
+</div>
+<div class="para" id="p1">
+  <p>The standard parametrizations to have at your fingertips:</p>
+  <ul><li>graph \(z=f(x,y)\): \(\mathbf{r}(x,y)=\langle x,\,y,\,f(x,y)\rangle\), \((x,y)\in D\).</li><li>cylinder \(x^2+y^2=a^2\): \(\mathbf{r}(\theta,z)=\langle a\cos\theta,\,a\sin\theta,\,z\rangle\), \(0\le\theta\le2\pi\), \(z\) in the given range.</li><li>sphere \(x^2+y^2+z^2=a^2\): \(\mathbf{r}(\phi,\theta)=\langle a\sin\phi\cos\theta,\,a\sin\phi\sin\theta,\,a\cos\phi\rangle\), \(0\le\phi\le\pi\), \(0\le\theta\le2\pi\).</li><li>cone \(z=c\sqrt{x^2+y^2}\): \(\mathbf{r}(r,\theta)=\langle r\cos\theta,\,r\sin\theta,\,cr\rangle\), \(r\ge0\), \(0\le\theta\le2\pi\).</li><li>plane through \(P_0\) (position vector \(\mathbf{r}_0\)) spanned by nonparallel \(\mathbf{a},\mathbf{b}\): \(\mathbf{r}(u,v)=\mathbf{r}_0+u\mathbf{a}+v\mathbf{b}\), \(u,v\in\R\).</li></ul>
+  <p>For the sphere, the grid curves \(\phi=c\) are circles of latitude and the grid curves \(\theta=k\) are meridians (Figure&nbsp;2).</p>
+</div>
+<div class="fig" id="fig-2">
+  <div class="fig-row"><img src="fig/day09/sphere-domain.svg" alt="The parameter domain D=[0,\pi]\times[0,2\pi] for the sphere. A vertical line \phi=c maps to a circle of latitude and a horizontal line \theta=k maps to a meridian." style="width: 38%"></div>
+  <p class="figcap"><b>Figure 2.</b> The parameter domain \(D=[0,\pi]\times[0,2\pi]\) for the sphere. A vertical line \(\phi=c\) maps to a circle of latitude and a horizontal line \(\theta=k\) maps to a meridian.</p>
+</div>
+<div class="statement" id="ex-16-6-2">
+  <p><span class="label">Example 16.6.2</span> Find a parametrization of (a) the part of the cylinder \(x^2+y^2=4\) with \(0\le z\le1\), and (b) the cone \(z=2\sqrt{x^2+y^2}\) lying below the plane \(z=1\).</p>
+</div>
+<div class="pad" id="ex-16-6-2-pad"></div>
+<details class="sol" id="ex-16-6-2-sol">
+  <summary>Solution</summary>
+  <p>(a) In cylindrical coordinates \(r=2\), so \(\mathbf{r}(\theta,z)=2\cos\theta\,\mathbf{i}+2\sin\theta\,\mathbf{j}+z\,\mathbf{k}\) with \(0\le\theta\le2\pi\), \(0\le z\le1\).</p>
+  <p>(b) Take polar coordinates in the \(xy\)-plane: \(x=r\cos\theta\), \(y=r\sin\theta\), \(z=2r\). Then \(\mathbf{r}(r,\theta)=\langle r\cos\theta,\,r\sin\theta,\,2r\rangle\). The condition \(z\le1\) says \(2r\le1\), so \(0\le r\le\tfrac12\) and \(0\le\theta\le2\pi\).
+  (Alternatively, use \(x,y\) as parameters: \(\mathbf{r}(x,y)=\langle x,y,2\sqrt{x^2+y^2}\rangle\) with \(x^2+y^2\le\frac14\).)</p>
+</details>
+<h3 id="h3">Tangent vectors, normal vector, tangent plane</h3>
+<div class="box" id="st-16-6-3">
+  <p><span class="name">Definition 16.6.3</span><span class="title">(Tangent vectors and smoothness)</span> For \(\mathbf{r}(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle\), define
+  \[
+    \mathbf{r}_u=\frac{\partial x}{\partial u}\mathbf{i}+\frac{\partial y}{\partial u}\mathbf{j}+\frac{\partial z}{\partial u}\mathbf{k},\qquad
+    \mathbf{r}_v=\frac{\partial x}{\partial v}\mathbf{i}+\frac{\partial y}{\partial v}\mathbf{j}+\frac{\partial z}{\partial v}\mathbf{k}.
+  \]
+  At the point \(\mathbf{r}(u_0,v_0)\), \(\mathbf{r}_u\) is tangent to the grid curve \(v=v_0\) and \(\mathbf{r}_v\) is tangent to the grid curve \(u=u_0\).
+  The surface is <em>smooth</em> if \(\mathbf{r}_u\times\mathbf{r}_v\neq\mathbf{0}\) at every point of the parameter domain.</p>
+</div>
+<div class="box" id="st-16-6-4">
+  <p><span class="name">Definition 16.6.4</span><span class="title">(Tangent plane)</span> At a point of a smooth parametric surface, the <em>tangent plane</em> is the plane through that point containing \(\mathbf{r}_u\) and \(\mathbf{r}_v\). The vector \(\mathbf{r}_u\times\mathbf{r}_v\) is a normal vector to it.</p>
+</div>
+<div class="statement" id="ex-16-6-5">
+  <p><span class="label">Example 16.6.5</span> Find the tangent plane to the surface \(x=u^2\), \(y=v^2\), \(z=u+2v\) at the point \((1,1,3)\).</p>
+</div>
+<div class="pad" id="ex-16-6-5-pad"></div>
+<details class="sol" id="ex-16-6-5-sol">
+  <summary>Solution</summary>
+  <p>We have \(\mathbf{r}_u=\langle 2u,0,1\rangle\) and \(\mathbf{r}_v=\langle0,2v,2\rangle\), so
+  \[
+    \mathbf{r}_u\times\mathbf{r}_v=
+    \begin{vmatrix}\mathbf{i}&amp;\mathbf{j}&amp;\mathbf{k}\\ 2u&amp;0&amp;1\\ 0&amp;2v&amp;2\end{vmatrix}
+    =\langle -2v,\,-4u,\,4uv\rangle.
+  \]
+  The point \((1,1,3)\) corresponds to \(u=1\), \(v=1\) (then \(z=1+2=3\)), where the normal vector is \(\langle-2,-4,4\rangle\). The plane is
+  \[-2(x-1)-4(y-1)+4(z-3)=0,\quad\text{i.e.}\quad x+2y-2z+3=0.\]</p>
+</details>
+<h3 id="h4">Surface area</h3>
+<div class="fig" id="fig-3">
+  <div class="fig-row"><img src="fig/day09/patch.svg" alt="A small patch of the surface is approximated by the parallelogram spanned by \Delta u\,\mathbfr_u and \Delta v\,\mathbfr_v at the corner P_ij; its area is \abs\mathbfr_u\times\mathbfr_v\,\Delta u\,\Delta v." style="width: 40%"></div>
+  <p class="figcap"><b>Figure 3.</b> A small patch of the surface is approximated by the parallelogram spanned by \(\Delta u\,\mathbf{r}_u\) and \(\Delta v\,\mathbf{r}_v\) at the corner \(P_{ij}\); its area is \(\abs{\mathbf{r}_u\times\mathbf{r}_v}\,\Delta u\,\Delta v\).</p>
+</div>
+<div class="box" id="st-16-6-6">
+  <p><span class="name">Definition 16.6.6</span><span class="title">(Surface area)</span> Let \(S\) be a smooth parametric surface \(\mathbf{r}(u,v)\), \((u,v)\in D\), covered just once as \((u,v)\) ranges over \(D\). The <em>surface area</em> of \(S\) is
+  \[A(S)=\iint_D \abs{\mathbf{r}_u\times\mathbf{r}_v}\dif A.\]</p>
+</div>
+<div class="remark" id="r1">
+  <p><span class="label">Remark.</span> Why: a small rectangle \(\Delta u\times\Delta v\) in \(D\) maps to a patch that is approximately the parallelogram spanned by \(\Delta u\,\mathbf{r}_u\) and \(\Delta v\,\mathbf{r}_v\), whose area is \(\abs{\mathbf{r}_u\times\mathbf{r}_v}\Delta u\Delta v\); summing gives a Riemann sum.</p>
+</div>
+<div class="box" id="st-16-6-7">
+  <p><span class="name">Proposition 16.6.7</span><span class="title">(Area of a graph)</span> If \(S\) is the graph \(z=f(x,y)\), \((x,y)\in D\), where \(f\) has continuous partial derivatives, then with \(\mathbf{r}(x,y)=\langle x,y,f(x,y)\rangle\) we get \(\mathbf{r}_x\times\mathbf{r}_y=\langle -f_x,-f_y,1\rangle\), and
+  \[A(S)=\iint_D\sqrt{1+\left(\frac{\partial z}{\partial x}\right)^2+\left(\frac{\partial z}{\partial y}\right)^2}\dif A.\]</p>
+</div>
+<div class="remark" id="r2">
+  <p><span class="label">Remark.</span> Similarly, if \(S\) is \(y=h(x,z)\) over a region \(D\) in the \(xz\)-plane, then \(A(S)=\iint_D\sqrt{1+h_x^2+h_z^2}\dif A\), and likewise for \(x=k(y,z)\).
+  For a surface of revolution obtained by rotating \(y=f(x)\ge0\), \(a\le x\le b\), about the \(x\)-axis, use \(\mathbf{r}(x,\theta)=\langle x,f(x)\cos\theta,f(x)\sin\theta\rangle\); the area formula then reduces to the single-variable formula \(A=2\pi\int_a^b f(x)\sqrt{1+[f'(x)]^2}\dif x\).</p>
+</div>
+<div class="statement" id="ex-16-6-8">
+  <p><span class="label">Example 16.6.8</span> Find the area of the part of the plane \(3x+2y+z=6\) lying in the first octant.</p>
+</div>
+<div class="pad" id="ex-16-6-8-pad"></div>
+<details class="sol" id="ex-16-6-8-sol">
+  <summary>Solution</summary>
+  <p>The surface is the graph \(z=6-3x-2y\) over the triangle \(D\) in the \(xy\)-plane with vertices \((0,0)\), \((2,0)\), \((0,3)\) (where \(z\ge0\)). Here \(z_x=-3\), \(z_y=-2\), so \(\sqrt{1+9+4}=\sqrt{14}\) is constant and
+  \[A=\sqrt{14}\iint_D\dif A=\sqrt{14}\cdot\tfrac12(2)(3)=3\sqrt{14}.\]</p>
+</details>
+<div class="statement" id="ex-16-6-9">
+  <p><span class="label">Example 16.6.9</span> Find the area of the part of the cone \(z=\sqrt{x^2+y^2}\) with \(0\le z\le1\).</p>
+</div>
+<div class="pad" id="ex-16-6-9-pad"></div>
+<details class="sol" id="ex-16-6-9-sol">
+  <summary>Solution</summary>
+  <p>The surface lies over the unit disk \(D\). With \(z=\sqrt{x^2+y^2}\), \(z_x=x/\sqrt{x^2+y^2}\), \(z_y=y/\sqrt{x^2+y^2}\), so \(z_x^2+z_y^2=1\) and \(\sqrt{1+z_x^2+z_y^2}=\sqrt2\) (away from the vertex, which does not affect the integral). Then \(A=\sqrt2\cdot\text{area}(D)=\sqrt2\,\pi\).</p>
+</details>
+<div class="statement" id="ex-16-6-10">
+  <p><span class="label">Example 16.6.10</span> Find the area of the helicoid \(\mathbf{r}(u,v)=\langle u\cos v,\,u\sin v,\,v\rangle\), \(0\le u\le1\), \(0\le v\le\pi\).</p>
+</div>
+<div class="pad" id="ex-16-6-10-pad"></div>
+<details class="sol" id="ex-16-6-10-sol">
+  <summary>Solution</summary>
+  <p>\(\mathbf{r}_u=\langle\cos v,\sin v,0\rangle\), \(\mathbf{r}_v=\langle-u\sin v,u\cos v,1\rangle\), and
+  \[\mathbf{r}_u\times\mathbf{r}_v=\langle \sin v,\,-\cos v,\,u\cos^2v+u\sin^2v\rangle=\langle\sin v,-\cos v,u\rangle,\]
+  so \(\abs{\mathbf{r}_u\times\mathbf{r}_v}=\sqrt{1+u^2}\). Hence
+  \begin{align*}A&amp;=\int_0^\pi\!\!\int_0^1\sqrt{1+u^2}\dif u\dif v=\frac\pi2\Big[u\sqrt{1+u^2}+\ln\big(u+\sqrt{1+u^2}\big)\Big]_0^1\\&amp;=\frac{\pi}{2}\Big(\sqrt2+\ln(1+\sqrt2)\Big).\end{align*}</p>
+</details>
+<div class="statement" id="ex-16-6-11">
+  <p><span class="label">Example 16.6.11</span><span class="title">(Sphere)</span> Find the surface area of a sphere of radius \(a\).</p>
+</div>
+<div class="pad" id="ex-16-6-11-pad"></div>
+<details class="sol" id="ex-16-6-11-sol">
+  <summary>Solution</summary>
+  <p>Use \(\mathbf{r}(\phi,\theta)=\langle a\sin\phi\cos\theta,\,a\sin\phi\sin\theta,\,a\cos\phi\rangle\), \(D=[0,\pi]\times[0,2\pi]\). Then
+  \[\mathbf{r}_\phi=\langle a\cos\phi\cos\theta,\,a\cos\phi\sin\theta,\,-a\sin\phi\rangle,\qquad\mathbf{r}_\theta=\langle-a\sin\phi\sin\theta,\,a\sin\phi\cos\theta,\,0\rangle,\]
+  \[\mathbf{r}_\phi\times\mathbf{r}_\theta=\langle a^2\sin^2\phi\cos\theta,\ a^2\sin^2\phi\sin\theta,\ a^2\sin\phi\cos\phi\rangle.\]
+  Therefore
+  \[\abs{\mathbf{r}_\phi\times\mathbf{r}_\theta}=a^2\sin\phi\sqrt{\sin^2\phi\cos^2\theta+\sin^2\phi\sin^2\theta+\cos^2\phi}=a^2\sin\phi,\]
+  using \(\sin\phi\ge0\) on \([0,\pi]\). So
+  \[A=\int_0^{2\pi}\!\!\int_0^\pi a^2\sin\phi\dif\phi\dif\theta=a^2(2\pi)(2)=4\pi a^2.\]</p>
+</details>
+<div class="fig" id="fig-4">
+  <div class="fig-row"><img src="fig/day09/tikz-ed4440ddb2.svg" alt="Left: the sphere with a circle of latitude (red, \phi= const) and a meridian (blue, \theta= const). Right: the paraboloid z=x^2+y^2 cut off by the plane z=9 (red circle)." style="width: 25%">
+    <img src="fig/day09/tikz-fbaf709376.svg" alt="Left: the sphere with a circle of latitude (red, \phi= const) and a meridian (blue, \theta= const). Right: the paraboloid z=x^2+y^2 cut off by the plane z=9 (red circle)." style="width: 40%"></div>
+  <p class="figcap"><b>Figure 4.</b> Left: the sphere with a circle of latitude (red, \(\phi=\) const) and a meridian (blue, \(\theta=\) const). Right: the paraboloid \(z=x^2+y^2\) cut off by the plane \(z=9\) (red circle).</p>
+</div>
+<div class="statement" id="ex-16-6-12">
+  <p><span class="label">Example 16.6.12</span> Find the area of the part of the paraboloid \(z=x^2+y^2\) lying below the plane \(z=9\) (Figure&nbsp;4, right).</p>
+</div>
+<div class="pad" id="ex-16-6-12-pad"></div>
+<details class="sol" id="ex-16-6-12-sol">
+  <summary>Solution</summary>
+  <p>The plane meets the paraboloid in the circle \(x^2+y^2=9\), \(z=9\), so \(S\) lies over the disk \(D:\ x^2+y^2\le9\). Since \(z_x=2x\), \(z_y=2y\),
+  \begin{align*}A&amp;=\iint_D\sqrt{1+4x^2+4y^2}\dif A=\int_0^{2\pi}\!\!\int_0^3\sqrt{1+4r^2}\,r\dif r\dif\theta\\
+  &amp;=2\pi\Big[\tfrac1{12}(1+4r^2)^{3/2}\Big]_0^3=\frac{\pi}{6}\big(37\sqrt{37}-1\big).\end{align*}</p>
+</details>
+<div class="para" id="p2">
+
+</div>
+
+<!-- ============================================================ -->
+<h2 id="h5">16.7 Surface Integrals</h2>
+<h3 id="h6">Surface integrals of scalar functions</h3>
+<div class="box" id="st-16-7-1">
+  <p><span class="name">Definition 16.7.1</span><span class="title">(Surface integral of a scalar function)</span> Let \(S\) be a surface divided into patches \(S_{ij}\) of area \(\Delta S_{ij}\), and let \(f(x,y,z)\) be defined on \(S\). Choose a point \(P_{ij}^*\) in each patch. The <em>surface integral of \(f\) over \(S\)</em> is
+  \[\iint_S f(x,y,z)\dif S=\lim_{m,n\to\infty}\sum_{i=1}^m\sum_{j=1}^n f(P_{ij}^*)\,\Delta S_{ij}\]
+  when the limit exists. In particular \(\iint_S 1\dif S=A(S)\).</p>
+</div>
+<div class="box" id="st-16-7-2">
+  <p><span class="name">Theorem 16.7.2</span><span class="title">(Evaluating over a parametric surface)</span> Let \(S\) be given by \(\mathbf{r}(u,v)\), \((u,v)\in D\), with \(\mathbf{r}_u\), \(\mathbf{r}_v\) continuous and \(\mathbf{r}_u\times\mathbf{r}_v\neq\mathbf{0}\) on the interior of \(D\), and \(S\) covered just once. If \(f\) is continuous on \(S\), then
+  \[\iint_S f(x,y,z)\dif S=\iint_D f\big(\mathbf{r}(u,v)\big)\,\abs{\mathbf{r}_u\times\mathbf{r}_v}\dif A.\]
+  The value does not depend on the parametrization.</p>
+</div>
+<div class="remark" id="r3">
+  <p><span class="label">Remark.</span> This is the analogue of \(\int_C f\dif s=\int_a^b f(\mathbf{r}(t))\abs{\mathbf{r}'(t)}\dif t\): the factor \(\abs{\mathbf{r}_u\times\mathbf{r}_v}\dif A\) is the area element \(\dif S\). To use it, substitute \(x=x(u,v)\), \(y=y(u,v)\), \(z=z(u,v)\) into \(f\).</p>
+</div>
+<div class="statement" id="ex-16-7-3">
+  <p><span class="label">Example 16.7.3</span> Evaluate \(\iint_S x^2\dif S\), where \(S\) is the unit sphere \(x^2+y^2+z^2=1\).</p>
+</div>
+<div class="pad" id="ex-16-7-3-pad"></div>
+<details class="sol" id="ex-16-7-3-sol">
+  <summary>Solution</summary>
+  <p>Use \(\mathbf{r}(\phi,\theta)=\langle\sin\phi\cos\theta,\sin\phi\sin\theta,\cos\phi\rangle\), \(0\le\phi\le\pi\), \(0\le\theta\le2\pi\). From the area computation above with \(a=1\), \(\abs{\mathbf{r}_\phi\times\mathbf{r}_\theta}=\sin\phi\). Then
+  \begin{align*}
+    \iint_S x^2\dif S&amp;=\int_0^{2\pi}\!\!\int_0^\pi(\sin\phi\cos\theta)^2\sin\phi\dif\phi\dif\theta
+    =\int_0^{2\pi}\cos^2\theta\dif\theta\int_0^\pi\sin^3\phi\dif\phi.
+  \end{align*}
+  Now \(\int_0^{2\pi}\cos^2\theta\dif\theta=\int_0^{2\pi}\tfrac12(1+\cos2\theta)\dif\theta=\pi\) and \(\int_0^\pi\sin^3\phi\dif\phi=\int_0^\pi(1-\cos^2\phi)\sin\phi\dif\phi=\big[-\cos\phi+\tfrac13\cos^3\phi\big]_0^\pi=\tfrac43\). So the integral is \(\dfrac{4\pi}{3}\).</p>
+</details>
+<h3 id="h7">Surface integrals over graphs</h3>
+<div class="box" id="st-16-7-4">
+  <p><span class="name">Proposition 16.7.4</span><span class="title">(Graphs)</span> If \(S\) is the graph \(z=g(x,y)\) over \(D\), with \(g\) having continuous partial derivatives, then
+  \[\iint_S f(x,y,z)\dif S=\iint_D f\big(x,y,g(x,y)\big)\sqrt{1+z_x^2+z_y^2}\dif A,\qquad z_x=\frac{\partial g}{\partial x},\ z_y=\frac{\partial g}{\partial y}.\]
+  Similarly, for \(S\): \(y=h(x,z)\) over \(D\) in the \(xz\)-plane, and for \(S\): \(x=k(y,z)\) over \(D\) in the \(yz\)-plane,
+  \begin{align*}
+    \iint_S f\dif S&amp;=\iint_D f(x,h(x,z),z)\sqrt{1+h_x^2+h_z^2}\dif A,\\
+    \iint_S f\dif S&amp;=\iint_D f(k(y,z),y,z)\sqrt{1+k_y^2+k_z^2}\dif A.
+  \end{align*}</p>
+</div>
+<div class="statement" id="ex-16-7-5">
+  <p><span class="label">Example 16.7.5</span> Evaluate \(\iint_S y\dif S\), where \(S\) is the surface \(z=x+y^2\), \(0\le x\le1\), \(0\le y\le2\).</p>
+</div>
+<div class="pad" id="ex-16-7-5-pad"></div>
+<details class="sol" id="ex-16-7-5-sol">
+  <summary>Solution</summary>
+  <p>Here \(z_x=1\), \(z_y=2y\), so \(\sqrt{1+z_x^2+z_y^2}=\sqrt{2+4y^2}\). Then
+  \begin{align*}\iint_S y\dif S&amp;=\int_0^1\!\!\int_0^2 y\sqrt{2+4y^2}\dif y\dif x=\sqrt2\int_0^1\dif x\int_0^2y\sqrt{1+2y^2}\dif y\\
+  &amp;=\sqrt2\Big[\tfrac16(1+2y^2)^{3/2}\Big]_0^2=\sqrt2\cdot\frac{27-1}{6}=\frac{13\sqrt2}{3}.\end{align*}</p>
+</details>
+<div class="statement" id="ex-16-7-6">
+  <p><span class="label">Example 16.7.6</span> Evaluate \(\iint_S z\dif S\), where \(S\) is the part of the cone \(z=\sqrt{x^2+y^2}\) with \(0\le z\le1\).</p>
+</div>
+<div class="pad" id="ex-16-7-6-pad"></div>
+<details class="sol" id="ex-16-7-6-sol">
+  <summary>Solution</summary>
+  <p>As computed in the area example, \(\sqrt{1+z_x^2+z_y^2}=\sqrt2\) over the unit disk \(D\). Using polar coordinates,
+  \[\iint_S z\dif S=\iint_D\sqrt{x^2+y^2}\,\sqrt2\dif A=\sqrt2\int_0^{2\pi}\!\!\int_0^1 r\cdot r\dif r\dif\theta=\sqrt2\cdot2\pi\cdot\tfrac13=\frac{2\sqrt2\,\pi}{3}.\]</p>
+</details>
+<h3 id="h8">Piecewise-smooth surfaces</h3>
+<div class="box" id="st-16-7-7">
+  <p><span class="name">Definition 16.7.7</span><span class="title">(Piecewise smooth)</span> A surface \(S\) is <em>piecewise smooth</em> if it is a finite union of smooth surfaces \(S_1,\dots,S_n\) that intersect only along their boundaries. Then
+  \[\iint_S f\dif S=\iint_{S_1}f\dif S+\cdots+\iint_{S_n}f\dif S.\]</p>
+</div>
+<div class="statement" id="ex-16-7-8">
+  <p><span class="label">Example 16.7.8</span> Evaluate \(\iint_S z\dif S\), where \(S\) consists of the side \(S_1\) given by the cylinder \(x^2+y^2=1\), the bottom \(S_2\) given by the disk \(x^2+y^2\le1\) in the plane \(z=0\), and the top \(S_3\) given by the part of the plane \(z=1+x\) above \(S_2\).</p>
+</div>
+<div class="pad" id="ex-16-7-8-pad"></div>
+<div class="fig" id="fig-5">
+  <div class="fig-row"><img src="fig/day09/tikz-6d87d1c127.svg" alt="The closed surface S=S_1\cup S_2\cup S_3: the cylinder wall S_1 (grey), the slanted top S_3 in the plane z=1+x (blue), and the bottom disk S_2 bounded by the red circle." style="width: 44%"></div>
+  <p class="figcap"><b>Figure 5.</b> The closed surface \(S=S_1\cup S_2\cup S_3\): the cylinder wall \(S_1\) (grey), the slanted top \(S_3\) in the plane \(z=1+x\) (blue), and the bottom disk \(S_2\) bounded by the red circle.</p>
+</div>
+<details class="sol" id="pf1">
+  <summary>Solution</summary>
+  <p><em>Side \(S_1\).</em> Parametrize by \(x=\cos\theta\), \(y=\sin\theta\), \(z=z\), with \(0\le\theta\le2\pi\), \(0\le z\le1+\cos\theta\). Then \(\mathbf{r}_\theta\times\mathbf{r}_z=\langle-\sin\theta,\cos\theta,0\rangle\times\langle0,0,1\rangle=\langle\cos\theta,\sin\theta,0\rangle\), of length \(1\). So
+  \begin{align*}\iint_{S_1}z\dif S&amp;=\int_0^{2\pi}\!\!\int_0^{1+\cos\theta}z\dif z\dif\theta=\int_0^{2\pi}\tfrac12(1+\cos\theta)^2\dif\theta\\
+  &amp;=\tfrac12\int_0^{2\pi}\Big(\tfrac32+2\cos\theta+\tfrac12\cos2\theta\Big)\dif\theta=\frac{3\pi}{2}.\end{align*}
+  <em>Bottom \(S_2\).</em> Here \(z=0\), so \(\iint_{S_2}z\dif S=0\).</p>
+  <p><em>Top \(S_3\).</em> This is the graph \(z=1+x\) over the unit disk, with \(\sqrt{1+1+0}=\sqrt2\):
+  \begin{align*}\iint_{S_3}z\dif S&amp;=\iint_D(1+x)\sqrt2\dif A=\sqrt2\int_0^{2\pi}\!\!\int_0^1(1+r\cos\theta)r\dif r\dif\theta\\
+  &amp;=\sqrt2\int_0^{2\pi}\Big(\tfrac12+\tfrac13\cos\theta\Big)\dif\theta=\sqrt2\,\pi.\end{align*}
+  Adding, \(\iint_S z\dif S=\frac{3\pi}2+0+\sqrt2\,\pi=\big(\tfrac32+\sqrt2\big)\pi\).</p>
+</details>
+<h3 id="h9">Applications: mass and center of mass</h3>
+<div class="box" id="st-16-7-9">
+  <p><span class="name">Definition 16.7.9</span><span class="title">(Mass, center of mass, moment of inertia)</span> Let a thin sheet have the shape of a surface \(S\) and density \(\rho(x,y,z)\) (mass per unit area). Its <em>mass</em> is
+  \[m=\iint_S\rho(x,y,z)\dif S,\]
+  and its <em>center of mass</em> is \((\bar x,\bar y,\bar z)\) with
+  \[\bar x=\frac1m\iint_S x\rho\dif S,\qquad\bar y=\frac1m\iint_S y\rho\dif S,\qquad\bar z=\frac1m\iint_S z\rho\dif S.\]
+  The moment of inertia about the \(z\)-axis is \(I_z=\iint_S(x^2+y^2)\rho(x,y,z)\dif S\); the others are defined analogously.</p>
+</div>
+<div class="statement" id="ex-16-7-10">
+  <p><span class="label">Example 16.7.10</span> Find the center of mass of the hemisphere \(x^2+y^2+z^2=a^2\), \(z\ge0\), of constant density \(\rho=1\).</p>
+</div>
+<div class="pad" id="ex-16-7-10-pad"></div>
+<details class="sol" id="ex-16-7-10-sol">
+  <summary>Solution</summary>
+  <p>The hemisphere is the sphere parametrization with \(0\le\phi\le\pi/2\), where \(\dif S=a^2\sin\phi\dif\phi\dif\theta\). The mass is half the sphere's area: \(m=2\pi a^2\). By symmetry about the \(z\)-axis, \(\bar x=\bar y=0\). Then
+  \[\iint_S z\dif S=\int_0^{2\pi}\!\!\int_0^{\pi/2}(a\cos\phi)\,a^2\sin\phi\dif\phi\dif\theta=2\pi a^3\Big[\tfrac12\sin^2\phi\Big]_0^{\pi/2}=\pi a^3,\]
+  so \(\bar z=\dfrac{\pi a^3}{2\pi a^2}=\dfrac a2\). The center of mass is \((0,0,a/2)\).</p>
+</details>
+
+</body>
+</html>

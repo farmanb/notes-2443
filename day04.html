@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math 2443 Notes, Day 04</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="ink.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="ink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\begin{align*}', right: '\\end{align*}', display: true }
+        ],
+        // The macros from style.sty and the day's preamble.
+        macros: {
+          "\\abs": "\\left|#1\\right|",
+          "\\dif": "\\mathop{}\\!{d}",
+          "\\jac": "\\frac{\\partial(#1,#2)}{\\partial(#3,#4)}"
+        },
+        ignoredClasses: ['sage', 'sagecell']
+      });
+    });
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>Math 2443 Notes, Day 04</h1>
+  <p class="lede">December 15, 2026.</p>
+</header>
+<nav>
+  <a href="index.html" class="up">All days</a>
+  <a href="#h1">15.9 Change of Variables in Multiple Integrals</a>
+  <a href="#h2" class="sub">Recap: the substitutions we already know</a>
+  <a href="#h3" class="sub">One variable</a>
+  <a href="#h4" class="sub">Transformations of the plane</a>
+  <a href="#h5" class="sub">The Jacobian</a>
+  <a href="#h6" class="sub">Triple integrals</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="h1">15.9 Change of Variables in Multiple Integrals</h2>
+<h3 id="h2">Recap: the substitutions we already know</h3>
+<div class="para" id="p1">
+  <p>Each of the coordinate systems we have used so far is a change of variables, and each came with an extra factor in the integrand.  That factor is a Jacobian, which we define below.</p>
+  <table><tr><th><b>System</b></th><th><b>Substitution</b></th><th><b>Extra factor</b></th></tr><tr><td>Polar</td><td>\(x = r\cos\theta,\ y = r\sin\theta\)</td><td>\(\dif A = r\dif r\dif\theta\)</td></tr><tr><td>Cylindrical</td><td>\(x = r\cos\theta,\ y = r\sin\theta,\ z = z\)</td><td>\(\dif V = r\dif z\dif r\dif\theta\)</td></tr><tr><td>Spherical</td><td>\(x = \rho\sin\phi\cos\theta,\ y = \rho\sin\phi\sin\theta,\ z = \rho\cos\phi\)</td><td>\(\dif V = \rho^2\sin\phi\dif\rho\dif\theta\dif\phi\)</td></tr></table>
+  <p>The goal today is to explain where these factors come from and to treat arbitrary substitutions, chosen to simplify either the integrand or the region.</p>
+</div>
+<h3 id="h3">One variable</h3>
+<div class="para" id="p2">
+  <p>The Substitution Rule says that if \(x = g(u)\), \(a = g(c)\), \(b = g(d)\), then
+\[
+  \int_a^b f(x)\dif x = \int_c^d f(g(u))\,g'(u)\dif u = \int_c^d f(x(u))\frac{\dif x}{\dif u}\dif u.
+\]
+The factor \(\dif x/\dif u\) records how much the substitution stretches lengths.  In the plane, the analogous factor measures how much a substitution stretches <em>area</em>.</p>
+</div>
+<h3 id="h4">Transformations of the plane</h3>
+<div class="box" id="st-15-9-1">
+  <p><span class="name">Definition 15.9.1</span><span class="title">(Transformation)</span> A <em>transformation</em> \(T\) from the \(uv\)-plane to the \(xy\)-plane is a function
+  \[T(u,v) = (x,y), \qquad x = g(u,v),\quad y = h(u,v).\]
+  We also write \(x = x(u,v)\), \(y = y(u,v)\).  We say \(T\) is a <em>\(C^1\) transformation</em> if \(g\) and \(h\) have continuous first-order partial derivatives.  If \(T(u_1,v_1) = (x_1,y_1)\), the point \((x_1,y_1)\) is the <em>image</em> of \((u_1,v_1)\).  The <em>image of a region \(S\)</em> is the set \(R = T(S)\) of images of all points of \(S\).  The transformation \(T\) is <em>one-to-one</em> if no two points have the same image; in that case it has an <em>inverse transformation</em> \(T^{-1}\) from the \(xy\)-plane to the \(uv\)-plane, given by
+  \[u = G(x,y),\qquad v = H(x,y),\]
+  when we can solve for \(u\) and \(v\).</p>
+</div>
+<div class="statement" id="ex-15-9-2">
+  <p><span class="label">Example 15.9.2</span> The transformation \(T\) is given by \(x = u^2 - v^2\), \(y = 2uv\).  Find the image of the square \(S = \{(u,v) : 0\le u\le 1,\ 0\le v\le 1\}\).</p>
+</div>
+<div class="pad" id="ex-15-9-2-pad"></div>
+<details class="sol" id="ex-15-9-2-sol">
+  <summary>Solution</summary>
+  <p>The transformation maps the boundary of \(S\) into the boundary of the image.
+  So we begin by finding the images of the sides of \(S\).
+  Label the sides of the square: \(S_1\) is \(v = 0\), \(S_2\) is \(u = 1\), \(S_3\) is \(v = 1\), \(S_4\) is \(u = 0\), each with parameter ranging over \([0,1]\).</p>
+  <ul><li>\(S_1\) (\(v=0\), \(0\le u\le 1\)): \(x = u^2\), \(y = 0\).  So \(S_1\) maps onto the segment \(0\le x\le 1\) on the \(x\)-axis.</li><li>\(S_2\) (\(u=1\), \(0\le v\le 1\)): \(x = 1 - v^2\), \(y = 2v\).  Since \(v = y/2\), we get \(x = 1 - \tfrac{y^2}{4}\), \(0\le y\le 2\): an arc of a parabola from \((1,0)\) to \((0,2)\).</li><li>\(S_3\) (\(v=1\), \(0\le u\le 1\)): \(x = u^2 - 1\), \(y = 2u\), so \(x = \tfrac{y^2}{4} - 1\), \(0\le y\le 2\): an arc of a parabola from \((-1,0)\) to \((0,2)\).</li><li>\(S_4\) (\(u=0\), \(0\le v\le 1\)): \(x = -v^2\), \(y = 0\).  This is the segment \(-1\le x\le 0\) on the \(x\)-axis.</li></ul>
+  <p>Going counterclockwise around \(S\) (\(S_1, S_2, S_3, S_4\)) we travel counterclockwise around the image.  The image \(R\) is the region bounded by the \(x\)-axis and the two parabolas \(x = 1 - y^2/4\) and \(x = y^2/4 - 1\); see Figure&nbsp;1.</p>
+</details>
+<div class="fig" id="fig-1">
+  <div class="fig-row"><img src="fig/day04/ex1-s.svg" alt="Example~\refex:image: the square S in the uv-plane (left) and its image R under x = u^2 - v^2, y = 2uv (right). The sides S_1,\dots,S_4 are matched." style="width: 42%">
+    <img src="fig/day04/ex1-r.svg" alt="Example~\refex:image: the square S in the uv-plane (left) and its image R under x = u^2 - v^2, y = 2uv (right). The sides S_1,\dots,S_4 are matched." style="width: 42%"></div>
+  <p class="figcap"><b>Figure 1.</b> Example&nbsp;15.9.2: the square \(S\) in the \(uv\)-plane (left) and its image \(R\) under \(x = u^2 - v^2\), \(y = 2uv\) (right).  The sides \(S_1,\dots,S_4\) are matched.</p>
+</div>
+<h3 id="h5">The Jacobian</h3>
+<div class="box" id="st-15-9-3">
+  <p><span class="name">Definition 15.9.3</span><span class="title">(Jacobian of a planar transformation)</span> The <em>Jacobian</em> of the transformation \(T\) given by \(x = g(u,v)\), \(y = h(u,v)\) is
+  \[
+    \jac{x}{y}{u}{v} = \begin{vmatrix} \dfrac{\partial x}{\partial u} &amp; \dfrac{\partial x}{\partial v}\\[2ex] \dfrac{\partial y}{\partial u} &amp; \dfrac{\partial y}{\partial v}\end{vmatrix}
+    = \frac{\partial x}{\partial u}\frac{\partial y}{\partial v} - \frac{\partial x}{\partial v}\frac{\partial y}{\partial u}.
+  \]</p>
+</div>
+<div class="remark" id="r1">
+  <p><span class="label">Remark (Why the Jacobian is the area factor).</span> A small rectangle in the \(uv\)-plane with sides \(\Delta u\), \(\Delta v\) is sent by \(T\) to a region that is approximately the parallelogram spanned by \(\Delta u\,\mathbf{r}_u\) and \(\Delta v\,\mathbf{r}_v\), where \(\mathbf{r}(u,v) = \langle x(u,v), y(u,v)\rangle\).  Its area is \(\abs{\mathbf{r}_u\times\mathbf{r}_v}\Delta u\Delta v\), and \(\mathbf{r}_u\times\mathbf{r}_v\) has \(\mathbf{k}\)-component equal to the Jacobian.  So
+  \[\Delta A \approx \abs{\jac{x}{y}{u}{v}}\Delta u\,\Delta v.\]
+  Summing over all small rectangles gives a Riemann sum for the integral in the next theorem.</p>
+</div>
+<div class="statement" id="ex-15-9-4">
+  <p><span class="label">Example 15.9.4</span> Find the Jacobian of \(x = u^2 + uv\), \(y = uv^2\).</p>
+</div>
+<div class="pad" id="ex-15-9-4-pad"></div>
+<details class="sol" id="ex-15-9-4-sol">
+  <summary>Solution</summary>
+  <p>We have \(x_u = 2u + v\), \(x_v = u\), \(y_u = v^2\), \(y_v = 2uv\).  Thus
+  \[
+    \jac{x}{y}{u}{v} = \begin{vmatrix} 2u+v &amp; u\\ v^2 &amp; 2uv\end{vmatrix} = (2u+v)(2uv) - u v^2 = 4u^2v + uv^2.
+  \]</p>
+</details>
+<div class="box" id="st-15-9-5">
+  <p><span class="name">Theorem 15.9.5</span><span class="title">(Change of Variables in a Double Integral)</span> Let \(T\) be a \(C^1\) transformation whose Jacobian is nonzero and which maps a region \(S\) in the \(uv\)-plane onto a region \(R\) in the \(xy\)-plane.  Suppose \(f\) is continuous on \(R\), that \(R\) and \(S\) are type&nbsp;I or type&nbsp;II plane regions, and that \(T\) is one-to-one except possibly on the boundary of \(S\).  Then
+  \[
+    \iint_R f(x,y)\dif A = \iint_S f\bigl(x(u,v),y(u,v)\bigr)\,\abs{\jac{x}{y}{u}{v}}\dif u\dif v.
+  \]</p>
+</div>
+<div class="para" id="p3">
+  <p>In short: express \(x\) and \(y\) in terms of \(u\) and \(v\), and replace
+\[\dif A = \abs{\jac{x}{y}{u}{v}}\dif u\dif v.\]
+Compare with \(\dif x = \frac{\dif x}{\dif u}\dif u\) in one variable; the absolute value of the Jacobian plays the role of the derivative.</p>
+</div>
+<div class="statement" id="ex-15-9-6">
+  <p><span class="label">Example 15.9.6</span><span class="title">(Polar coordinates as a special case)</span> Show that Theorem&nbsp;15.9.5 gives the familiar formula for polar coordinates.</p>
+</div>
+<div class="pad" id="ex-15-9-6-pad"></div>
+<details class="sol" id="ex-15-9-6-sol">
+  <summary>Solution</summary>
+  <p>Here \(T(r,\theta) = (r\cos\theta, r\sin\theta)\), and
+  \[
+    \jac{x}{y}{r}{\theta} = \begin{vmatrix}\cos\theta &amp; -r\sin\theta\\ \sin\theta &amp; r\cos\theta\end{vmatrix} = r\cos^2\theta + r\sin^2\theta = r &gt; 0.
+  \]
+  The transformation maps the rectangle \(S = [a,b]\times[\alpha,\beta]\) in the \(r\theta\)-plane, where \(0\le a\le b\) and \(0\le\beta-\alpha\le 2\pi\), onto a polar rectangle \(R\), and
+  \[\iint_R f(x,y)\dif A = \int_\alpha^\beta\!\!\int_a^b f(r\cos\theta,r\sin\theta)\,r\dif r\dif\theta.\]</p>
+</details>
+<div class="statement" id="ex-15-9-7">
+  <p><span class="label">Example 15.9.7</span> Use the change of variables \(x = u^2 - v^2\), \(y = 2uv\) to evaluate \(\iint_R y\dif A\), where \(R\) is the region bounded by the \(x\)-axis and the parabolas \(y^2 = 4 - 4x\) and \(y^2 = 4 + 4x\), \(y\ge 0\).</p>
+</div>
+<div class="pad" id="ex-15-9-7-pad"></div>
+<details class="sol" id="ex-15-9-7-sol">
+  <summary>Solution</summary>
+  <p>This is the region \(R\) of Example&nbsp;15.9.2: the parabolas are \(x = 1 - y^2/4\) and \(x = y^2/4 - 1\).  So \(R = T(S)\) with \(S = [0,1]\times[0,1]\), a far simpler region.  The Jacobian is
+  \[
+    \jac{x}{y}{u}{v} = \begin{vmatrix} 2u &amp; -2v\\ 2v &amp; 2u\end{vmatrix} = 4u^2 + 4v^2 &gt; 0.
+  \]
+  By Theorem&nbsp;15.9.5,
+  \begin{align*}
+    \iint_R y\dif A &amp;= \int_0^1\!\!\int_0^1 (2uv)\,4(u^2+v^2)\dif u\dif v = 8\int_0^1\!\!\int_0^1 (u^3v + uv^3)\dif u\dif v\\
+    &amp;= 8\int_0^1\Bigl[\tfrac14u^4v + \tfrac12u^2v^3\Bigr]_{u=0}^{u=1}\dif v = 8\int_0^1\Bigl(\tfrac14v + \tfrac12v^3\Bigr)\dif v\\
+    &amp;= 8\Bigl[\tfrac18v^2 + \tfrac18v^4\Bigr]_0^1 = 8\cdot\tfrac14 = 2.
+  \end{align*}</p>
+</details>
+<div class="remark" id="r2">
+  <p><span class="label">Remark (Choosing a transformation).</span> If we are not supplied with a transformation, then the first step is to think of an appropriate change of variables.
+  If \(f(x,y)\) is difficult to integrate, then the form of \(f(x,y)\) may suggest a transformation.
+  If the region of integration \(R\) is awkward, then the transformation should be chosen so that the corresponding region \(S\) in the \(uv\)-plane has a convenient description.</p>
+</div>
+<div class="statement" id="ex-15-9-8">
+  <p><span class="label">Example 15.9.8</span> Evaluate \(\iint_R e^{(x+y)/(x-y)}\dif A\), where \(R\) is the trapezoidal region with vertices \((1,0)\), \((2,0)\), \((0,-2)\), and \((0,-1)\).</p>
+</div>
+<div class="pad" id="ex-15-9-8-pad"></div>
+<details class="sol" id="ex-15-9-8-sol">
+  <summary>Solution</summary>
+  <p>The integrand suggests
+  \[u = x + y,\qquad v = x - y.\]
+  Solving, \(x = \tfrac12(u+v)\), \(y = \tfrac12(u-v)\), and
+  \[
+    \jac{x}{y}{u}{v} = \begin{vmatrix}\tfrac12 &amp; \tfrac12\\ \tfrac12 &amp; -\tfrac12\end{vmatrix} = -\tfrac14 - \tfrac14 = -\tfrac12.
+  \]
+  The sides of \(R\) lie on the lines \(y = 0\), \(x - y = 2\), \(x = 0\), \(x - y = 1\).  In the \(uv\)-plane these become \(u = v\), \(v = 2\), \(u = -v\), \(v = 1\).  Hence \(S\) is the trapezoid with vertices \((1,1)\), \((2,2)\), \((-2,2)\), \((-1,1)\) (Figure&nbsp;2):
+  \[S = \{(u,v) : 1\le v\le 2,\ -v\le u\le v\}.\]
+  Then, using \(\abs{-\tfrac12} = \tfrac12\),
+  \begin{align*}
+    \iint_R e^{(x+y)/(x-y)}\dif A &amp;= \iint_S e^{u/v}\cdot\tfrac12\dif u\dif v = \tfrac12\int_1^2\!\!\int_{-v}^{v} e^{u/v}\dif u\dif v\\
+    &amp;= \tfrac12\int_1^2\Bigl[v\,e^{u/v}\Bigr]_{u=-v}^{u=v}\dif v = \tfrac12\int_1^2 v\,(e - e^{-1})\dif v\\
+    &amp;= \tfrac12(e-e^{-1})\cdot\tfrac32 = \tfrac34\,(e - e^{-1}).
+  \end{align*}</p>
+</details>
+<div class="fig" id="fig-2">
+  <div class="fig-row"><img src="fig/day04/ex3-s.svg" alt="Example~\refex:trap: the trapezoid S in the uv-plane (left) and the trapezoid R in the xy-plane (right), related by u = x+y, v = x-y." style="width: 42%">
+    <img src="fig/day04/ex3-r.svg" alt="Example~\refex:trap: the trapezoid S in the uv-plane (left) and the trapezoid R in the xy-plane (right), related by u = x+y, v = x-y." style="width: 42%"></div>
+  <p class="figcap"><b>Figure 2.</b> Example&nbsp;15.9.8: the trapezoid \(S\) in the \(uv\)-plane (left) and the trapezoid \(R\) in the \(xy\)-plane (right), related by \(u = x+y\), \(v = x-y\).</p>
+</div>
+<div class="statement" id="ex-15-9-9">
+  <p><span class="label">Example 15.9.9</span> Evaluate \(\iint_R x^2\dif A\), where \(R\) is the region bounded by the ellipse \(9x^2 + 4y^2 = 36\), using \(x = 2u\), \(y = 3v\).</p>
+</div>
+<div class="pad" id="ex-15-9-9-pad"></div>
+<details class="sol" id="ex-15-9-9-sol">
+  <summary>Solution</summary>
+  <p>Substituting, \(9x^2 + 4y^2 = 36u^2 + 36v^2\), so the ellipse is the unit circle \(u^2 + v^2 = 1\) and \(S\) is the unit disk.  The Jacobian is
+  \[\jac{x}{y}{u}{v} = \begin{vmatrix} 2 &amp; 0\\ 0 &amp; 3\end{vmatrix} = 6.\]
+  Hence
+  \[\iint_R x^2\dif A = \iint_S (2u)^2\cdot 6\dif u\dif v = 24\iint_S u^2\dif u\dif v.\]
+  Now use polar coordinates in the \(uv\)-plane: \(\iint_S u^2\dif A = \int_0^{2\pi}\!\!\int_0^1 r^2\cos^2\theta\, r\dif r\dif\theta = \tfrac14\cdot\pi = \tfrac\pi4\).  Therefore \(\iint_R x^2\dif A = 24\cdot\frac\pi4 = 6\pi\).</p>
+</details>
+<div class="statement" id="ex-15-9-10">
+  <p><span class="label">Example 15.9.10</span> Evaluate \(\iint_R (x - 3y)\dif A\), where \(R\) is the triangle with vertices \((0,0)\), \((2,1)\), \((1,2)\), using \(x = 2u + v\), \(y = u + 2v\).</p>
+</div>
+<div class="pad" id="ex-15-9-10-pad"></div>
+<details class="sol" id="ex-15-9-10-sol">
+  <summary>Solution</summary>
+  <p>The Jacobian is \(\begin{vmatrix}2&amp;1\\1&amp;2\end{vmatrix} = 3\).  Linear maps send line segments to line segments, so \(S\) is the triangle whose vertices map to those of \(R\): \(T(0,0) = (0,0)\), \(T(1,0) = (2,1)\), \(T(0,1) = (1,2)\).  So \(S\) has vertices \((0,0)\), \((1,0)\), \((0,1)\), i.e. \(0\le u\le 1\), \(0\le v\le 1-u\).  Also \(x - 3y = 2u + v - 3u - 6v = -u - 5v\).  Then
+  \begin{align*}
+    \iint_R (x-3y)\dif A &amp;= 3\int_0^1\!\!\int_0^{1-u}(-u - 5v)\dif v\dif u = 3\int_0^1\Bigl[-uv - \tfrac52v^2\Bigr]_{v=0}^{v=1-u}\dif u\\
+    &amp;= 3\int_0^1\Bigl(-u(1-u) - \tfrac52(1-u)^2\Bigr)\dif u = 3\Bigl(-\tfrac16 - \tfrac56\Bigr) = -3.
+  \end{align*}</p>
+</details>
+<div class="statement" id="ex-15-9-11">
+  <p><span class="label">Example 15.9.11</span> Let \(R\) be the parallelogram bounded by the lines \(y = 2x - 1\), \(y = 2x + 1\), \(y = 1 - x\), \(y = 3 - x\).  Find equations for a transformation \(T\) that maps a rectangular region \(S\) in the \(uv\)-plane onto \(R\), where the sides of \(S\) are parallel to the \(u\)- and \(v\)-axes.</p>
+</div>
+<div class="pad" id="ex-15-9-11-pad"></div>
+<details class="sol" id="ex-15-9-11-sol">
+  <summary>Solution</summary>
+  <p>Put \(u = y - 2x\) and \(v = x + y\).
+  The sides of \(R\) are \(u = -1\), \(u = 1\), \(v = 1\), \(v = 3\), so \(S = [-1,1]\times[1,3]\) is a rectangle.
+  Subtracting, \(v - u = 3x\), so \(T\) is given by
+  \[x = \tfrac13(v - u),\qquad y = v - x = \tfrac13(2v + u).\]</p>
+</details>
+<div class="statement" id="ex-15-9-12">
+  <p><span class="label">Example 15.9.12</span> Evaluate \(\iint_R xy\dif A\), where \(R\) is the region in the first quadrant bounded by the lines \(y = x\) and \(y = 3x\) and the hyperbolas \(xy = 1\), \(xy = 3\) (Figure&nbsp;3), using \(x = u/v\), \(y = v\).</p>
+</div>
+<div class="pad" id="ex-15-9-12-pad"></div>
+<details class="sol" id="ex-15-9-12-sol">
+  <summary>Solution</summary>
+  <p>Since \(xy = u\), the hyperbolas become \(u = 1\) and \(u = 3\).
+  The line \(y = x\) becomes \(v = u/v\), that is, \(v^2 = u\), and the line \(y = 3x\) becomes \(v^2 = 3u\).
+  Since \(v = y &gt; 0\), the corresponding region is
+  \[S = \{(u,v) : 1\le u\le 3,\ \sqrt u\le v\le\sqrt{3u}\}.\]
+  The Jacobian is
+  \[\jac{x}{y}{u}{v} = \begin{vmatrix}\tfrac1v &amp; -\tfrac{u}{v^2}\\[1ex] 0 &amp; 1\end{vmatrix} = \frac1v.\]
+  Therefore
+  \[
+    \iint_R xy\dif A = \int_1^3\!\!\int_{\sqrt u}^{\sqrt{3u}} u\cdot\frac1v\dif v\dif u = \int_1^3 u\Bigl(\ln\sqrt{3u} - \ln\sqrt u\Bigr)\dif u = \tfrac12\ln 3\int_1^3 u\dif u = 2\ln 3.
+  \]</p>
+</details>
+<div class="fig" id="fig-3">
+  <div class="fig-row"><img src="fig/day04/hyp-r.svg" alt="Example~\refex:hyp: the region R bounded by y=x, y=3x, xy=1, xy=3. Under x = u/v, y = v it corresponds to 1\le u\le 3, \sqrt u\le v\le\sqrt3u." style="width: 42%"></div>
+  <p class="figcap"><b>Figure 3.</b> Example&nbsp;15.9.12: the region \(R\) bounded by \(y=x\), \(y=3x\), \(xy=1\), \(xy=3\).  Under \(x = u/v\), \(y = v\) it corresponds to \(1\le u\le 3\), \(\sqrt u\le v\le\sqrt{3u}\).</p>
+</div>
+<h3 id="h6">Triple integrals</h3>
+<div class="para" id="p4">
+  <p>Let \(T\) be a one-to-one transformation that maps a region \(S\) in \(uvw\)-space onto a region \(R\) in \(xyz\)-space by means of the equations
+\[x = g(u,v,w),\qquad y = h(u,v,w),\qquad z = k(u,v,w).\]</p>
+</div>
+<div class="box" id="st-15-9-13">
+  <p><span class="name">Definition 15.9.13</span><span class="title">(Jacobian of a spatial transformation)</span> The <em>Jacobian</em> of \(T\) is the \(3\times3\) determinant
+  \[
+    \frac{\partial(x,y,z)}{\partial(u,v,w)} = \begin{vmatrix}
+      \dfrac{\partial x}{\partial u} &amp; \dfrac{\partial x}{\partial v} &amp; \dfrac{\partial x}{\partial w}\\[2ex]
+      \dfrac{\partial y}{\partial u} &amp; \dfrac{\partial y}{\partial v} &amp; \dfrac{\partial y}{\partial w}\\[2ex]
+      \dfrac{\partial z}{\partial u} &amp; \dfrac{\partial z}{\partial v} &amp; \dfrac{\partial z}{\partial w}
+    \end{vmatrix}.
+  \]</p>
+</div>
+<div class="box" id="st-15-9-14">
+  <p><span class="name">Theorem 15.9.14</span><span class="title">(Change of Variables in a Triple Integral)</span> Under hypotheses similar to those in Theorem&nbsp;15.9.5,
+  \[
+    \iiint_R f(x,y,z)\dif V = \iiint_S f\bigl(x(u,v,w),y(u,v,w),z(u,v,w)\bigr)\,\abs{\frac{\partial(x,y,z)}{\partial(u,v,w)}}\dif u\dif v\dif w.
+  \]</p>
+</div>
+<div class="statement" id="ex-15-9-15">
+  <p><span class="label">Example 15.9.15</span><span class="title">(Spherical coordinates)</span> Derive the volume element for spherical coordinates from Theorem&nbsp;15.9.14.</p>
+</div>
+<div class="pad" id="ex-15-9-15-pad"></div>
+<details class="sol" id="ex-15-9-15-sol">
+  <summary>Solution</summary>
+  <p>Take \(x = \rho\sin\phi\cos\theta\), \(y = \rho\sin\phi\sin\theta\), \(z = \rho\cos\phi\), with variables ordered \((\rho,\theta,\phi)\).  Then
+  \[
+    \frac{\partial(x,y,z)}{\partial(\rho,\theta,\phi)} = \begin{vmatrix}
+      \sin\phi\cos\theta &amp; -\rho\sin\phi\sin\theta &amp; \rho\cos\phi\cos\theta\\
+      \sin\phi\sin\theta &amp; \rho\sin\phi\cos\theta &amp; \rho\cos\phi\sin\theta\\
+      \cos\phi &amp; 0 &amp; -\rho\sin\phi
+    \end{vmatrix}.
+  \]
+  Expanding along the third row,
+  \begin{align*}
+    &amp;= \cos\phi\begin{vmatrix}-\rho\sin\phi\sin\theta &amp; \rho\cos\phi\cos\theta\\ \rho\sin\phi\cos\theta &amp; \rho\cos\phi\sin\theta\end{vmatrix}
+    - \rho\sin\phi\begin{vmatrix}\sin\phi\cos\theta &amp; -\rho\sin\phi\sin\theta\\ \sin\phi\sin\theta &amp; \rho\sin\phi\cos\theta\end{vmatrix}\\
+    &amp;= \cos\phi\bigl(-\rho^2\sin\phi\cos\phi\sin^2\theta - \rho^2\sin\phi\cos\phi\cos^2\theta\bigr) - \rho\sin\phi\bigl(\rho\sin^2\phi\cos^2\theta + \rho\sin^2\phi\sin^2\theta\bigr)\\
+    &amp;= -\rho^2\sin\phi\cos^2\phi - \rho^2\sin^3\phi = -\rho^2\sin\phi.
+  \end{align*}
+  Since \(0\le\phi\le\pi\), \(\sin\phi\ge0\), so the absolute value is \(\rho^2\sin\phi\), and
+  \[\iiint_R f\dif V = \iiint_S f(\rho\sin\phi\cos\theta,\rho\sin\phi\sin\theta,\rho\cos\phi)\,\rho^2\sin\phi\dif\rho\dif\theta\dif\phi.\]</p>
+</details>
+<div class="statement" id="ex-15-9-16">
+  <p><span class="label">Example 15.9.16</span> Let \(E\) be the solid ellipsoid \(\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2}\le 1\).  Evaluate \(\iiint_E\dif V\) using the transformation \(x = au\), \(y = bv\), \(z = cw\).</p>
+</div>
+<div class="pad" id="ex-15-9-16-pad"></div>
+<details class="sol" id="ex-15-9-16-sol">
+  <summary>Solution</summary>
+  <p>The solid \(E\) is the image of the unit ball \(B: u^2+v^2+w^2\le 1\).  The Jacobian is
+  \[\frac{\partial(x,y,z)}{\partial(u,v,w)} = \begin{vmatrix}a&amp;0&amp;0\\0&amp;b&amp;0\\0&amp;0&amp;c\end{vmatrix} = abc.\]
+  Therefore \(\iiint_E\dif V = \iiint_B abc\dif V = abc\cdot\operatorname{Vol}(B) = \tfrac43\pi abc\).</p>
+</details>
+<div class="statement" id="ex-15-9-17">
+  <p><span class="label">Example 15.9.17</span> Find the Jacobian of the transformation \(x = uv\), \(y = vw\), \(z = wu\).</p>
+</div>
+<div class="pad" id="ex-15-9-17-pad"></div>
+<details class="sol" id="ex-15-9-17-sol">
+  <summary>Solution</summary>
+  <p>\[
+    \frac{\partial(x,y,z)}{\partial(u,v,w)} = \begin{vmatrix} v &amp; u &amp; 0\\ 0 &amp; w &amp; v\\ w &amp; 0 &amp; u\end{vmatrix}
+    = v(wu - 0) - u(0 - vw) + 0 = 2uvw.
+  \]</p>
+</details>
+
+</body>
+</html>

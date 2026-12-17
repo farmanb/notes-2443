@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math 2443 Notes, Day 14</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="ink.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="ink.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '\\begin{align*}', right: '\\end{align*}', display: true }
+        ],
+        // The macros from style.sty and the day's preamble.
+        macros: {
+          "\\abs": "\\left|#1\\right|"
+        },
+        ignoredClasses: ['sage', 'sagecell']
+      });
+    });
+  </script>
+</head>
+<body>
+
+<header>
+  <h1>Math 2443 Notes, Day 14</h1>
+  <p class="lede">February 11, 2027.</p>
+</header>
+<nav>
+  <a href="index.html" class="up">All days</a>
+  <a href="#h1">11.6 The Ratio and Root Tests</a>
+  <a href="#h2">11.8 Power Series</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="h1">11.6 The Ratio and Root Tests</h2>
+<div class="para" id="p1">
+  <p>Both tests in this section compare a series with a geometric series. For \(\sum ar^{n-1}\) the ratio of consecutive terms has absolute value exactly \(\abs{r}\), and the series converges when \(\abs{r}&lt;1\). The tests say that the same conclusion holds if the ratios (or the \(n\)th roots) of the terms <em>approach</em> a number less than \(1\).</p>
+</div>
+<div class="box" id="st-11-6-1">
+  <p><span class="name">Theorem 11.6.1</span><span class="title">(The Ratio Test)</span> Let \(\sum_{n=1}^\infty a_n\) be a series (with \(a_n\neq 0\) for large \(n\)).</p>
+  <ol type="i"><li>If \(\displaystyle\lim_{n\to\infty}\abs{\frac{a_{n+1}}{a_n}} = L &lt; 1\), then \(\sum a_n\) is absolutely convergent, hence convergent.</li><li>If \(\displaystyle\lim_{n\to\infty}\abs{\frac{a_{n+1}}{a_n}} = L &gt; 1\) or the limit is \(\infty\), then \(\sum a_n\) diverges.</li><li>If \(\displaystyle\lim_{n\to\infty}\abs{\frac{a_{n+1}}{a_n}} = 1\), the test is inconclusive: the series may converge or diverge.</li></ol>
+</div>
+<div class="remark" id="r1">
+  <p><span class="label">Remark.</span> The Ratio Test is most useful when \(a_n\) contains factorials or exponentials such as \(c^n\). In case (ii) the terms eventually grow in size, so \(a_n\not\to 0\). The test always fails for \(p\)-series and for any series whose terms are rational functions of \(n\).</p>
+</div>
+<div class="statement" id="ex-11-6-2">
+  <p><span class="label">Example 11.6.2</span> Test \(\displaystyle\sum_{n=1}^\infty (-1)^n\frac{n^3}{3^n}\) for absolute convergence.</p>
+</div>
+<div class="pad" id="ex-11-6-2-pad"></div>
+<details class="sol" id="ex-11-6-2-sol">
+  <summary>Solution</summary>
+  <p>With \(a_n = (-1)^n n^3/3^n\),
+  \[
+    \abs{\frac{a_{n+1}}{a_n}} = \frac{(n+1)^3}{3^{n+1}}\cdot\frac{3^n}{n^3}
+    = \frac13\left(\frac{n+1}{n}\right)^3 = \frac13\left(1+\frac1n\right)^3 \longrightarrow \frac13 &lt; 1 .
+  \]
+  By the Ratio Test the series is absolutely convergent.</p>
+</details>
+<div class="statement" id="ex-11-6-3">
+  <p><span class="label">Example 11.6.3</span> Determine whether \(\displaystyle\sum_{n=1}^\infty \frac{n^n}{n!}\) converges.</p>
+</div>
+<div class="pad" id="ex-11-6-3-pad"></div>
+<details class="sol" id="ex-11-6-3-sol">
+  <summary>Solution</summary>
+  <p>The terms are positive, so no absolute values are needed. Using \((n+1)! = (n+1)\,n!\),
+  \[
+    \frac{a_{n+1}}{a_n} = \frac{(n+1)^{n+1}}{(n+1)!}\cdot\frac{n!}{n^n}
+    = \frac{(n+1)^{n}}{n^n} = \left(1+\frac1n\right)^n \longrightarrow e &gt; 1 .
+  \]
+  By the Ratio Test the series diverges. (Alternatively, \(a_n = \frac{n\cdot n\cdots n}{1\cdot 2\cdots n}\ge n\), so \(a_n\not\to0\) and the Test for Divergence applies.)</p>
+</details>
+<div class="statement" id="ex-11-6-4">
+  <p><span class="label">Example 11.6.4</span> Determine whether \(\displaystyle\sum_{n=1}^\infty \frac{3^n\, n!}{n^n}\) converges.</p>
+</div>
+<div class="pad" id="ex-11-6-4-pad"></div>
+<details class="sol" id="ex-11-6-4-sol">
+  <summary>Solution</summary>
+  <p>Here
+  \[
+    \frac{a_{n+1}}{a_n} = \frac{3^{n+1}(n+1)!}{(n+1)^{n+1}}\cdot\frac{n^n}{3^n\, n!}
+    = 3\cdot\frac{(n+1)\,n^n}{(n+1)^{n+1}} = 3\left(\frac{n}{n+1}\right)^n
+    = \frac{3}{\left(1+\frac1n\right)^n}\longrightarrow \frac3e .
+  \]
+  Since \(e&lt;3\), the limit \(3/e\) exceeds \(1\), and the series diverges by the Ratio Test.</p>
+</details>
+<div class="statement" id="ex-11-6-5">
+  <p><span class="label">Example 11.6.5</span> Determine whether \(\displaystyle\sum_{n=1}^\infty \frac{10^n}{(n+1)\,4^{2n+1}}\) converges.</p>
+</div>
+<div class="pad" id="ex-11-6-5-pad"></div>
+<details class="sol" id="ex-11-6-5-sol">
+  <summary>Solution</summary>
+  <p>Since \(4^{2n+1}=4\cdot 16^n\),
+  \[
+    \frac{a_{n+1}}{a_n} = \frac{10^{n+1}}{(n+2)\,4^{2n+3}}\cdot\frac{(n+1)\,4^{2n+1}}{10^n}
+    = \frac{10}{16}\cdot\frac{n+1}{n+2}\longrightarrow\frac58&lt;1 .
+  \]
+  The series converges by the Ratio Test.</p>
+</details>
+<div class="statement" id="ex-11-6-6">
+  <p><span class="label">Example 11.6.6</span><span class="title">(The Ratio Test can be inconclusive)</span> Apply the Ratio Test to \(\sum 1/n\) and to \(\sum 1/n^2\).</p>
+</div>
+<div class="pad" id="ex-11-6-6-pad"></div>
+<details class="sol" id="ex-11-6-6-sol">
+  <summary>Solution</summary>
+  <p>For \(a_n=1/n\): \(\abs{a_{n+1}/a_n} = \frac{n}{n+1}\to1\). For \(a_n = 1/n^2\): \(\abs{a_{n+1}/a_n} = \left(\frac{n}{n+1}\right)^2\to1\). Both limits are \(1\), so the test says nothing. Yet \(\sum 1/n\) (harmonic) diverges and \(\sum 1/n^2\) (\(p\)-series, \(p=2&gt;1\)) converges, so both outcomes occur when \(L=1\).</p>
+</details>
+<div class="box" id="st-11-6-7">
+  <p><span class="name">Theorem 11.6.7</span><span class="title">(The Root Test)</span> Let \(\sum_{n=1}^\infty a_n\) be a series.</p>
+  <ol type="i"><li>If \(\displaystyle\lim_{n\to\infty}\sqrt[n]{\abs{a_n}} = L &lt; 1\), then \(\sum a_n\) is absolutely convergent, hence convergent.</li><li>If \(\displaystyle\lim_{n\to\infty}\sqrt[n]{\abs{a_n}} = L &gt; 1\) or the limit is \(\infty\), then \(\sum a_n\) diverges.</li><li>If \(\displaystyle\lim_{n\to\infty}\sqrt[n]{\abs{a_n}} = 1\), the test is inconclusive.</li></ol>
+</div>
+<div class="remark" id="r2">
+  <p><span class="label">Remark.</span> Use the Root Test when \(a_n\) is an \(n\)th power. If \(L=1\) for one of the two tests, do not bother with the other: it will also give \(L=1\). Before using either test, it often pays to try the Test for Divergence.</p>
+</div>
+<div class="statement" id="ex-11-6-8">
+  <p><span class="label">Example 11.6.8</span> Test \(\displaystyle\sum_{n=1}^\infty\left(\frac{2n+3}{3n+2}\right)^n\).</p>
+</div>
+<div class="pad" id="ex-11-6-8-pad"></div>
+<details class="sol" id="ex-11-6-8-sol">
+  <summary>Solution</summary>
+  <p>\[
+    \sqrt[n]{\abs{a_n}} = \frac{2n+3}{3n+2} = \frac{2+\frac3n}{3+\frac2n}\longrightarrow\frac23&lt;1 .
+  \]
+  The series is absolutely convergent by the Root Test.</p>
+</details>
+<div class="statement" id="ex-11-6-9">
+  <p><span class="label">Example 11.6.9</span> Test \(\displaystyle\sum_{n=1}^\infty\frac{(1+\frac1n)^{n^2}}{3^n}\).</p>
+</div>
+<div class="pad" id="ex-11-6-9-pad"></div>
+<details class="sol" id="ex-11-6-9-sol">
+  <summary>Solution</summary>
+  <p>\[
+    \sqrt[n]{a_n} = \frac{\left[(1+\frac1n)^{n^2}\right]^{1/n}}{3} = \frac{\left(1+\frac1n\right)^n}{3}\longrightarrow\frac e3&lt;1 ,
+  \]
+  so the series converges by the Root Test.</p>
+</details>
+<div class="statement" id="ex-11-6-10">
+  <p><span class="label">Example 11.6.10</span> Determine whether \(\displaystyle\sum_{n=1}^\infty\left(\frac{n}{n+1}\right)^n\) converges.</p>
+</div>
+<div class="pad" id="ex-11-6-10-pad"></div>
+<details class="sol" id="ex-11-6-10-sol">
+  <summary>Solution</summary>
+  <p>The Root Test gives \(\sqrt[n]{a_n} = \frac{n}{n+1}\to1\), which is inconclusive. Instead, use the Test for Divergence:
+  \[
+    a_n = \left(\frac{n}{n+1}\right)^n = \frac{1}{\left(1+\frac1n\right)^n}\longrightarrow\frac1e\neq0 ,
+  \]
+  so the series diverges.</p>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="h2">11.8 Power Series</h2>
+<div class="box" id="st-11-8-1">
+  <p><span class="name">Definition 11.8.1</span><span class="title">(Power series)</span> A <em>power series</em> is a series of the form
+  \[
+    \sum_{n=0}^\infty c_n x^n = c_0 + c_1x + c_2x^2 + c_3x^3+\cdots,
+  \]
+  where \(x\) is a variable and the numbers \(c_n\) are constants called the <em>coefficients</em>. More generally, for a constant \(a\), a series
+  \[
+    \sum_{n=0}^\infty c_n(x-a)^n = c_0 + c_1(x-a) + c_2(x-a)^2+\cdots
+  \]
+  is a <em>power series in \((x-a)\)</em>, or a power series <em>centered at \(a\)</em> (or <em>about \(a\)</em>).</p>
+</div>
+<div class="remark" id="r3">
+  <p><span class="label">Remark.</span> We use the convention \((x-a)^0 = 1\) even when \(x=a\). Every term with \(n\ge1\) vanishes at \(x=a\), so a power series always converges at its center. A power series defines a function \(f(x)=\sum c_n(x-a)^n\) whose domain is the set of \(x\) at which the series converges; it looks like a polynomial with infinitely many terms. For instance, \(\sum_{n=0}^\infty x^n\) is the geometric series: it converges for \(-1&lt;x&lt;1\) (to \(1/(1-x)\)) and diverges for \(\abs{x}\ge1\).</p>
+</div>
+<div class="para" id="p2">
+  <p>To find where a power series converges we apply the Ratio (or Root) Test, with \(x\) treated as a fixed number.</p>
+</div>
+<div class="statement" id="ex-11-8-2">
+  <p><span class="label">Example 11.8.2</span> For what values of \(x\) does \(\displaystyle\sum_{n=1}^\infty\frac{(x-3)^n}{n}\) converge?</p>
+</div>
+<div class="pad" id="ex-11-8-2-pad"></div>
+<details class="sol" id="ex-11-8-2-sol">
+  <summary>Solution</summary>
+  <p>With \(a_n = (x-3)^n/n\),
+  \[
+    \abs{\frac{a_{n+1}}{a_n}} = \abs{\frac{(x-3)^{n+1}}{n+1}\cdot\frac{n}{(x-3)^n}}
+    = \frac{1}{1+\frac1n}\abs{x-3}\longrightarrow\abs{x-3}.
+  \]
+  By the Ratio Test the series converges when \(\abs{x-3}&lt;1\) and diverges when \(\abs{x-3}&gt;1\). Now \(\abs{x-3}&lt;1\iff 2&lt;x&lt;4\). The test is inconclusive at the endpoints, so check them directly.</p>
+  <ul><li>\(x=4\): the series is \(\sum 1/n\), the harmonic series, which diverges.</li><li>\(x=2\): the series is \(\sum(-1)^n/n\), which converges by the Alternating Series Test.</li></ul>
+  <p>The series converges exactly for \(2\le x&lt;4\).</p>
+</details>
+<div class="statement" id="ex-11-8-3">
+  <p><span class="label">Example 11.8.3</span> For what values of \(x\) does \(\displaystyle\sum_{n=0}^\infty n!\,x^n\) converge?</p>
+</div>
+<div class="pad" id="ex-11-8-3-pad"></div>
+<details class="sol" id="ex-11-8-3-sol">
+  <summary>Solution</summary>
+  <p>Let \(a_n = n!\,x^n\) and suppose \(x\neq0\). Using \((n+1)!=(n+1)\,n!\),
+  \[
+    \abs{\frac{a_{n+1}}{a_n}} = \abs{\frac{(n+1)!\,x^{n+1}}{n!\,x^n}} = (n+1)\abs{x}\longrightarrow\infty .
+  \]
+  The series diverges for every \(x\neq 0\), so it converges only at \(x=0\).</p>
+</details>
+<div class="statement" id="ex-11-8-4">
+  <p><span class="label">Example 11.8.4</span> For what values of \(x\) does \(\displaystyle\sum_{n=0}^\infty\frac{x^n}{(2n)!}\) converge?</p>
+</div>
+<div class="pad" id="ex-11-8-4-pad"></div>
+<details class="sol" id="ex-11-8-4-sol">
+  <summary>Solution</summary>
+  <p>Note \([2(n+1)]! = (2n+2)! = (2n+2)(2n+1)(2n)!\). For \(x\ne 0\),
+  \[
+    \abs{\frac{a_{n+1}}{a_n}} = \abs{\frac{x^{n+1}}{(2n+2)!}\cdot\frac{(2n)!}{x^n}}
+    = \frac{\abs{x}}{(2n+2)(2n+1)}\longrightarrow 0&lt;1
+  \]
+  for every \(x\). By the Ratio Test the series converges for all \(x\).</p>
+</details>
+<div class="box" id="st-11-8-5">
+  <p><span class="name">Theorem 11.8.5</span><span class="title">(Radius of convergence)</span> For a power series \(\sum_{n=0}^\infty c_n(x-a)^n\) exactly one of the following holds.</p>
+  <ol type="i"><li>The series converges only at \(x=a\).</li><li>The series converges for all \(x\).</li><li>There is a number \(R&gt;0\) such that the series converges if \(\abs{x-a}&lt;R\) and diverges if \(\abs{x-a}&gt;R\).</li></ol>
+</div>
+<div class="box" id="st-11-8-6">
+  <p><span class="name">Definition 11.8.6</span><span class="title">(Radius and interval of convergence)</span> The number \(R\) in case (iii) is the <em>radius of convergence</em>; by convention \(R=0\) in case (i) and \(R=\infty\) in case (ii). The <em>interval of convergence</em> is the set of all \(x\) for which the series converges. In case (i) it is \(\{a\}\), in case (ii) it is \((-\infty,\infty)\), and in case (iii) it is one of
+  \[
+    (a-R,\,a+R),\qquad (a-R,\,a+R],\qquad [a-R,\,a+R),\qquad [a-R,\,a+R].
+  \]</p>
+</div>
+<div class="fig" id="fig-1">
+  <div class="fig-row"><img src="fig/day14/interval.svg" alt="Case (iii): the series converges on the open interval (a-R,a+R) (red) and diverges outside the closed interval. At the endpoints a\pm R (open circles) anything can happen." style="width: 70%"></div>
+  <p class="figcap"><b>Figure 1.</b> Case (iii): the series converges on the open interval \((a-R,a+R)\) (red) and diverges outside the closed interval. At the endpoints \(a\pm R\) (open circles) anything can happen.</p>
+</div>
+<div class="remark" id="r4">
+  <p><span class="label">Remark (Procedure).</span> To find the radius and interval of convergence of \(\sum c_n(x-a)^n\):</p>
+  <ol><li>Apply the Ratio Test (or the Root Test) to \(a_n = c_n(x-a)^n\). Obtain a limit of the form \(\abs{x-a}\cdot\ell\) and solve \(\abs{x-a}\,\ell&lt;1\) to get \(\abs{x-a}&lt;R\) with \(R=1/\ell\). (If \(\ell=0\) then \(R=\infty\); if \(\ell=\infty\) then \(R=0\).)</li><li>The Ratio and Root Tests always fail at the endpoints \(x=a\pm R\) (the limit is \(1\)). Substitute each endpoint into the series and test the resulting series of numbers by another method (Test for Divergence, \(p\)-series, comparison, Alternating Series Test, …).</li><li>State the interval of convergence, including the endpoints that pass.</li></ol>
+  <p>If the limits exist, then \(R=\lim_{n\to\infty}\abs{c_n/c_{n+1}}\) and \(1/R=\lim_{n\to\infty}\sqrt[n]{\abs{c_n}}\).</p>
+</div>
+<div class="para" id="p3">
+  <p>The earlier examples are summarized below.</p>
+  <table><tr><th>Series</th><th>\(R\)</th><th>Interval of convergence</th></tr><tr><td>\(\sum x^n\)</td><td>\(1\)</td><td>\((-1,1)\)</td></tr><tr><td>\(\sum_{n\ge1} (x-3)^n/n\)</td><td>\(1\)</td><td>\([2,4)\)</td></tr><tr><td>\(\sum n!\,x^n\)</td><td>\(0\)</td><td>\(\{0\}\)</td></tr><tr><td>\(\sum x^n/(2n)!\)</td><td>\(\infty\)</td><td>\((-\infty,\infty)\)</td></tr></table>
+</div>
+<div class="statement" id="ex-11-8-7">
+  <p><span class="label">Example 11.8.7</span> Find the radius and interval of convergence of \(\displaystyle\sum_{n=0}^\infty\frac{(-3)^n x^n}{\sqrt{n+1}}\).</p>
+</div>
+<div class="pad" id="ex-11-8-7-pad"></div>
+<details class="sol" id="ex-11-8-7-sol">
+  <summary>Solution</summary>
+  <p>With \(a_n = (-3)^nx^n/\sqrt{n+1}\),
+  \[
+    \abs{\frac{a_{n+1}}{a_n}} = \abs{\frac{(-3)^{n+1}x^{n+1}}{\sqrt{n+2}}\cdot\frac{\sqrt{n+1}}{(-3)^nx^n}}
+    = 3\abs{x}\sqrt{\frac{n+1}{n+2}} = 3\abs{x}\sqrt{\frac{1+1/n}{1+2/n}}\longrightarrow 3\abs{x}.
+  \]
+  The series converges if \(3\abs{x}&lt;1\) and diverges if \(3\abs{x}&gt;1\), so \(R=\tfrac13\). Endpoints:</p>
+  <ul><li>\(x=-\tfrac13\): \((-3)^n(-\tfrac13)^n = 1\), so the series is \(\sum_{n=0}^\infty\frac{1}{\sqrt{n+1}}\), a \(p\)-series with \(p=\tfrac12\le1\): diverges.</li><li>\(x=\tfrac13\): the series is \(\sum_{n=0}^\infty\frac{(-1)^n}{\sqrt{n+1}}\), which converges by the Alternating Series Test (the terms decrease to \(0\)).</li></ul>
+  <p>So \(R=\tfrac13\) and the interval of convergence is \(\left(-\tfrac13,\tfrac13\right]\).</p>
+</details>
+<div class="statement" id="ex-11-8-8">
+  <p><span class="label">Example 11.8.8</span> Find the radius and interval of convergence of \(\displaystyle\sum_{n=0}^\infty\frac{n(x+2)^n}{3^{n+1}}\).</p>
+</div>
+<div class="pad" id="ex-11-8-8-pad"></div>
+<details class="sol" id="ex-11-8-8-sol">
+  <summary>Solution</summary>
+  <p>With \(a_n = n(x+2)^n/3^{n+1}\),
+  \[
+    \abs{\frac{a_{n+1}}{a_n}} = \abs{\frac{(n+1)(x+2)^{n+1}}{3^{n+2}}\cdot\frac{3^{n+1}}{n(x+2)^n}}
+    = \left(1+\frac1n\right)\frac{\abs{x+2}}{3}\longrightarrow\frac{\abs{x+2}}{3}.
+  \]
+  The series converges if \(\abs{x+2}&lt;3\) and diverges if \(\abs{x+2}&gt;3\): \(R=3\), and \(\abs{x+2}&lt;3\iff -5&lt;x&lt;1\). Endpoints:</p>
+  <ul><li>\(x=-5\): \(\sum\frac{n(-3)^n}{3^{n+1}} = \frac13\sum(-1)^nn\), which diverges since \((-1)^nn\not\to0\).</li><li>\(x=1\): \(\sum\frac{n\,3^n}{3^{n+1}} = \frac13\sum n\), which diverges since \(n\not\to0\).</li></ul>
+  <p>So \(R=3\) and the interval of convergence is \((-5,1)\).</p>
+</details>
+<div class="statement" id="ex-11-8-9">
+  <p><span class="label">Example 11.8.9</span><span class="title">(Using the Root Test)</span> Find the radius and interval of convergence of \(\displaystyle\sum_{n=1}^\infty\left(\frac{nx}{2n+1}\right)^n\).</p>
+</div>
+<div class="pad" id="ex-11-8-9-pad"></div>
+<details class="sol" id="ex-11-8-9-sol">
+  <summary>Solution</summary>
+  <p>Because \(a_n\) is an \(n\)th power, use the Root Test:
+  \[
+    \sqrt[n]{\abs{a_n}} = \frac{n\abs{x}}{2n+1} = \frac{\abs{x}}{2+\frac1n}\longrightarrow\frac{\abs{x}}{2}.
+  \]
+  The series converges if \(\abs{x}&lt;2\) and diverges if \(\abs{x}&gt;2\), so \(R=2\). At \(x=\pm2\) the terms satisfy
+  \[
+    \abs{a_n} = \left(\frac{2n}{2n+1}\right)^n = \frac{1}{\left(1+\frac{1}{2n}\right)^n}\longrightarrow\frac{1}{\sqrt e}\neq0,
+  \]
+  so \(a_n\not\to0\) and the series diverges at both endpoints by the Test for Divergence. The interval of convergence is \((-2,2)\).</p>
+</details>
+
+</body>
+</html>
